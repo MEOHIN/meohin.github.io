@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="terracotta-sage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>BOOKBOOK Portfolio — P2P Book Sharing &amp; Kotlin Migration | MEOHIN</title>
+<meta name="description" content="BOOKBOOK portfolio: product planning leadership, state-consistent book lending/return APIs, review flows, and AI-assisted Kotlin migration.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="canonical" href="https://meohin.github.io/portfolio/04_BOOKBOOK/en.html">
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/04_BOOKBOOK/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/04_BOOKBOOK/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/04_BOOKBOOK/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MEOHIN">
+<meta property="og:title" content="BOOKBOOK Portfolio — P2P Book Sharing &amp; Kotlin Migration | MEOHIN">
+<meta property="og:description" content="BOOKBOOK portfolio: product planning leadership, state-consistent book lending/return APIs, review flows, and AI-assisted Kotlin migration.">
+<meta property="og:url" content="https://meohin.github.io/portfolio/04_BOOKBOOK/en.html">
+<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BOOKBOOK Portfolio — P2P Book Sharing &amp; Kotlin Migration | MEOHIN">
+<meta name="twitter:description" content="BOOKBOOK portfolio: product planning leadership, state-consistent book lending/return APIs, review flows, and AI-assisted Kotlin migration.">
+<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="terracotta-sage"] {
+  --canvas-viewport:#100d0c; --canvas-hero:#161312; --canvas-slide:#1e1a18;
+  --surface-card:#292320; --surface-inset:#171412;
+  --surface-core-start:#2e1f18; --surface-core-end:#3d281e;
+  --surface-tint:rgba(234,88,12,.16); --surface-badge-secondary:rgba(253,230,138,.12); --surface-before:rgba(132,204,22,.11);
+  --border-card:#3d3430; --border-subtle:#473c37; --border-core:#9a4a24; --border-badge-gold:rgba(253,230,138,.34);
+  --accent-primary:#c2410c; --accent-primary-soft:#fdba74;
+  --accent-secondary:#fde68a; --accent-tertiary:#84cc16; --accent-tertiary-soft:#bef264;
+  --text-hero:#ffffff; --text-primary:#f7f4f2; --text-secondary:#bfb3ad; --text-muted:#9b8e88;
+  --text-code:#fed7aa; --text-on-primary:#ffffff; --text-on-soft:#261206;
+  --text-on-secondary:#261f08; --text-on-tertiary:#161312;
+  --media-bg:#141110; --code-bg:#120f0e; --hl-row:rgba(253,186,116,.10); --selection:rgba(234,88,12,.35);
+  --glow-1:rgba(234,88,12,.22); --glow-2:rgba(253,230,138,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:normal}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.slide--hero>*{position:relative}
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.35;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
+.legend{display:flex;gap:14px;align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .own{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
+.legend .team{width:0;height:14px;border-left:1px dashed var(--text-muted);display:inline-block}
+.title-block{margin-top:10px}
+.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
+.cover-title{margin-top:16px;font-size:44px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro{font-size:44px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
+.lead{font-size:17.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
+  font-variant-numeric:tabular-nums}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:24px 26px;
+  display:flex;flex-direction:column;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
+.card h3{font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
+.card h4,.card h3.as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:16px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.compact{font-size:15px;line-height:1.55;color:var(--text-secondary);text-wrap:pretty}
+.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.badge--gold{background:var(--surface-badge-secondary);color:var(--accent-secondary);border:1px solid var(--border-badge-gold)}
+.badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+.num--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.inset strong{color:var(--accent-primary-soft)}
+.media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.grid{display:grid;gap:20px;flex:1;min-height:0}
+.stack{display:grid;gap:16px;min-height:0}
+.stack>.card{justify-content:center}
+.split-55{grid-template-columns:1.2fr 1fr}
+.before{background:var(--surface-before);border-radius:10px;padding:12px 16px;font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.before b{color:var(--accent-tertiary-soft);font-weight:700;margin-right:6px}
+.steps{display:grid;gap:10px;margin-top:14px}
+.steps div{font-size:15.5px;line-height:1.56;color:var(--text-secondary);padding-left:24px;position:relative;text-wrap:pretty}
+.steps div::before{content:attr(data-n);position:absolute;left:0;top:0;color:var(--accent-primary-soft);font-weight:800}
+.result{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.result b{color:var(--accent-secondary);margin-right:6px}
+.summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
+  font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.summary strong{color:var(--accent-primary-soft)}
+.is-own{border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.is-own>h3::before,.is-own>h4::before,.is-own>.card-head>h3::before,.is-own>h3.as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:9px;vertical-align:.15em}
+.team-row{border:1px dashed var(--border-subtle);border-radius:12px;padding:8px 10px;background:transparent}
+.team-row .t{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--text-secondary)}
+.team-row .d{margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--text-muted)}
+.role-code{height:22px;padding:0 7px;border:1px solid var(--border-subtle);border-radius:6px;font-family:"JetBrains Mono",monospace;
+  font-weight:600;font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center}
+.tree{display:grid;gap:11px;margin-top:14px}
+.tree-node{background:color-mix(in srgb,var(--accent-primary-soft) 7%,transparent);border-radius:10px;padding:9px 14px}
+.tree-node h4{font-size:16.5px;font-weight:700;line-height:1.35;color:var(--text-primary)}
+.tree-node p{margin-top:5px;font-size:14.5px;line-height:1.5;color:var(--text-secondary)}
+.spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-hero)}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.spec .meta dd{margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
+.spec .brief{display:grid;gap:12px}
+.spec .brief div{font-size:15px;line-height:1.52;color:var(--text-secondary);display:grid;grid-template-columns:100px 1fr;gap:10px}
+.spec .brief b{color:var(--accent-primary-soft);font-size:13px;font-weight:700;padding-top:2px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
+.cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
+.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
+.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:none;padding:0;gap:0;display:block}
+  .slide{break-after:page;page-break-after:always}
+}
+main{display:flex;flex-direction:column;align-items:center;gap:28px}
+</style>
+</head>
+<body>
+<main>
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 04 / 07 · 5-Member Team Project</div><div class="brand"><i></i>BOOKBOOK</div></div>
+<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+ <div>
+  <span class="kicker">Devcourse Phases 2 &amp; 3 · Jul 23 – Sep 4, 2025</span>
+  <h1 class="cover-title">Product planning &amp; state consistency in<br><em>P2P book rental</em> BOOKBOOK</h1>
+  <p class="lead" style="margin-top:18px">A peer-to-peer book sharing platform for lending and borrowing books locally. Initiated the service concept from used-book trading experience and owned rental lists, returns, reviews, and AI-assisted Kotlin migration.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Java 21</span><span class="pill dot">Spring Boot 3.5</span><span class="pill dot">JPA</span><span class="pill dot">MySQL</span><span class="pill dot">Kotlin 1.9 (AI Migrated)</span></div>
+ </div>
+ <div class="spec">
+  <div class="spec-head"><b>Planning · Backend · Minae Hong</b><span class="badge badge--gold">5-Member Team</span></div>
+  <dl class="meta">
+   <div><dt>Period</dt><dd>Jul 23 – Sep 4, 2025</dd></div>
+   <div><dt>Team Size</dt><dd>5 (Phases 2 &amp; 3)</dd></div>
+   <div><dt>Owned Scope</dt><dd>Planning, Books, Return</dd></div>
+   <div><dt>Phase 3 Task</dt><dd>AI Kotlin Migration</dd></div>
+  </dl>
+  <hr>
+  <div class="brief">
+   <div><b>Concept Lead</b><span>Proposed P2P book rental flow &amp; user scenarios</span></div>
+   <div><b>Domain APIs</b><span>Lend/Rent/Wishlist queries, returns, per-rental reviews</span></div>
+   <div><b>Bug Fix</b><span>Reproduced multi-rental query bug &amp; fixed state transition</span></div>
+  </div>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="repo">github.com/prgrms-be-devcourse/NBE6-8-2-Team01</div></div></section>
+
+<section class="slide"><div class="chrome"><div>BOOKBOOK · 5-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Ownership</span><h2 class="headline">Led service planning and owned book, return, and review APIs</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:54fr 46fr">
+ <div class="card card--core is-own"><div class="card-head"><h3>My Scope</h3><span class="badge badge--outline">Owned</span></div>
+  <div class="tree">
+   <div class="tree-node"><h4>Product Planning Lead</h4><p>Proposed the P2P book sharing model from used-book trading experience and led planning</p></div>
+   <div class="tree-node"><h4>Book List APIs</h4><p>Listed books (LendList), borrowed books (RentList), and wishlist queries</p></div>
+   <div class="tree-node"><h4>Return &amp; Review APIs</h4><p>Book return transitions filtering active rentals plus independent per-rental reviews</p></div>
+   <div class="tree-node"><h4>AI-Assisted Kotlin Migration</h4><p>Migrated the Phase 2 Java backend into Kotlin 1.9.25 in Phase 3 using AI tooling</p></div>
+  </div>
+  <div class="inset" style="margin-top:auto">Highlights: <strong>Product Lead · Return State Consistency · Kotlin</strong></div></div>
+ <div class="stack" style="grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0">
+  <div class="media"><div class="media-head"><span class="badge badge--neutral">BOOKBOOK Home</span><span class="cap">Live Service Home UI</span></div>
+   <div class="frame"><img src="assets/bookbook_home.png" alt="BOOKBOOK home screen UI"></div></div>
+  <div style="display:grid;gap:6px">
+   <div style="font-size:13px;font-weight:700;color:var(--text-muted)">Teammate Scopes</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="team-row"><div class="t"><span class="role-code">BE</span>Search &amp; Chat</div><div class="d">Aladin Book API · STOMP</div></div>
+    <div class="team-row"><div class="t"><span class="role-code">SEC</span>Auth &amp; Roles</div><div class="d">OAuth · JWT Tokens</div></div>
+    <div class="team-row"><div class="t"><span class="role-code">ADM</span>Admin Ops</div><div class="d">Bans · Soft Delete · Reports</div></div>
+    <div class="team-row"><div class="t"><span class="role-code">FE</span>Frontend</div><div class="d">Next.js · Tailwind CSS</div></div>
+   </div>
+  </div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · BOOKBOOK</div><div class="pg">02 / 07</div></div></section>
+
+<section class="slide"><div class="chrome"><div>BOOKBOOK · 5-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Data Model &amp; Domain</span><h2 class="headline">Modeled book posts and rental records explicitly in the ERD</h2></div><div class="slide-body">
+<div class="grid split-55">
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">ERD</span><span class="cap">BOOKBOOK Service Data Model</span></div>
+  <div class="frame"><img src="assets/erd.png" alt="BOOKBOOK service ERD"></div></div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card card--core is-own"><h3 class="as-h4">LendList &amp; RentList Separation</h3><p class="compact">Separated per-user <code>LendList</code> and <code>RentList</code> endpoints so owners and borrowers track distinct statuses cleanly.</p></div>
+  <div class="card is-own"><h3 class="as-h4">Wishlist Tracking</h3><p class="compact">Manages user bookmarked books alongside live post rental state changes.</p></div>
+  <div class="card is-own"><h3 class="as-h4">Per-Rental Reviews</h3><p class="compact">Validates review eligibility strictly against completed rental records so every rental supports its own independent review.</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · BOOKBOOK</div><div class="pg">03 / 07</div></div></section>
+
+<section class="slide"><div class="chrome"><div>BOOKBOOK · 5-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">UI Showcase</span><h2 class="headline">Separating registered books and borrowed books on MyPage</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+ <div class="media"><div class="media-head"><span class="badge badge--outline">Registered (LendList)</span><span class="cap">Rental Status &amp; Approval</span></div>
+  <div class="frame"><img src="assets/registered_books.png" alt="Registered books list screen"></div></div>
+ <div class="media"><div class="media-head"><span class="badge badge--outline">Borrowed (RentList)</span><span class="cap">Return Action &amp; Reviews</span></div>
+  <div class="frame"><img src="assets/borrowed_books.png" alt="Borrowed books list screen"></div></div>
+</div>
+<div class="summary">Wired full flow: Request → 1:1 Chat Negotiation → <code>APPROVED</code> Rental → <strong>Return (<code>FINISHED</code>)</strong> → <strong>Independent Review</strong>.</div>
+</div><div class="footer"><div>MEOHIN Portfolio · BOOKBOOK</div><div class="pg">04 / 07</div></div></section>
+
+<section class="slide"><div class="chrome"><div>BOOKBOOK · 5-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Troubleshooting</span><h2 class="headline">Reproduced multi-rental lookup bugs and fixed return state integrity</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:45fr 55fr">
+ <div class="card">
+  <div class="before"><b>Issue</b>When multiple rental records existed under one book post, returning affected prior rental statuses incorrectly.</div>
+  <div class="inset" style="margin-top:14px">Root Cause: <strong>Date-based check without active-record filter</strong><br>Queries mixed post state and historical rentals in multi-rental cases.</div>
+  <p class="compact" style="margin-top:14px">Reproduced the repeat-rental bug during demo rehearsal to isolate the faulty query.</p>
+  <div class="inset" style="margin-top:auto">Verification: <strong>Reproduced repeat rental → Confirmed per-rental reviews</strong></div>
+ </div>
+ <div class="card card--core is-own"><div class="card-head"><h3>Scoped Active-Record Lookup</h3><span class="badge badge--solid">Resolved</span></div>
+  <div class="steps">
+   <div data-n="1">Updated return handling to query only active <code>APPROVED</code> rental records instead of full rental history.</div>
+   <div data-n="2">Transitioned both that rental record and its parent post to <code>FINISHED</code> so each rental supports an independent review.</div>
+   <div data-n="3">Scoped resetting posts back to <code>AVAILABLE</code> out of current release and documented it as a follow-up item.</div>
+  </div>
+  <div class="result"><b>Outcome</b>Eliminated multi-rental state corruption and enabled per-rental reviews.</div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · BOOKBOOK</div><div class="pg">05 / 07</div></div></section>
+
+<section class="slide"><div class="chrome"><div>BOOKBOOK · 5-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Kotlin &amp; Next Step</span><h2 class="headline">Migrated Java modules to Kotlin with AI and logged re-rental extensions</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:48fr 52fr">
+ <div class="stack" style="grid-template-rows:1fr 1fr">
+  <div class="card card--core"><div class="row"><span class="badge badge--solid">Migration</span><span class="badge badge--outline">Verified</span></div>
+   <p class="body" style="margin-top:12px">After completing the Phase 2 Java backend, used AI tools in Phase 3 to migrate services to Kotlin 1.9.25 while verifying null-safety and data-class semantics.</p></div>
+  <div class="card"><div class="row"><span class="badge badge--gold">Teamwork</span><span class="badge badge--neutral">Peer Review</span></div>
+   <p class="body" style="margin-top:12px">Scored 4.0+/5 from every evaluator across Phases 2 &amp; 3, with 5/5 in participation (Phases 2 &amp; 3) and teamwork (Phase 3).</p></div>
+ </div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--1">01</div><div><h3 class="as-h4">Restore Post to AVAILABLE</h3><p class="compact" style="margin-top:4px">Mark only the rental record <code>FINISHED</code> on return and revert the post to <code>AVAILABLE</code> for seamless repeat rentals.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">Geolocation &amp; AI Recs</h3><p class="compact" style="margin-top:4px">Upgrade district-level selection to coordinate-based discovery paired with AI book recommendations.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><h3 class="as-h4">Deployment &amp; Return Tests</h3><p class="compact" style="margin-top:4px">Complete production deployment setup and expand unit tests covering return state transitions.</p></div></div></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · BOOKBOOK</div><div class="pg">06 / 07</div></div></section>
+
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 04 / 07 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>BOOKBOOK</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+ <span class="kicker">Thank you</span>
+ <h2 class="outro" style="margin-top:16px">From concept planning and state integrity to<br><em>AI-assisted Kotlin migration</em> in BOOKBOOK</h2>
+ <p class="lead" style="margin-top:18px;max-width:860px">View the team repository, live demo videos, and related English project decks below.</p>
+ <div class="cta-row"><a class="cta cta--primary" href="https://github.com/prgrms-be-devcourse/NBE6-8-2-Team01">GitHub Repo ↗</a><a class="cta cta--ghost" href="https://youtu.be/RmcSjd8bRjQ">User Demo ↗</a><a class="cta cta--ghost" href="https://youtu.be/pEM2h-0EZSA">Admin Demo ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
+ <div class="deck-nav">
+  <a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Summary Portfolio</span><em>Backend · Delivery · AI</em></a>
+  <a href="../01_SSOUL/en.html"><b>01</b><span>SSOUL</span><em>Team API · Cursor · S3 Fix</em></a>
+  <a href="../03_Threads_자동화도구/en.html"><b>03</b><span>Threads Tool</span><em>Specs · AI Build · Tests</em></a>
+  <a class="cur" href="../04_BOOKBOOK/en.html"><b>04</b><span>BOOKBOOK</span><em>Planning · Return Fix · Kotlin</em></a>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · BOOKBOOK</div><div><a href="./index.html" style="border-bottom:1px solid var(--border-core)">한국어 버전</a></div></div></section>
+</main>
+</body>
+</html>

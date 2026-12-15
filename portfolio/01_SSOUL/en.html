@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="plum-rosegold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>SSOUL Portfolio — AI Cocktail Recommendation Backend API | MEOHIN</title>
+<meta name="description" content="SSOUL portfolio: Spring Boot user/MyBar state consistency, cursor-based notification APIs, @WebMvcTest coverage, and AWS S3 startup root-cause debugging.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="canonical" href="https://meohin.github.io/portfolio/01_SSOUL/en.html">
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/01_SSOUL/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/01_SSOUL/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/01_SSOUL/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MEOHIN">
+<meta property="og:title" content="SSOUL Portfolio — AI Cocktail Recommendation Backend API | MEOHIN">
+<meta property="og:description" content="SSOUL portfolio: Spring Boot user/MyBar state consistency, cursor-based notification APIs, @WebMvcTest coverage, and AWS S3 startup root-cause debugging.">
+<meta property="og:url" content="https://meohin.github.io/portfolio/01_SSOUL/en.html">
+<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SSOUL Portfolio — AI Cocktail Recommendation Backend API | MEOHIN">
+<meta name="twitter:description" content="SSOUL portfolio: Spring Boot user/MyBar state consistency, cursor-based notification APIs, @WebMvcTest coverage, and AWS S3 startup root-cause debugging.">
+<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="plum-rosegold"] {
+  --canvas-viewport:#0e0b10; --canvas-hero:#161118; --canvas-slide:#1d1721;
+  --surface-card:#271f2d; --surface-inset:#151019;
+  --surface-core-start:#281a33; --surface-core-end:#362247;
+  --surface-tint:rgba(147,51,234,.16); --surface-badge-secondary:rgba(253,164,175,.12); --surface-before:rgba(253,224,71,.10);
+  --border-card:#372c40; --border-subtle:#42364d; --border-core:#6b359c; --border-badge-gold:rgba(253,164,175,.34);
+  --accent-primary:#9333ea; --accent-primary-soft:#d8b4fe;
+  --accent-secondary:#fda4af; --accent-tertiary:#fde047; --accent-tertiary-soft:#fef08a;
+  --text-hero:#ffffff; --text-primary:#f7f4f9; --text-secondary:#b8adc2; --text-muted:#978ba2;
+  --text-code:#e9d5ff; --text-on-primary:#ffffff; --text-on-soft:#1e0b33;
+  --text-on-secondary:#2b1117; --text-on-tertiary:#1d1721;
+  --media-bg:#130e17; --code-bg:#110d14; --hl-row:rgba(216,180,254,.10); --selection:rgba(147,51,234,.35);
+  --glow-1:rgba(147,51,234,.24); --glow-2:rgba(253,224,71,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:normal}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.slide--hero>*{position:relative}
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.35;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
+.legend{display:flex;gap:14px;align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .own{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
+.legend .team{width:0;height:14px;border-left:1px dashed var(--text-muted);display:inline-block}
+.title-block{margin-top:10px}
+.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
+.cover-title{margin-top:16px;font-size:44px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,.outro em{font-style:normal;color:var(--accent-secondary)}
+.outro{font-size:44px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
+.lead{font-size:17.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
+  font-variant-numeric:tabular-nums}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:24px 26px;
+  display:flex;flex-direction:column;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
+.card h3{font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
+.card h4,.card h3.as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:16px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.compact{font-size:15px;line-height:1.55;color:var(--text-secondary);text-wrap:pretty}
+.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.badge--gold{background:var(--surface-badge-secondary);color:var(--accent-secondary);border:1px solid var(--border-badge-gold)}
+.badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+.num--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.inset strong{color:var(--accent-primary-soft)}
+.media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.grid{display:grid;gap:20px;flex:1;min-height:0}
+.stack{display:grid;gap:16px;min-height:0}
+.stack>.card{justify-content:center}
+.split-55{grid-template-columns:1.2fr 1fr}
+.before{background:var(--surface-before);border-radius:10px;padding:12px 16px;font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.before b{color:var(--accent-tertiary);font-weight:700;margin-right:6px}
+.steps{display:grid;gap:10px;margin-top:14px}
+.steps div{font-size:15.5px;line-height:1.56;color:var(--text-secondary);padding-left:24px;position:relative;text-wrap:pretty}
+.steps div::before{content:attr(data-n);position:absolute;left:0;top:0;color:var(--accent-primary-soft);font-weight:800}
+.result{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.result b{color:var(--accent-primary-soft);margin-right:6px}
+.is-own{border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.is-own>h3::before,.is-own>h4::before,.is-own>.card-head>h3::before,.is-own>h3.as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:9px;vertical-align:.15em}
+.team-row{border:1px dashed var(--border-subtle);border-radius:12px;padding:8px 10px;background:transparent}
+.team-row .t{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--text-secondary)}
+.team-row .d{margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--text-muted)}
+.role-code{height:22px;padding:0 7px;border:1px solid var(--border-subtle);border-radius:6px;font-family:"JetBrains Mono",monospace;
+  font-weight:600;font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center}
+.tree{display:grid;gap:11px;margin-top:14px}
+.tree-node{background:color-mix(in srgb,var(--accent-primary-soft) 7%,transparent);border-radius:10px;padding:9px 14px}
+.tree-node h4{font-size:16.5px;font-weight:700;line-height:1.35;color:var(--text-primary)}
+.tree-node p{margin-top:5px;font-size:14.5px;line-height:1.5;color:var(--text-secondary)}
+.spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-hero)}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.spec .meta dd{margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
+.spec .brief{display:grid;gap:12px}
+.spec .brief div{font-size:15px;line-height:1.52;color:var(--text-secondary);display:grid;grid-template-columns:92px 1fr;gap:10px}
+.spec .brief b{color:var(--accent-primary-soft);font-size:13px;font-weight:700;padding-top:2px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
+.cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
+.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
+.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:none;padding:0;gap:0;display:block}
+  .slide{break-after:page;page-break-after:always}
+}
+main{display:flex;flex-direction:column;align-items:center;gap:28px}
+</style>
+</head>
+<body>
+<main>
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 01 / 07 · 8-Member Team Project</div><div class="brand"><i></i>SSOUL</div></div>
+<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+ <div>
+  <span class="kicker">Devcourse Final Project · Sep 5 – Oct 20, 2025</span>
+  <h1 class="cover-title">AI bartender cocktail recommendation<br><em>community service</em> SSOUL</h1>
+  <p class="lead" style="margin-top:18px">A community platform where an AI bartender recommends cocktails and users share recipes. Owned user profiles, MyPage, MyBar, notification APIs, and S3 startup failure diagnostics on the backend.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Java 21</span><span class="pill dot">Spring Boot 3.5</span><span class="pill dot">JPA</span><span class="pill dot">MySQL</span><span class="pill dot">AWS S3</span><span class="pill dot">Codex CLI</span></div>
+ </div>
+ <div class="spec">
+  <div class="spec-head"><b>Backend · Minae Hong</b><span class="badge badge--outline">8-Member Team</span></div>
+  <dl class="meta">
+   <div><dt>Period</dt><dd>Sep 5 – Oct 20, 2025</dd></div>
+   <div><dt>Team Size</dt><dd>8 Members</dd></div>
+   <div><dt>Owned Scope</dt><dd>User, MyBar, Alerts</dd></div>
+   <div><dt>Controller Tests</dt><dd>4 Suites</dd></div>
+  </dl>
+  <hr>
+  <div class="brief">
+   <div><b>MyBar</b><span>Cocktail keep, remove, restore &amp; cursor-paginated lists</span></div>
+   <div><b>Members</b><span>Activity history queries, MyPage, ABV tier levels</span></div>
+   <div><b>Debugging</b><span>Isolated post-S3 startup error &amp; shared team fix</span></div>
+  </div>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="repo">github.com/prgrms-web-devcourse-final-project/WEB6_8_HaeDokCoding_BE</div></div></section>
+
+<section class="slide"><div class="chrome"><div>SSOUL · 8-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Ownership</span><h2 class="headline">Owned four user-domain backend API areas</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:54fr 46fr">
+ <div class="card card--core is-own"><div class="card-head"><h3>My Scope</h3><span class="badge badge--outline">Owned</span></div>
+  <div class="tree">
+   <div class="tree-node"><h4>MyBar</h4><p>Cocktail keep, remove, restore actions and recent-keep cursor pagination</p></div>
+   <div class="tree-node"><h4>Notification Management API</h4><p>Notification cursor lists, on/off toggles, mark-as-read, and delete</p></div>
+   <div class="tree-node"><h4>Members &amp; Activity History</h4><p>Member profiles plus cursor-based infinite scroll for comments and likes</p></div>
+   <div class="tree-node"><h4>MyPage &amp; Member Tiers</h4><p>Authored recipes, saved cocktails, and activity-point "My Alcohol Level" tiers</p></div>
+  </div>
+  <div class="inset" style="margin-top:auto">Shared Patterns: <strong>Cursor Pagination</strong>, <strong><code>@WebMvcTest</code> Suites</strong></div></div>
+ <div class="stack" style="grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0">
+  <div class="media"><div class="media-head"><span class="badge badge--neutral">Cocktail Recipes</span><span class="cap">Live Screen w/ MyBar Keep</span></div>
+   <div class="frame" style="background:#1a1a1a;padding:0"><img src="assets/cocktail_recipes.png" alt="SSOUL cocktail recipes and MyBar keep UI"></div></div>
+  <div style="display:grid;gap:6px">
+   <div style="font-size:13px;font-weight:700;color:var(--text-muted)">Teammate Scopes</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="team-row"><div class="t"><span class="role-code">BE</span>Real-Time Push</div><div class="d">SSE streams &amp; event delivery</div></div>
+    <div class="team-row"><div class="t"><span class="role-code">AI</span>Bartender Bot</div><div class="d">Spring AI · Gemini recs</div></div>
+    <div class="team-row"><div class="t"><span class="role-code">OPS</span>Deployment</div><div class="d">Docker · EC2 · Actions</div></div>
+    <div class="team-row"><div class="t"><span class="role-code">FE</span>Frontend</div><div class="d">Next.js · TypeScript</div></div>
+   </div>
+  </div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · SSOUL</div><div class="pg">02 / 07</div></div></section>
+
+<section class="slide"><div class="chrome"><div>SSOUL · 8-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Data &amp; API</span><h2 class="headline">Implemented idempotent re-save rules and cursor list APIs</h2></div><div class="slide-body">
+<div class="grid split-55">
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">ERD</span><span class="cap">Service Data Model</span></div>
+  <div class="frame" style="background:#282828;padding:0"><img src="assets/erd.png" alt="SSOUL service ERD"></div></div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card card--core is-own"><h3 class="as-h4">MyBar Re-Save Idempotency</h3><p class="compact">Re-saving a kept cocktail refreshes <code>keptAt</code> and restores soft-deleted rows; inserts only when absent to prevent duplicate entries.</p></div>
+  <div class="card is-own"><h3 class="as-h4">Cursor-Based Pagination</h3><p class="compact">Loads MyBar, activity history, and notifications continuously using the last item's cursor keyset.</p></div>
+  <div class="card is-own"><h3 class="as-h4">Controller Test Coverage</h3><p class="compact">Authored 4 <code>@WebMvcTest</code> suites covering notifications, activity history, MyBar, and profile APIs.</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · SSOUL</div><div class="pg">03 / 07</div></div></section>
+
+<section class="slide"><div class="chrome"><div>SSOUL · 8-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">UI</span><h2 class="headline">Displaying saved cocktails and ABV member tiers on MyPage</h2></div><div class="slide-body">
+<div class="grid split-55">
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">MyPage MyBar</span><span class="cap">Sorted by Recent Keep</span></div>
+  <div class="frame" style="background:#1a1a1a;padding:0"><img src="assets/mypage_mybar.png" alt="SSOUL MyPage MyBar screen showing saved cocktails"></div></div>
+ <div class="stack" style="grid-template-rows:auto 1fr">
+  <div class="media" style="padding:14px"><div class="media-head"><span class="badge badge--neutral">My Alcohol Level</span><span class="cap">Tier Progression</span></div>
+   <div class="frame" style="height:auto;padding:10px;background:#1a1a1a"><img src="assets/abv_levels.png" alt="ABV tier badges and character stages" style="max-height:110px"></div></div>
+  <div class="card is-own"><h3 class="as-h4">Activity Score &amp; Tier System</h3><p class="compact">Member tier titles and character icons update automatically based on cumulative activity points, inspired by cocktail ABV levels.</p><p class="compact" style="margin-top:10px">The MyBar tab lists kept cocktails in reverse chronological order and links directly to activity history and notification settings.</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · SSOUL</div><div class="pg">04 / 07</div></div></section>
+
+<section class="slide"><div class="chrome"><div>SSOUL · 8-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Troubleshooting</span><h2 class="headline">Isolated post-S3 startup errors and documented the fix for the team</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:44fr 56fr">
+ <div class="card">
+  <div class="before"><b>Issue</b>Local Spring Boot startup failed immediately after S3 code was merged.</div>
+  <div class="inset" style="margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:14.5px;line-height:1.8">CustomAuthenticationFilter<br>→ EntityManagerFactory<br>→ S3Client Creation Failure</div>
+  <p class="compact" style="margin-top:14px">Stack traces cascaded across multiple unrelated bean failures down to <code>S3Client</code> initialization.</p>
+  <div class="inset" style="margin-top:auto">Approach: <strong>Git Commit Diff · Exception Chain Tracing</strong></div>
+ </div>
+ <div class="card card--core is-own"><div class="card-head"><h3>Root-Cause Trace</h3><span class="badge badge--solid">Resolved</span></div>
+  <div class="steps">
+   <div data-n="1">Diffed the last working commit against the failing state to isolate changes to the S3 PR.</div>
+   <div data-n="2">Followed the nested exception chain to find a missing AWS region property inside <code>S3Client</code> instantiation.</div>
+   <div data-n="3">Disabled S3 auto-config in the local profile to restore local application startup.</div>
+  </div>
+  <div class="inset" style="margin-top:18px">Root Cause: <strong>Missing AWS S3 Region Configuration</strong></div>
+  <div class="result"><b>Shared</b>Documented root cause &amp; local setup checklist on GitHub Gist for all teammates.</div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · SSOUL</div><div class="pg">05 / 07</div></div></section>
+
+<section class="slide"><div class="chrome"><div>SSOUL · 8-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Retrospective &amp; Next</span><h2 class="headline">Expanding coverage with concurrency guards and query analysis</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:48fr 52fr">
+ <div class="stack" style="grid-template-rows:1fr 1fr">
+  <div class="card card--core"><div class="row"><span class="badge badge--solid">Outcome</span><span class="badge badge--outline">Verified Scope</span></div>
+   <p class="body" style="margin-top:12px">Delivered all four owned API domains and verified sequential MyBar update, restore, and insert paths. Used Codex CLI for targeted code refinement.</p></div>
+  <div class="card"><div class="row"><span class="badge badge--gold">Teamwork</span><span class="badge badge--neutral">Peer Review</span></div>
+   <p class="body" style="margin-top:12px">Shared the S3 boot diagnosis via GitHub Gist and scored 4.0+/5 across all 4 sprint peer reviews (5/5 from every final evaluator).</p></div>
+ </div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--1">01</div><div><h3 class="as-h4">Concurrent Request Guards</h3><p class="compact" style="margin-top:4px">Add unique constraints or DB locking to prevent duplicates under simultaneous save bursts.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">Notification Setting Hookup</h3><p class="compact" style="margin-top:4px">Wire user on/off preference checks directly into the live SSE dispatch pipeline.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><h3 class="as-h4">Query Plan &amp; Composite Index</h3><p class="compact" style="margin-top:4px">Inspect cursor-list execution plans and evaluate composite indexes for high-volume feeds.</p></div></div></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · SSOUL</div><div class="pg">06 / 07</div></div></section>
+
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 01 / 07 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>SSOUL</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+ <span class="kicker">Thank you</span>
+ <h2 class="outro" style="margin-top:16px">Consistent state updates and cursor APIs in a<br><em>Spring Boot user-domain backend</em></h2>
+ <p class="lead" style="margin-top:18px;max-width:860px">Inspect the backend repository, blog write-ups, and the S3 troubleshooting Gist below.</p>
+ <div class="cta-row"><a class="cta cta--primary" href="https://github.com/prgrms-web-devcourse-final-project/WEB6_8_HaeDokCoding_BE">GitHub Repo ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=84&amp;parentCategoryNo=84">Tech Blog ↗</a><a class="cta cta--ghost" href="https://gist.github.com/MEOHIN/ee66ded285f7b9a217525474df44409f">S3 Fix Gist ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
+ <div class="deck-nav">
+  <a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Summary Portfolio</span><em>Backend · Delivery · AI</em></a>
+  <a class="cur" href="../01_SSOUL/en.html"><b>01</b><span>SSOUL</span><em>Team API · Cursor · S3 Fix</em></a>
+  <a href="../02_TimeTrainer/en.html"><b>02</b><span>TimeTrainer</span><em>1:N Schema · SQL · AWS</em></a>
+  <a href="../03_Threads_자동화도구/en.html"><b>03</b><span>Threads Tool</span><em>Specs · AI Build · Tests</em></a>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · SSOUL</div><div><a href="./index.html" style="border-bottom:1px solid var(--border-core)">한국어 버전</a></div></div></section>
+</main>
+</body>
+</html>

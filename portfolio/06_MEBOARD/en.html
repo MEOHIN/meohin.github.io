@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite-lime">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>MEBOARD Portfolio — 19-Day CRUD &amp; JPA Personal Board | MEOHIN</title>
+<meta name="description" content="MEBOARD portfolio: 19-day solo Spring Boot sprint implementing authentication, post/comment CRUD, JPA mapping, and MyPage user activity history.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="canonical" href="https://meohin.github.io/portfolio/06_MEBOARD/en.html">
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/06_MEBOARD/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/06_MEBOARD/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/06_MEBOARD/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MEOHIN">
+<meta property="og:title" content="MEBOARD Portfolio — 19-Day CRUD &amp; JPA Personal Board | MEOHIN">
+<meta property="og:description" content="MEBOARD portfolio: 19-day solo Spring Boot sprint implementing authentication, post/comment CRUD, JPA mapping, and MyPage user activity history.">
+<meta property="og:url" content="https://meohin.github.io/portfolio/06_MEBOARD/en.html">
+<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MEBOARD Portfolio — 19-Day CRUD &amp; JPA Personal Board | MEOHIN">
+<meta name="twitter:description" content="MEBOARD portfolio: 19-day solo Spring Boot sprint implementing authentication, post/comment CRUD, JPA mapping, and MyPage user activity history.">
+<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="graphite-lime"] {
+  --canvas-viewport:#0a0a0c; --canvas-hero:#111113; --canvas-slide:#18181b;
+  --surface-card:#222226; --surface-inset:#141417;
+  --surface-core-start:#1f2419; --surface-core-end:#29301f;
+  --surface-tint:rgba(163,230,53,.14); --surface-badge-secondary:rgba(228,228,231,.10); --surface-before:rgba(251,146,60,.12);
+  --border-card:#303036; --border-subtle:#3a3a42; --border-core:#4f6629; --border-badge-gold:rgba(228,228,231,.28);
+  --accent-primary:#a3e635; --accent-primary-soft:#bef264;
+  --accent-secondary:#e4e4e7; --accent-tertiary:#fb923c; --accent-tertiary-soft:#fdba74;
+  --text-hero:#ffffff; --text-primary:#f4f4f5; --text-secondary:#b0b0b8; --text-muted:#a1a1aa;
+  --text-code:#d9f99d; --text-on-primary:#111113; --text-on-soft:#111113;
+  --text-on-secondary:#111113; --text-on-tertiary:#111113;
+  --media-bg:#111114; --code-bg:#0f0f12; --hl-row:rgba(190,242,100,.10); --selection:rgba(163,230,53,.30);
+  --glow-1:rgba(163,230,53,.16); --glow-2:rgba(251,146,60,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:normal}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.slide--hero>*{position:relative}
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.35;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-primary);display:inline-block}
+.title-block{margin-top:10px}
+.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
+.cover-title{margin-top:16px;font-size:44px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro{font-size:44px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
+.lead{font-size:17.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
+  font-variant-numeric:tabular-nums}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:24px 26px;
+  display:flex;flex-direction:column;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
+.card--hl{border:1.5px solid var(--accent-primary)}
+.card h3{font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
+.card h4,.card h3.as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:15.5px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.compact{font-size:14.5px;line-height:1.54;color:var(--text-secondary);text-wrap:pretty}
+.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.badge--gold{background:var(--surface-badge-secondary);color:var(--accent-secondary);border:1px solid var(--border-badge-gold)}
+.badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+.num--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:14.5px;line-height:1.55;color:var(--text-secondary)}
+.inset strong{color:var(--accent-primary-soft)}
+.media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.grid{display:grid;gap:20px;flex:1;min-height:0}
+.stack{display:grid;gap:16px;min-height:0}
+.stack>.card{justify-content:center}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.span-bar{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
+.span-bar::before,.span-bar::after{content:"";flex:1;height:1px;background:var(--border-core)}
+.summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
+  font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.summary strong{color:var(--accent-primary-soft)}
+.spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-hero)}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.spec .meta dd{margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
+.spec .brief{display:grid;gap:12px}
+.spec .brief div{font-size:15px;line-height:1.52;color:var(--text-secondary);display:grid;grid-template-columns:86px 1fr;gap:10px}
+.spec .brief b{color:var(--accent-primary-soft);font-size:13px;font-weight:700;padding-top:2px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
+.cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
+.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
+.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:none;padding:0;gap:0;display:block}
+  .slide{break-after:page;page-break-after:always}
+}
+main{display:flex;flex-direction:column;align-items:center;gap:28px}
+</style>
+</head>
+<body>
+<main>
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 06 / 07 · Solo Study (Unlaunched)</div><div class="brand"><i></i>MEBOARD</div></div>
+<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+ <div>
+  <span class="kicker">CRUD Practice Sprint · Jan – Mar 2025</span>
+  <h1 class="cover-title">Scoped goal setting and 19-day<br><em>personal board</em> MEBOARD</h1>
+  <p class="lead" style="margin-top:18px">A solo practice board implementing registration, authentication, post/comment CRUD, and MyPage user activity history. Built as a pre-production CRUD exercise.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Java</span><span class="pill dot">Spring Boot</span><span class="pill dot">Spring Data JPA</span><span class="pill dot">Spring Security</span><span class="pill dot">MySQL</span><span class="pill dot">Thymeleaf</span></div>
+ </div>
+ <div class="spec">
+  <div class="spec-head"><b>Full-Stack · Minae Hong</b><span class="badge badge--outline">Solo (Unlaunched)</span></div>
+  <dl class="meta">
+   <div><dt>Period</dt><dd>Jan – Mar 2025</dd></div>
+   <div><dt>Effort</dt><dd>19 days · 57 hrs</dd></div>
+   <div><dt>Domain</dt><dd>Board · Auth · Logs</dd></div>
+   <div><dt>Status</dt><dd>Study (Unlaunched)</dd></div>
+  </dl>
+  <hr>
+  <div class="brief">
+   <div><b>CRUD</b><span>Posts, comments, search &amp; filtering operations</span></div>
+   <div><b>Security</b><span>Spring Security login, signup, profile editing</span></div>
+   <div><b>JPA</b><span>User-Post-Comment relation activity queries</span></div>
+  </div>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="repo">github.com/MEOHIN/meboard</div></div></section>
+
+<section class="slide"><div class="chrome"><div>MEBOARD · Solo Project (Unlaunched)</div><div class="brand"><i></i>MEBOARD</div></div><div class="title-block"><span class="kicker">Project Overview</span><h2 class="headline">Prioritized essential features across a 19-day incremental build</h2></div><div class="slide-body">
+<div class="span-bar">Solo Delivery · ~3 Hours/Day · 19 Days (57 Hours Total)</div>
+<div class="grid cols-4">
+ <div class="card card--core card--hl"><div class="card-head"><h3 class="as-h4">Scoping</h3><span class="badge badge--solid">01</span></div>
+  <p class="body" style="margin-top:10px">Defined core board and member flows upfront and split work into daily sprint targets.</p><div class="inset" style="margin-top:auto">Schedule: <strong>19-Day Daily Targets</strong></div></div>
+ <div class="card"><div class="card-head"><h3 class="as-h4">Data Model</h3><span class="badge badge--outline">02</span></div>
+  <p class="body" style="margin-top:10px">Mapped User, Post, and Comment JPA associations to support user activity queries.</p><div class="inset" style="margin-top:auto">Entities: <strong>User · Post · Comment</strong></div></div>
+ <div class="card"><div class="card-head"><h3 class="as-h4">Features</h3><span class="badge badge--outline">03</span></div>
+  <p class="body" style="margin-top:10px">Built CRUD, search filtering, Spring Security auth, and profile editing views.</p><div class="inset" style="margin-top:auto">Scope: <strong>CRUD · Search · Security</strong></div></div>
+ <div class="card"><div class="card-head"><h3 class="as-h4">Wrap-Up</h3><span class="badge badge--neutral">04</span></div>
+  <p class="body" style="margin-top:10px">Logged next steps for REST API separation and OAuth before joining Devcourse team projects.</p><div class="inset" style="margin-top:auto">Next: <strong>REST API · OAuth</strong></div></div>
+</div>
+<div class="summary">Classification: <strong>CRUD Practice Solo Project</strong> (never operated in production or served external traffic)</div>
+</div><div class="footer"><div>MEOHIN Portfolio · MEBOARD</div><div class="pg">02 / 06</div></div></section>
+
+<section class="slide"><div class="chrome"><div>MEBOARD · Solo Project (Unlaunched)</div><div class="brand"><i></i>MEBOARD</div></div><div class="title-block"><span class="kicker">UI Showcase</span><h2 class="headline">Board list search UI and MyPage activity history views</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+ <div class="media"><div class="media-head"><span class="badge badge--outline">Board List</span><span class="cap">Search · Filtering · Paging</span></div>
+  <div class="frame"><img src="assets/board_list.png" alt="MEBOARD post list and search screen"></div></div>
+ <div class="media"><div class="media-head"><span class="badge badge--outline">MyPage</span><span class="cap">Profile Edit &amp; Activity Logs</span></div>
+  <div class="frame"><img src="assets/mypage_profile.png" alt="MEBOARD MyPage profile edit and activity history"></div></div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · MEBOARD</div><div class="pg">03 / 06</div></div></section>
+
+<section class="slide"><div class="chrome"><div>MEBOARD · Solo Project (Unlaunched)</div><div class="brand"><i></i>MEBOARD</div></div><div class="title-block"><span class="kicker">Core Implementation</span><h2 class="headline">Practiced JPA entity mapping alongside Spring Security member flows</h2></div><div class="slide-body">
+<div class="grid cols-3">
+ <div class="card card--core"><h3 class="as-h4">CRUD · Search · Filtering</h3>
+  <p class="body">Implemented post and comment lifecycle endpoints paired with conditional keyword queries and board filters.</p>
+  <div class="inset" style="margin-top:auto">Focus: <strong>Search &amp; Filter Queries</strong></div></div>
+ <div class="card"><h3 class="as-h4">Spring Security Member Flows</h3>
+  <p class="body">Implemented registration, login, logout, and authenticated profile modification with form validation.</p>
+  <div class="inset" style="margin-top:auto">Focus: <strong>Auth &amp; Profile Edits</strong></div></div>
+ <div class="card"><h3 class="as-h4">JPA Activity Aggregation</h3>
+  <p class="body">Connected User, Post, and Comment entities via JPA mappings to gather a member's posts and comments on MyPage.</p>
+  <div class="inset" style="margin-top:auto">Focus: <strong>Relational Mapping</strong></div></div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · MEBOARD</div><div class="pg">04 / 06</div></div></section>
+
+<section class="slide"><div class="chrome"><div>MEBOARD · Solo Project (Unlaunched)</div><div class="brand"><i></i>MEBOARD</div></div><div class="title-block"><span class="kicker">Retrospective &amp; Next</span><h2 class="headline">Documented architectural next steps identified during this unlaunched exercise</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:48fr 52fr">
+ <div class="stack" style="grid-template-rows:1fr 1fr">
+  <div class="card card--core"><div class="row"><span class="badge badge--solid">Built</span><span class="badge badge--outline">Verified</span></div>
+   <p class="body" style="margin-top:12px">Completed full board and MyPage flows on Thymeleaf, jQuery, Materialize, Spring Boot, JPA, and MySQL under daily timeboxing.</p></div>
+  <div class="card"><div class="row"><span class="badge badge--gold">Scope Note</span><span class="badge badge--neutral">Unlaunched</span></div>
+   <p class="body" style="margin-top:12px">Built strictly for personal CRUD practice with no production metrics; evolved into REST API architectures in later team projects.</p></div>
+ </div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--1">01</div><div><h3 class="as-h4">Separate REST API &amp; SPA</h3><p class="compact" style="margin-top:4px">Split Thymeleaf SSR templates into JSON REST APIs and a decoupled frontend client.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">Add OAuth2 Social Login</h3><p class="compact" style="margin-top:4px">Extend form login to support OAuth2 provider authentication alongside local accounts.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><h3 class="as-h4">Granular Auth &amp; Pagination</h3><p class="compact" style="margin-top:4px">Refine author/admin authorization guards and optimize large-dataset list pagination.</p></div></div></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · MEBOARD</div><div class="pg">05 / 06</div></div></section>
+
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 06 / 07 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>MEBOARD</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+ <span class="kicker">Thank you</span>
+ <h2 class="outro" style="margin-top:16px">19-day CRUD sprint and JPA mapping<br><em>personal board</em> MEBOARD</h2>
+ <p class="lead" style="margin-top:18px;max-width:860px">Explore the source repository and other project portfolios below.</p>
+ <div class="cta-row"><a class="cta cta--primary" href="https://github.com/MEOHIN/meboard">GitHub Repo ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/meohin">Tech Blog ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
+ <div class="deck-nav">
+  <a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Summary Portfolio</span><em>Backend · Delivery · AI</em></a>
+  <a href="../02_TimeTrainer/en.html"><b>02</b><span>TimeTrainer</span><em>1:N Schema · SQL · AWS</em></a>
+  <a class="cur" href="../06_MEBOARD/en.html"><b>06</b><span>MEBOARD</span><em>19-Day CRUD · JPA</em></a>
+  <a href="../07_SBB/en.html"><b>07</b><span>SBB</span><em>Spring Intro · H2/PG</em></a>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · MEBOARD</div><div><a href="./index.html" style="border-bottom:1px solid var(--border-core)">한국어 버전</a></div></div></section>
+</main>
+</body>
+</html>

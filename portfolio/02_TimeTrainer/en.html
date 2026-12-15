@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cobalt-amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>TimeTrainer Portfolio — Task Time Estimation Web Service | MEOHIN</title>
+<meta name="description" content="TimeTrainer portfolio: 1:N Task-TaskMeasures modeling, native SQL aggregation, custom Spring Security auth, and AWS Lightsail/Nginx/SSL deployment.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="canonical" href="https://meohin.github.io/portfolio/02_TimeTrainer/en.html">
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/02_TimeTrainer/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/02_TimeTrainer/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/02_TimeTrainer/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MEOHIN">
+<meta property="og:title" content="TimeTrainer Portfolio — Task Time Estimation Web Service | MEOHIN">
+<meta property="og:description" content="TimeTrainer portfolio: 1:N Task-TaskMeasures modeling, native SQL aggregation, custom Spring Security auth, and AWS Lightsail/Nginx/SSL deployment.">
+<meta property="og:url" content="https://meohin.github.io/portfolio/02_TimeTrainer/en.html">
+<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TimeTrainer Portfolio — Task Time Estimation Web Service | MEOHIN">
+<meta name="twitter:description" content="TimeTrainer portfolio: 1:N Task-TaskMeasures modeling, native SQL aggregation, custom Spring Security auth, and AWS Lightsail/Nginx/SSL deployment.">
+<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="cobalt-amber"] {
+  --canvas-viewport:#090d16; --canvas-hero:#0e131f; --canvas-slide:#131926;
+  --surface-card:#1b2333; --surface-inset:#111724;
+  --surface-core-start:#17223b; --surface-core-end:#1e2e52;
+  --surface-tint:rgba(59,130,246,.15); --surface-badge-secondary:rgba(251,191,36,.12); --surface-before:rgba(244,63,94,.12);
+  --border-card:#28344a; --border-subtle:#31405c; --border-core:#2c528c; --border-badge-gold:rgba(251,191,36,.34);
+  --accent-primary:#2563eb; --accent-primary-soft:#93c5fd;
+  --accent-secondary:#fbbf24; --accent-tertiary:#be123c; --accent-tertiary-soft:#fda4af;
+  --text-hero:#ffffff; --text-primary:#f3f6fb; --text-secondary:#b4c1d6; --text-muted:#8b9bb5;
+  --text-code:#bfdbfe; --text-on-primary:#ffffff; --text-on-soft:#0b1730;
+  --text-on-secondary:#241a05; --text-on-tertiary:#ffffff;
+  --media-bg:#0d1320; --code-bg:#0c111d; --hl-row:rgba(147,197,253,.10); --selection:rgba(59,130,246,.35);
+  --glow-1:rgba(59,130,246,.24); --glow-2:rgba(251,191,36,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:normal}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero>*{position:relative}
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.35;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
+.title-block{margin-top:10px}
+.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
+.cover-title{margin-top:16px;font-size:44px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro{font-size:44px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
+.lead{font-size:17.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
+  font-variant-numeric:tabular-nums}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:22px 24px;
+  display:flex;flex-direction:column;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
+.card--hl{border:1.5px solid var(--accent-secondary)}
+.card h3{font-size:20px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
+.card h4,.card h3.as-h4{font-size:17px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:16px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.compact{font-size:14.5px;line-height:1.54;color:var(--text-secondary);text-wrap:pretty}
+.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.badge--gold{background:var(--surface-badge-secondary);color:var(--accent-secondary);border:1px solid var(--border-badge-gold)}
+.badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.num{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+.num--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:14.5px;line-height:1.54;color:var(--text-secondary)}
+.inset strong{color:var(--accent-primary-soft)}
+.media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.grid{display:grid;gap:20px;flex:1;min-height:0}
+.stack{display:grid;gap:16px;min-height:0}
+.stack>.card{justify-content:center}
+.split-55{grid-template-columns:1.2fr 1fr}
+.summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
+  font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.summary strong{color:var(--accent-secondary)}
+.before{background:var(--surface-before);border-radius:10px;padding:11px 15px;font-size:14.5px;line-height:1.52;color:var(--text-secondary)}
+.before b{color:var(--accent-tertiary-soft);font-weight:700;margin-right:6px}
+.steps{display:grid;gap:8px;margin-top:12px}
+.steps div{font-size:15px;line-height:1.54;color:var(--text-secondary);padding-left:24px;position:relative;text-wrap:pretty}
+.steps div::before{content:attr(data-n);position:absolute;left:0;top:0;color:var(--accent-primary-soft);font-weight:800}
+.result{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-subtle);font-size:14.5px;line-height:1.54;color:var(--text-secondary)}
+.result b{color:var(--accent-secondary);margin-right:6px}
+.spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.spec .meta dd{margin-top:4px;font-size:16px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
+.spec-grid .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.spec-grid .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec-grid .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.spec-grid .meta dd{margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec .brief{display:grid;gap:12px}
+.spec .brief div{font-size:15px;line-height:1.52;color:var(--text-secondary);display:grid;grid-template-columns:92px 1fr;gap:10px}
+.spec .brief b{color:var(--accent-secondary);font-size:13px;font-weight:700;padding-top:2px}
+.erd{display:grid;align-items:center;gap:0;min-height:0}
+.ent{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:12px;overflow:hidden;align-self:center}
+.ent.own{border-color:var(--border-core)}
+.ent .ent-h{font-family:"JetBrains Mono",monospace;font-size:14.5px;font-weight:600;padding:9px 14px;background:var(--surface-tint);
+  color:var(--accent-primary-soft);border-bottom:1px solid var(--border-core);display:flex;justify-content:space-between;align-items:center}
+.ent .ent-h span{font-family:Pretendard,sans-serif;font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.ent ul{list-style:none;padding:6px 0}
+.ent li{display:flex;justify-content:space-between;gap:12px;padding:3px 14px;font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.5;color:var(--text-secondary)}
+.ent li i{font-style:normal;color:var(--text-muted)}
+.ent li.key{color:var(--text-primary)}
+.ent li.hl{background:var(--hl-row);color:var(--accent-primary-soft)}
+.rel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 6px;font-family:"JetBrains Mono",monospace;
+  font-size:13px;font-weight:600;color:var(--accent-secondary);white-space:nowrap}
+.rel::before{content:"";width:100%;min-width:36px;height:1px;background:var(--border-core)}
+.enum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.enum code{padding:3px 9px;border:1px solid var(--border-subtle);border-radius:6px;font-size:13.5px}
+.enum code.on{border-color:var(--border-core);color:var(--accent-primary-soft)}
+.arrow{color:var(--text-muted);font-size:15px}
+.code{font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.68;background:var(--code-bg);border:1px solid var(--border-card);
+  border-radius:12px;padding:14px 16px;color:var(--text-secondary);white-space:pre;overflow:hidden}
+.code .k{color:var(--accent-secondary)}
+.code .c{color:var(--text-muted)}
+.code .s{color:var(--text-code)}
+.code .hl{display:inline-block;width:calc(100% + 36px);margin:0 -18px;padding:4px 18px;background:var(--hl-row);
+  box-shadow:inset 2px 0 0 var(--accent-primary-soft)}
+.code-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.code-cap span{font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
+.cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
+.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
+.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+main{display:flex;flex-direction:column;align-items:center;gap:28px}
+</style>
+</head>
+<body>
+<main>
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 02 / 07 · Solo Project</div><div class="brand"><i></i>TimeTrainer</div></div>
+<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+ <div>
+  <span class="kicker">Java · Spring Web Service</span>
+  <h1 class="cover-title">Comparing estimated vs. actual work time:<br><em>TimeTrainer</em> web service</h1>
+  <p class="lead" style="margin-top:18px">A web service where users enter estimated task durations beforehand and track actual elapsed time with a timer. Separates tasks from measurement logs to calculate net active work time excluding pauses.</p>
+  <div class="pills" style="margin-top:24px"><span class="pill dot">Java</span><span class="pill dot">Spring Boot</span><span class="pill dot">MySQL</span><span class="pill dot">Native SQL</span><span class="pill dot">AWS Lightsail</span><span class="pill dot">Nginx</span></div>
+ </div>
+ <div class="spec">
+  <div class="spec-head"><b>Full-Stack · Minae Hong</b><span class="badge badge--gold">Solo Project</span></div>
+  <dl class="meta">
+   <div><dt>Period</dt><dd>Nov 2022 – Feb 2024</dd></div>
+   <div><dt>Team Size</dt><dd>Solo (1 Person)</dd></div>
+   <div><dt>Git Commits</dt><dd>649 Commits</dd></div>
+   <div><dt>Deployment</dt><dd>Feb 22, 2024 AWS</dd></div>
+  </dl>
+  <hr>
+  <div class="brief">
+   <div><b>Data Model</b><span><code>Task</code> 1 : N <code>TaskMeasures</code>, enum converter</span></div>
+   <div><b>Native SQL</b><span>Fetch latest measurement per task cleanly</span></div>
+   <div><b>Auth</b><span>Custom MySQL auth via Spring Security</span></div>
+  </div>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="repo">github.com/MEOHIN/todo-pe</div></div></section>
+
+<section class="slide"><div class="chrome"><div>TimeTrainer · Solo Project</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Project Lifecycle</span><h2 class="headline">Delivered across 649 commits from planning docs to AWS deployment</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:46fr 54fr;gap:20px">
+ <div class="stack" style="grid-template-rows:repeat(4,auto) auto;gap:9px;align-content:space-between">
+  <div class="card" style="padding:11px 14px;flex-direction:row;align-items:center;gap:12px">
+   <div class="num num--1" style="width:32px;height:32px;font-size:13px">01</div>
+   <div><h3 class="as-h4" style="font-size:15.5px">Planning</h3><p class="compact" style="font-size:13.5px;margin-top:2px">Nov 2022 personas, wireframes, information architecture, and user flows</p></div>
+  </div>
+  <div class="card card--core card--hl" style="padding:11px 14px;flex-direction:row;align-items:center;gap:12px">
+   <div class="num num--2" style="width:32px;height:32px;font-size:13px">02</div>
+   <div><h3 class="as-h4" style="font-size:15.5px">Data Design</h3><p class="compact" style="font-size:13.5px;margin-top:2px">Split <code>Task</code> 1 : N <code>TaskMeasures</code>, enum + <code>AttributeConverter</code></p></div>
+  </div>
+  <div class="card" style="padding:11px 14px;flex-direction:row;align-items:center;gap:12px">
+   <div class="num num--3" style="width:32px;height:32px;font-size:13px">03</div>
+   <div><h3 class="as-h4" style="font-size:15.5px">Development</h3><p class="compact" style="font-size:13.5px;margin-top:2px">Mar 2023 – Jan 2024 Spring Boot, JPA, MySQL build + 199 blog posts</p></div>
+  </div>
+  <div class="card card--core card--hl" style="padding:11px 14px;flex-direction:row;align-items:center;gap:12px">
+   <div class="num num--3" style="width:32px;height:32px;font-size:13px">04</div>
+   <div><h3 class="as-h4" style="font-size:15.5px">Server &amp; Deploy</h3><p class="compact" style="font-size:13.5px;margin-top:2px">Feb 22, 2024 AWS Lightsail, Nginx, SSL deployment &amp; March code cleanup</p></div>
+  </div>
+  <div class="summary" style="margin-top:0;padding:10px 14px;font-size:14px">Rebrands: <strong>todo-perspective</strong> → <strong>TimeTODO</strong> → <strong>TimeTrainer</strong></div>
+ </div>
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">Initial Wireframe</span><span class="cap">Figma 4-Screen Flow (TimeTODO)</span></div>
+  <div class="frame"><img src="assets/timetrainer_wireframe.png" alt="TimeTODO initial 4-screen Figma wireframe"></div></div>
+</div>
+</div><div class="footer"><div>MEOHIN Portfolio · TimeTrainer</div><div class="pg">02 / 08</div></div></section>
+
+<section class="slide"><div class="chrome"><div>TimeTrainer · Solo Project</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Data Model</span><h2 class="headline">Accumulating multiple measurement rows per task to record work sessions</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:58fr 42fr">
+ <div class="card" style="padding:22px 24px">
+  <div class="code-cap"><span class="badge badge--neutral">Entity Relationship</span><span>JPA Schema · Both tables link to member via <code>site_user_id</code></span></div>
+  <div class="erd" style="grid-template-columns:1fr 64px 1fr;flex:1">
+   <div class="ent"><div class="ent-h">task <span>Task</span></div><ul>
+    <li class="key">id <i>PK</i></li><li>subject <i>varchar(60)</i></li><li>description <i>varchar(600)</i></li><li>estimated_at <i>est(min)</i></li>
+    <li class="hl">status <i>STANDBY default</i></li><li>site_user_id <i>FK</i></li><li>created_at <i>datetime</i></li></ul></div>
+   <div class="rel">1 : N</div>
+   <div class="ent own"><div class="ent-h">task_measures <span>Logs</span></div><ul>
+    <li class="key">id <i>PK</i></li><li>task_id <i>FK</i></li><li class="hl">start_time</li><li class="hl">pause_time</li><li class="hl">continue_time</li><li class="hl">complete_time</li>
+    <li>elapsed_paused_time <i>sec</i></li><li>total_elapsed_time <i>sec</i></li></ul></div>
+  </div>
+  <div style="margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:13px;font-weight:700;color:var(--text-muted)">TaskStatus</span>
+   <div class="enum"><code class="on">STANDBY</code><span class="arrow">→</span><code class="on">ING</code><span class="arrow">⇄</span><code class="on">PAUSE</code><span class="arrow">→</span><code class="on">STANDBY</code></div>
+   <span style="font-size:14.5px;color:var(--text-secondary)">Completing returns to standby and closes 1 log row</span></div>
+ </div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card card--core"><h3 class="as-h4">1 Session = 1 Measure Row</h3><p class="compact">Creates a <code>task_measures</code> row on start and locates the active session where completion time is null.</p></div>
+  <div class="card"><h3 class="as-h4">Enum via AttributeConverter</h3><p class="compact">Persists states as readable string columns via <code>AttributeConverter</code>, throwing on unrecognized DB values.</p></div>
+  <div class="card"><h3 class="as-h4">Seconds-Level Accumulation</h3><p class="compact">Adds interval pause durations into <code>elapsed_paused_time</code> and sums the final active slice on completion.</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · TimeTrainer</div><div class="pg">03 / 08</div></div></section>
+
+<section class="slide"><div class="chrome"><div>TimeTrainer · Solo Project</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Native SQL</span><h2 class="headline">Fetching task lists alongside each task's single latest measurement record</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:57fr 43fr">
+ <div class="card" style="padding:20px 22px">
+  <div class="code-cap"><span class="badge badge--outline">TaskWithMeasuresRepository</span><span>Commit e9f3457 (Dec 11, 2023)</span></div>
+  <div class="code" style="flex:1;font-size:15.5px;line-height:1.72"><span class="k">SELECT</span> t1.id <span class="k">AS</span> taskId, t1.subject, t1.status,
+       tm.start_time, tm.pause_time, tm.continue_time,
+       tm.elapsed_paused_time
+<span class="k">FROM</span> (
+<span class="hl">  <span class="k">SELECT</span> t.*, <span class="k">MAX</span>(tm.id) <span class="k">AS</span> tm_id</span>
+  <span class="k">FROM</span> task t
+<span class="hl">  <span class="k">LEFT JOIN</span> task_measures tm <span class="k">ON</span> t.id = tm.task_id</span>
+  <span class="k">WHERE</span> t.site_user_id = :siteUserId
+  <span class="k">GROUP BY</span> t.id
+) <span class="k">AS</span> t1
+<span class="k">LEFT JOIN</span> task_measures tm <span class="k">ON</span> tm.id = t1.tm_id
+<span class="k">ORDER BY</span> tm.start_time <span class="k">DESC</span>;</div>
+  <p class="compact" style="margin-top:12px">Abbreviated for display; backed by <code>@Query(nativeQuery = true)</code>.</p>
+ </div>
+ <div class="stack" style="grid-template-rows:auto 1fr auto">
+  <div class="before"><b>Before</b>Derived method query <code>findDistinctBySiteUser&shy;OrderByTaskMeasuresListStartTimeDesc</code> loaded full <code>Task</code> entities.</div>
+  <div class="card card--core" style="justify-content:center"><h3 class="as-h4">Refactored Query Design</h3>
+   <div class="steps" style="margin-top:10px">
+    <div data-n="1">Selects the latest log ID per task using <code>MAX(tm.id)</code> inside a subquery.</div>
+    <div data-n="2">Keeps unstarted tasks visible via <code>LEFT JOIN</code> on <code>task_measures</code>.</div>
+    <div data-n="3">Projects only UI-needed columns through <code>TaskWithMeasures</code> interface.</div>
+   </div></div>
+  <div class="inset">Later added <code>pause_time</code> &amp; <code>continue_time</code> to <strong>render live timer states straight from the list</strong>.</div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · TimeTrainer</div><div class="pg">04 / 08</div></div></section>
+
+<section class="slide"><div class="chrome"><div>TimeTrainer · Solo Project</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">UI Showcase</span><h2 class="headline">Displaying net work time in the browser with pauses subtracted</h2></div><div class="slide-body">
+<div class="grid split-55">
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">Task List Screen</span><span class="cap">Estimates &amp; Running Timers</span></div>
+  <div class="frame"><img src="assets/task_timer.png" alt="TimeTrainer task list screen showing estimates and paused timer"></div></div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card card--core"><h3 class="as-h4">Estimated vs. Actual Time</h3><p class="compact">Shows the calculated elapsed work duration side-by-side next to each task's <code>estimated_at</code> budget.</p></div>
+  <div class="card"><h3 class="as-h4">State-Driven Action Controls</h3><p class="compact">Renders Start, Pause, Resume, or Complete buttons dynamically according to Standby, Running, and Paused states.</p></div>
+  <div class="card"><h3 class="as-h4">1s Client Ticks &amp; Server Sync</h3><p class="compact">Updates timers smoothly at 1-second intervals in the browser, syncs periodically to the server, and plots per-user stats.</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · TimeTrainer</div><div class="pg">05 / 08</div></div></section>
+
+<section class="slide"><div class="chrome"><div>TimeTrainer · Solo Project</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Troubleshooting</span><h2 class="headline">Custom MySQL Spring Security authentication and Lightsail operations</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:62fr 38fr">
+ <div class="card card--core"><div class="card-head"><h3>MySQL User Auth Integration</h3><span class="badge badge--solid">Spring Security</span></div>
+  <div class="before" style="margin-top:14px"><b>Issue</b>Needed to validate login passwords directly against the MySQL member table rather than default memory auth.</div>
+  <div class="steps">
+   <div data-n="1">Implemented <code>MySQLAuthenticationProvider</code> extending <code>AuthenticationProvider</code>.</div>
+   <div data-n="2">Looked up member records via <code>loadUserByUsername</code> and verified hashes with <code>passwordEncoder.matches</code>.</div>
+   <div data-n="3">Throws <code>BadCredentialsException</code> on mismatch or returns an authenticated token on success.</div>
+  </div>
+  <div class="code" style="margin-top:16px;font-size:14px;padding:12px 14px"><span class="c">// MySQLAuthenticationProvider.authenticate()</span>
+UserDetails mySQLUser = userSecurityService.loadUserByUsername(userId);
+<span class="k">if</span> (!passwordEncoder.matches(pw, mySQLUser.getPassword()))
+    <span class="k">throw new</span> BadCredentialsException(authentication.getName());
+<span class="k">return new</span> UsernamePasswordAuthenticationToken(userId, pw, ...);</div>
+  <div class="result"><b>Outcome</b>Registration and login authenticate reliably against MySQL user records.</div></div>
+ <div class="card"><div class="card-head"><h3>Web Hosting &amp; CPU Review</h3><span class="badge badge--outline">AWS Lightsail</span></div>
+  <div class="before" style="margin-top:14px"><b>Issue</b>Observed CPU utilization peaking to maximum even with a single active user.</div>
+  <div class="steps">
+   <div data-n="1">Confirmed the CPU spike persisted even after restarting the Lightsail instance.</div>
+   <div data-n="2">Concluded free-tier hosting and documented query &amp; resource sizing review items.</div>
+  </div>
+  <div class="inset" style="margin-top:18px;display:grid;gap:6px">Stack<div class="pills" style="margin-top:4px"><span class="pill">Lightsail Free Tier</span><span class="pill">Nginx</span><span class="pill">SSL Cert</span></div></div>
+  <div class="result"><b>Logged</b>Documented query profiling and instance sizing as next-step improvements.</div></div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · TimeTrainer</div><div class="pg">06 / 08</div></div></section>
+
+<section class="slide"><div class="chrome"><div>TimeTrainer · Solo Project</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Outcome &amp; Next Step</span><h2 class="headline">Carried state design, query patterns, and tests into later team projects</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:40fr 60fr">
+ <div class="card card--core"><div class="row"><span class="badge badge--solid">Outcome</span></div>
+  <p class="body" style="margin-top:14px">Deployed to <code>timetrainer.net</code> on Feb 22, 2024 and published source code with DB dumps.</p>
+  <div class="spec-grid" style="margin-top:6px"><dl class="meta" style="margin-top:12px">
+   <div><dt>Commits</dt><dd>649</dd></div><div><dt>Dev Logs</dt><dd>199 blog posts</dd></div>
+   <div><dt>DB Dump</dt><dd>2023-12-01</dd></div><div><dt>Tables</dt><dd>task, task_measures</dd></div></dl></div>
+  <div class="inset" style="margin-top:auto">Next Decks: <strong>01 SSOUL</strong>, <strong>03 Threads Tool</strong></div></div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap;align-items:flex-start"><div class="num num--1">01</div><div><h3 class="as-h4">TaskStatus Enum → Rental State</h3><p class="compact" style="margin-top:4px">Built on 3-stage <code>TaskStatus</code> experience to filter only active <code>APPROVED</code> rental records during BOOKBOOK return transitions.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap;align-items:flex-start"><div class="num num--2">02</div><div><h3 class="as-h4">Latest-First SQL → Cursor Paging</h3><p class="compact" style="margin-top:4px">Advanced from <code>start_time DESC</code> sorting to keyset cursor pagination <code>(kept_at, id)</code> for SSOUL MyBar feeds.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap;align-items:flex-start"><div class="num num--3">03</div><div><h3 class="as-h4">Tests Alongside Implementation</h3><p class="compact" style="margin-top:4px">Carried query-count checks in <code>@SpringBootTest</code> into 4 dedicated <code>@WebMvcTest</code> controller test files in SSOUL.</p></div></div></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · TimeTrainer</div><div class="pg">07 / 08</div></div></section>
+
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 02 / 07 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>TimeTrainer</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+ <span class="kicker">Thank you</span>
+ <h2 class="outro" style="margin-top:16px">Separated task-measure modeling and<br><em>end-to-end delivery</em> in Spring Boot</h2>
+ <p class="lead" style="margin-top:18px;max-width:860px">Review the source code, SQL dumps, and 15 months of development notes below.</p>
+ <div class="cta-row"><a class="cta cta--primary" href="https://github.com/MEOHIN/todo-pe">GitHub Repo ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=16&amp;parentCategoryNo=16">199 Blog Posts ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
+ <div class="deck-nav">
+  <a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Summary Portfolio</span><em>Backend · Delivery · AI</em></a>
+  <a href="../01_SSOUL/en.html"><b>01</b><span>SSOUL</span><em>Team API · Cursor · S3 Fix</em></a>
+  <a class="cur" href="../02_TimeTrainer/en.html"><b>02</b><span>TimeTrainer</span><em>1:N Schema · SQL · AWS</em></a>
+  <a href="../03_Threads_자동화도구/en.html"><b>03</b><span>Threads Tool</span><em>Specs · AI Build · Tests</em></a>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · TimeTrainer</div><div><a href="./index.html" style="border-bottom:1px solid var(--border-core)">한국어 버전</a></div></div></section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lavender-champagne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Summary Portfolio — Java/Spring Boot &amp; AI-Driven Product Engineer | MEOHIN</title>
+<meta name="description" content="13-slide portfolio summary of MEOHIN (Minae Hong): Java/Spring Boot architecture, state consistency, AWS operations, and AI-assisted product delivery.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="canonical" href="https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/en.html">
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MEOHIN">
+<meta property="og:title" content="Summary Portfolio — Java/Spring Boot &amp; AI-Driven Product Engineer | MEOHIN">
+<meta property="og:description" content="13-slide portfolio summary of MEOHIN (Minae Hong): Java/Spring Boot architecture, state consistency, AWS operations, and AI-assisted product delivery.">
+<meta property="og:url" content="https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/en.html">
+<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Summary Portfolio — Java/Spring Boot &amp; AI-Driven Product Engineer | MEOHIN">
+<meta name="twitter:description" content="13-slide portfolio summary of MEOHIN (Minae Hong): Java/Spring Boot architecture, state consistency, AWS operations, and AI-assisted product delivery.">
+<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="lavender-champagne"] {
+  --canvas-viewport:#0b0c10; --canvas-hero:#121318; --canvas-slide:#16181d;
+  --surface-card:#1f2229; --surface-inset:#13151a;
+  --surface-core-start:#1f1c30; --surface-core-end:#29253e;
+  --surface-tint:#251e38; --surface-badge-secondary:#2b261d; --surface-before:#2a191e;
+  --border-card:#2c2f35; --border-subtle:#353942; --border-core:#4c3a7d; --border-badge-gold:#4a4229;
+  --accent-primary:#744ce6; --accent-primary-soft:#c4b5fd;
+  --accent-secondary:#f3e5ab; --accent-tertiary:#d6333f; --accent-tertiary-soft:#fca5a5;
+  --text-hero:#ffffff; --text-primary:#f5f6f8; --text-secondary:#b8c0ce; --text-muted:#949db0;
+  --text-code:#d4ccf7; --text-on-primary:#ffffff; --text-on-soft:#1a1233;
+  --text-on-secondary:#2a2410; --text-on-tertiary:#ffffff;
+  --media-bg:#101116; --code-bg:#0f1014; --hl-row:rgba(196,181,253,.10); --selection:rgba(116,76,230,.35);
+  --glow-1:rgba(116,76,230,.24); --glow-2:rgba(243,229,171,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:normal}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.slide--hero>*{position:relative}
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.35;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
+.legend{display:flex;gap:14px;align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .own{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
+.legend .team{width:0;height:14px;border-left:1px dashed var(--text-muted);display:inline-block}
+.title-block{margin-top:10px}
+.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
+.cover-title{margin-top:16px;font-size:44px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro{font-size:44px;font-weight:900;line-height:1.22;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
+.lead{font-size:17.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
+  font-variant-numeric:tabular-nums}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:22px 24px;
+  display:flex;flex-direction:column;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
+.card--hl{border:1.5px solid var(--accent-secondary)}
+.card h3{font-size:20px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
+.card h4,.card h3.as-h4{font-size:17px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:15.5px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.compact{font-size:14.5px;line-height:1.55;color:var(--text-secondary);text-wrap:pretty}
+.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.badge--gold{background:var(--surface-badge-secondary);color:var(--accent-secondary);border:1px solid var(--border-badge-gold)}
+.badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.num{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+.num--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pill.dot-gold::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-secondary)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:14.5px;line-height:1.55;color:var(--text-secondary)}
+.inset strong{color:var(--accent-primary-soft)}
+.media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.grid{display:grid;gap:20px;flex:1;min-height:0}
+.stack{display:grid;gap:16px;min-height:0}
+.stack>.card{justify-content:center}
+.cols-2{grid-template-columns:1fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
+  font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.summary strong{color:var(--accent-secondary)}
+.before{background:var(--surface-before);border-radius:10px;padding:11px 15px;font-size:14.5px;line-height:1.52;color:var(--text-secondary)}
+.before b{color:var(--accent-tertiary-soft);font-weight:700;margin-right:6px}
+.steps{display:grid;gap:8px;margin-top:12px}
+.steps div{font-size:14.5px;line-height:1.52;color:var(--text-secondary);padding-left:22px;position:relative;text-wrap:pretty}
+.steps div::before{content:attr(data-n);position:absolute;left:0;top:0;color:var(--accent-primary-soft);font-weight:800}
+.result{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-subtle);font-size:14.5px;line-height:1.52;color:var(--text-secondary)}
+.result b{color:var(--accent-secondary);margin-right:6px}
+.is-own{border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.is-own>h3::before,.is-own>h4::before,.is-own>.card-head>h3::before,.is-own>h3.as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:9px;vertical-align:.15em}
+.team-row{border:1px dashed var(--border-subtle);border-radius:12px;padding:8px 10px;background:transparent}
+.team-row .t{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--text-secondary)}
+.team-row .d{margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--text-muted)}
+.role-code{height:22px;padding:0 7px;border:1px solid var(--border-subtle);border-radius:6px;font-family:"JetBrains Mono",monospace;
+  font-weight:600;font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center}
+.tree{display:grid;gap:10px;margin-top:12px}
+.tree-node{background:color-mix(in srgb,var(--accent-primary-soft) 7%,transparent);border-radius:10px;padding:9px 14px}
+.tree-node h4{font-size:16px;font-weight:700;line-height:1.35;color:var(--text-primary)}
+.tree-node p{margin-top:4px;font-size:14.5px;line-height:1.48;color:var(--text-secondary)}
+.spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-hero)}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.spec .meta dd{margin-top:4px;font-size:16px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
+.spec .brief{display:grid;gap:12px}
+.spec .brief div{font-size:15px;line-height:1.52;color:var(--text-secondary);display:grid;grid-template-columns:104px 1fr;gap:10px}
+.spec .brief b{color:var(--accent-secondary);font-size:13px;font-weight:700;padding-top:2px}
+.erd{display:grid;align-items:center;gap:0;min-height:0}
+.ent{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:12px;overflow:hidden;align-self:center}
+.ent.own{border-color:var(--border-core)}
+.ent h5,.ent .ent-h{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;padding:8px 14px;background:var(--surface-tint);
+  color:var(--accent-primary-soft);border-bottom:1px solid var(--border-core);display:flex;justify-content:space-between;align-items:center}
+.ent h5 span,.ent .ent-h span{font-family:Pretendard,sans-serif;font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.ent ul{list-style:none;padding:6px 0}
+.ent li{display:flex;justify-content:space-between;gap:10px;padding:3px 14px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.48;color:var(--text-secondary)}
+.ent li i{font-style:normal;color:var(--text-muted)}
+.ent li.key{color:var(--text-primary)}
+.ent li.hl{background:var(--hl-row);color:var(--accent-primary-soft)}
+.rel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 6px;font-family:"JetBrains Mono",monospace;
+  font-size:13px;font-weight:600;color:var(--accent-secondary);white-space:nowrap}
+.rel::before{content:"";width:100%;min-width:34px;height:1px;background:var(--border-core)}
+.code{font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.6;background:var(--code-bg);border:1px solid var(--border-card);
+  border-radius:12px;padding:14px 16px;color:var(--text-secondary);white-space:pre;overflow:hidden}
+.code .k{color:var(--accent-secondary)}
+.code .c{color:var(--text-muted)}
+.code .s{color:var(--text-code)}
+.code .hl{display:inline-block;width:calc(100% + 32px);margin:0 -16px;padding:4px 16px;background:var(--hl-row);
+  box-shadow:inset 2px 0 0 var(--accent-primary-soft)}
+.code-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.code-cap span{font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.deck-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1;min-height:0}
+.deck-card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.deck-card.core{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border-color:var(--border-core)}
+.deck-card .d-num{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--accent-secondary)}
+.deck-card h3,.deck-card h4{margin-top:6px;font-size:17.5px;font-weight:800;color:var(--text-primary)}
+.deck-card p{margin-top:8px;font-size:14.5px;line-height:1.48;color:var(--text-secondary)}
+.deck-card .d-link{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent-primary-soft)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
+.cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.contact{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:24px;font-size:16.5px}
+.contact dt{font-size:13px;font-weight:700;color:var(--text-muted);padding-top:3px}
+.contact dd{color:var(--text-primary);font-variant-numeric:tabular-nums}
+.contact dd a{border-bottom:1px solid var(--border-core);padding-bottom:1px}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:none;padding:0;gap:0;display:block}
+  .slide{break-after:page;page-break-after:always}
+}
+main{display:flex;flex-direction:column;align-items:center;gap:28px}
+</style>
+</head>
+<body>
+<main>
+<!-- Slide 1: Cover -->
+<section class="slide slide--hero">
+<div class="chrome"><div>Summary Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>MEOHIN (Minae Hong)</div></div>
+<div style="flex:1;display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:center;margin-top:12px">
+ <div>
+  <span class="kicker">Backend Engineering · Product Ownership · AI Execution</span>
+  <h1 class="cover-title">Solving real product problems on a<br><em>Java/Spring Boot</em> backend foundation</h1>
+  <p class="lead" style="margin-top:18px">A backend engineer connecting requirements modeling, state-consistent APIs, deployment and root-cause debugging, and AI-assisted prototyping from spec to operations.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Java 21</span><span class="pill dot">Spring Boot</span><span class="pill dot">JPA · SQL</span><span class="pill dot">MySQL · PostgreSQL</span><span class="pill dot">AWS Lightsail · S3</span><span class="pill dot">Python · FastAPI</span><span class="pill dot">Claude Code</span></div>
+ </div>
+ <div class="spec">
+  <div class="spec-head"><b>Minae Hong · Backend / Product Engineer</b><span class="badge badge--gold">SQLD · Dec 2026</span></div>
+  <dl class="meta">
+   <div><dt>Solo Deploy Commits</dt><dd>649 (TimeTrainer)</dd></div>
+   <div><dt>Tech Blog</dt><dd>492 posts (61 fixes)</dd></div>
+   <div><dt>Peer Review</dt><dd>4.0+/5 across 4 sprints</dd></div>
+   <div><dt>AI Prototype</dt><dd>262 pytest passed</dd></div>
+  </dl>
+  <hr>
+  <div class="brief">
+   <div><b>Backend</b><span>State consistency, cursor paging, S3 exception-chain tracing</span></div>
+   <div><b>Execution</b><span>KRW 46M outsourced launches, 198-SKU zero-cost structuring</span></div>
+   <div><b>AI Workflow</b><span>Upfront specs &amp; design rules before agent implementation &amp; tests</span></div>
+  </div>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · Summary Deck</div><div class="repo">github.com/meohin · blog.naver.com/meohin</div></div></section>
+
+<!-- Slide 2: Positioning -->
+<section class="slide"><div class="chrome"><div>Summary Portfolio · Competency Structure</div><div class="brand"><i></i>MEOHIN</div></div><div class="title-block"><span class="kicker">Positioning</span><h2 class="headline">Combining Java/Spring fundamentals with product execution and AI workflows</h2></div><div class="slide-body">
+<div class="grid cols-3">
+ <div class="card card--core card--hl"><div class="card-head"><div class="num num--1">01</div><span class="badge badge--solid">Core</span></div>
+  <h3 style="margin-top:16px">Java / Spring Backend</h3>
+  <p class="body">Built reliable backends across <code>TimeTrainer</code> (1:N schema, native SQL, Spring Security auth), <code>SSOUL</code> (MyBar &amp; notification APIs, 4 <code>@WebMvcTest</code> suites), and <code>BOOKBOOK</code> (return-state consistency).</p>
+  <div class="inset" style="margin-top:auto">Evidence: <strong>649 Commits (TimeTrainer)</strong>, <strong>SQLD (Dec 2026)</strong></div></div>
+ <div class="card"><div class="card-head"><div class="num num--2">02</div><span class="badge badge--outline">Product</span></div>
+  <h3 style="margin-top:16px">Delivery &amp; Live Operations</h3>
+  <p class="body">Delivered mobile store releases at MyBrains via WBS tracking across 2 vendors and 80-screen QA; audited 198 manufacturing SKUs at Jang-i Co., Ltd. to cut discrepancies at zero tool cost.</p>
+  <div class="inset" style="margin-top:auto">Evidence: <strong>KRW 46M Vendor Launch</strong>, <strong>Zero-Cost Sheets System</strong></div></div>
+ <div class="card card--core"><div class="card-head"><div class="num num--3">03</div><span class="badge badge--gold">AI Workflow</span></div>
+  <h3 style="margin-top:16px">Spec-First AI Prototyping</h3>
+  <p class="body">Locked product specs and boundaries first on the Threads Automation Tool, prototyped 25 commits with Claude Code, verified 262 <code>pytest</code> cases, and actively iterate on UX in daily usage.</p>
+  <div class="inset" style="margin-top:auto">Evidence: <strong>Grids &amp; Circles FE</strong>, <strong>BOOKBOOK Kotlin Migration</strong></div></div>
+</div>
+<div class="summary">Team &amp; Record Proof: <strong>Devcourse Peer Review 4.0+/5 in all 4 sprints (5/5 from all final evaluators)</strong> · <strong>492 dev/CS blog posts (61 error/exception solutions)</strong></div>
+</div><div class="footer"><div>MEOHIN Portfolio · Summary Deck</div><div class="pg">02 / 13</div></div></section>
+
+<!-- Slide 3: SSOUL Overview -->
+<section class="slide"><div class="chrome"><div>Project 01 · SSOUL (8-Member Team · Sep 5 – Oct 20, 2025)</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">SSOUL · Overview</span><h2 class="headline">Owned four user-domain API areas in an AI cocktail recommendation community</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:54fr 46fr">
+ <div class="card card--core is-own"><div class="card-head"><h3>My Backend Scope</h3><span class="badge badge--outline">Owned</span></div>
+  <div class="tree">
+   <div class="tree-node"><h4>MyBar</h4><p>Cocktail keep/remove/restore transitions and recent-keep cursor pagination</p></div>
+   <div class="tree-node"><h4>Notification Management API</h4><p>Cursor-paginated list, on/off preference toggles, mark-as-read, and delete</p></div>
+   <div class="tree-node"><h4>Member &amp; Activity History</h4><p>Profile updates plus infinite-scroll cursor lists for authored comments and likes</p></div>
+   <div class="tree-node"><h4>MyPage &amp; ABV Tiers</h4><p>Saved/authored cocktail lists and activity-point "My Alcohol Level" tier progression</p></div>
+  </div>
+  <div class="inset" style="margin-top:auto">Shared Patterns: <strong>Cursor Pagination</strong>, <strong>4 <code>@WebMvcTest</code> Suites</strong>, <strong>Codex CLI Refactoring</strong></div></div>
+ <div class="stack" style="grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0">
+  <div class="media"><div class="media-head"><span class="badge badge--neutral">SSOUL UI</span><span class="cap">Cocktail Recipes · MyBar Keep Action</span></div>
+   <div class="frame" style="background:#1a1a1a;padding:0"><img src="assets/ssoul_recipes.png" alt="SSOUL cocktail recipes and MyBar keep UI"></div></div>
+  <div style="display:grid;gap:6px">
+   <div style="font-size:13px;font-weight:700;color:var(--text-muted)">Teammate Scopes</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="team-row"><div class="t"><span class="role-code">BE</span>Real-Time Push</div><div class="d">SSE streams &amp; event dispatch</div></div>
+    <div class="team-row"><div class="t"><span class="role-code">AI</span>Bartender Chatbot</div><div class="d">Spring AI · Gemini recs</div></div>
+    <div class="team-row"><div class="t"><span class="role-code">OPS</span>Infra &amp; CI/CD</div><div class="d">Docker · EC2 · Actions</div></div>
+    <div class="team-row"><div class="t"><span class="role-code">FE</span>Frontend</div><div class="d">Next.js · Three.js hero</div></div>
+   </div>
+  </div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Detail: 01_SSOUL</div><div class="pg">03 / 13</div></div></section>
+
+<!-- Slide 4: SSOUL API & S3 Troubleshooting -->
+<section class="slide"><div class="chrome"><div>Project 01 · SSOUL</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">SSOUL · Data &amp; Debugging</span><h2 class="headline">Ensured MyBar sequential idempotency and traced cascading S3 startup failures</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:48fr 52fr">
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">ERD &amp; MyBar Consistency</span><span class="cap">Service Data Model</span></div>
+  <div class="frame" style="background:#282828;padding:0"><img src="assets/erd.png" alt="SSOUL service ERD"></div></div>
+ <div class="stack" style="grid-template-rows:1fr 1.25fr">
+  <div class="card is-own"><div class="card-head"><h3 class="as-h4">MyBar Re-Save · Cursor Lists · Tests</h3><span class="badge badge--outline">Owned</span></div>
+   <p class="compact">On repeated keep requests for the same cocktail, updates <code>keptAt</code> or restores soft-deleted records, inserting only when absent to prevent duplicate rows and points. Added 4 <code>@WebMvcTest</code> files for MyBar, notifications, activity, and profile APIs.</p></div>
+  <div class="card card--core is-own"><div class="card-head"><h3 class="as-h4">Isolated AWS S3 Boot Failure &amp; Shared Fix</h3><span class="badge badge--solid">Resolved</span></div>
+   <div class="before" style="margin-top:8px"><b>Issue</b>Cascading bean failures: <code>CustomAuthenticationFilter</code> → <code>EntityManagerFactory</code> → <code>S3Client</code></div>
+   <div class="steps" style="margin-top:10px">
+    <div data-n="1">Diffed working vs failing Git commits to narrow scope to the S3 integration merge.</div>
+    <div data-n="2">Traced the exception chain to a missing AWS region config and restored local boot via S3 disable flag.</div>
+   </div>
+   <div class="result"><b>Shared</b>Published environment config guide on GitHub Gist (5/5 execution score from all peers)</div></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Detail: 01_SSOUL</div><div class="pg">04 / 13</div></div></section>
+
+<!-- Slide 5: TimeTrainer Data & SQL -->
+<section class="slide"><div class="chrome"><div>Project 02 · TimeTrainer (Solo · Nov 2022 – Feb 2024 Deploy)</div><div class="brand"><i></i>649 Commits</div></div><div class="title-block"><span class="kicker">TimeTrainer · Modeling &amp; SQL</span><h2 class="headline">Normalized tasks and measure logs (1:N) with native SQL projection queries</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:52fr 48fr">
+ <div class="card" style="padding:20px 22px">
+  <div class="code-cap"><span class="badge badge--neutral">Entity Relationship</span><span>JPA Entities · <code>TaskStatus</code> enum transitions</span></div>
+  <div class="erd" style="grid-template-columns:1fr 56px 1fr;flex:1">
+   <div class="ent"><div class="ent-h">task <span>Task</span></div><ul>
+    <li class="key">id <i>PK</i></li><li>subject <i>varchar(60)</i></li><li>estimated_at <i>est(min)</i></li>
+    <li class="hl">status <i>STANDBY default</i></li><li>site_user_id <i>FK</i></li></ul></div>
+   <div class="rel">1 : N</div>
+   <div class="ent own"><div class="ent-h">task_measures <span>Logs</span></div><ul>
+    <li class="key">id <i>PK</i></li><li>task_id <i>FK</i></li><li class="hl">start_time / pause_time</li>
+    <li class="hl">continue_time / complete_time</li><li>elapsed_paused_time <i>sec</i></li><li>total_elapsed_time <i>sec</i></li></ul></div>
+  </div>
+  <div class="inset" style="margin-top:12px">State Flow: <strong><code>STANDBY → ING ⇄ PAUSE → STANDBY</code></strong> (returns to standby on finish)</div>
+ </div>
+ <div class="card card--core" style="padding:20px 22px">
+  <div class="code-cap"><span class="badge badge--outline">TaskWithMeasuresRepository</span><span>Native SQL + Projection</span></div>
+  <div class="code" style="flex:1"><span class="k">SELECT</span> t1.id <span class="k">AS</span> taskId, t1.subject, t1.status,
+       tm.start_time, tm.pause_time, tm.elapsed_paused_time
+<span class="k">FROM</span> (
+<span class="hl">  <span class="k">SELECT</span> t.*, <span class="k">MAX</span>(tm.id) <span class="k">AS</span> tm_id</span>
+  <span class="k">FROM</span> task t <span class="k">LEFT JOIN</span> task_measures tm <span class="k">ON</span> t.id = tm.task_id
+  <span class="k">WHERE</span> t.site_user_id = :siteUserId <span class="k">GROUP BY</span> t.id
+) <span class="k">AS</span> t1
+<span class="k">LEFT JOIN</span> task_measures tm <span class="k">ON</span> tm.id = t1.tm_id;</div>
+  <p class="compact" style="margin-top:12px">Retains unstarted tasks via <code>MAX(tm.id)</code> subquery + <code>LEFT JOIN</code> and maps selected columns cleanly with the <code>TaskWithMeasures</code> interface projection.</p>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Detail: 02_TimeTrainer</div><div class="pg">05 / 13</div></div></section>
+
+<!-- Slide 6: TimeTrainer UI & Operations -->
+<section class="slide"><div class="chrome"><div>Project 02 · TimeTrainer</div><div class="brand"><i></i>AWS Lightsail · Nginx</div></div><div class="title-block"><span class="kicker">TimeTrainer · UI &amp; Operations</span><h2 class="headline">Delivered end-to-end from specs and custom auth to AWS Lightsail deployment</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:52fr 48fr">
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">Task List UI</span><span class="cap">Estimated vs Actual Elapsed Timer</span></div>
+  <div class="frame"><img src="assets/task_timer.png" alt="TimeTrainer task list screen with estimated time and timer"></div></div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card card--core"><h3 class="as-h4">Actual Elapsed Time &amp; 1s Timer</h3><p class="compact">Subtracts accumulated pause intervals to show true work time. The browser ticks every second and syncs periodically with the backend.</p></div>
+  <div class="card"><h3 class="as-h4"><code>MySQLAuthenticationProvider</code></h3><p class="compact">Implemented a custom Spring Security <code>AuthenticationProvider</code> verifying credentials against MySQL member records.</p></div>
+  <div class="card"><h3 class="as-h4">Lightsail Deploy &amp; Capacity Review</h3><p class="compact">Deployed via Nginx + SSL on Feb 22, 2024; retired after observing single-user CPU spikes on the free-tier instance and logged query/resource optimization items.</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Detail: 02_TimeTrainer</div><div class="pg">06 / 13</div></div></section>
+
+<!-- Slide 7: Threads Overview & Architecture -->
+<section class="slide"><div class="chrome"><div>Project 03 · Threads Post Automation Tool (Solo · Dec 2026 – Present)</div><div class="brand"><i></i>AI Product Engineering</div></div><div class="title-block"><span class="kicker">Threads Tool · Architecture</span><h2 class="headline">Defined product specs and design rules first before agent-built prototyping</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:50fr 50fr">
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">System Context</span><span class="cap">9 Domain Layers &amp; External Adapters</span></div>
+  <div class="frame"><img src="assets/sys_context.png" alt="Threads automation tool backend system context"></div></div>
+ <div class="stack" style="grid-template-rows:1.1fr 1fr 1fr">
+  <div class="card card--core card--hl"><div class="card-head"><h3 class="as-h4">Ownership (Spec &amp; QA vs Agent Code)</h3><span class="badge badge--gold">Built w/ Claude Code</span></div>
+   <p class="compact">Authored product goals, specs, logical models, pre-build policy fixes, and architecture alignment checks; Claude Code wrote the 25-commit FastAPI/SQLite/React prototype.</p></div>
+  <div class="card"><h3 class="as-h4">Layer Boundaries &amp; Adapters</h3><p class="compact">Enforced via <code>import-linter</code> so the 9 domain layers never import <code>fastapi</code> or <code>sqlalchemy</code>; isolated Naver Search, Claude CLI, and Threads API behind adapters.</p></div>
+  <div class="card"><h3 class="as-h4">Pre-Implementation Spec Fixes</h3><p class="compact">Replaced one-off source configs with reusable generation recipes and fed recent operator edit reasons automatically into future prompt context.</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Detail: 03_Threads_자동화도구</div><div class="pg">07 / 13</div></div></section>
+
+<!-- Slide 8: Threads Rules, Verification & Screens -->
+<section class="slide"><div class="chrome"><div>Project 03 · Threads Post Automation Tool</div><div class="brand"><i></i>262 pytest Passed</div></div><div class="title-block"><span class="kicker">Threads Tool · Verification &amp; UX</span><h2 class="headline">Locked state transitions and safety guards with tests during active UX refinement</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:46fr 54fr">
+ <div class="stack" style="grid-template-rows:1fr 1fr">
+  <div class="media"><div class="media-head"><span class="badge badge--neutral">State Machine</span><span class="cap">6 Content States</span></div>
+   <div class="frame"><img src="assets/sw_state.png" alt="Content 6-stage state transition diagram"></div></div>
+  <div class="media"><div class="media-head"><span class="badge badge--neutral">Review Queue UI</span><span class="cap">500-Char Grapheme Check</span></div>
+   <div class="frame"><img src="assets/screens/review_queue.png" alt="Review queue screen for content edit and approval"></div></div>
+ </div>
+ <div class="stack" style="grid-template-rows:1fr 1fr 1fr">
+  <div class="card card--core"><h3 class="as-h4">Approval Gate &amp; Auto-Pause Safety</h3><p class="compact">Only manually approved <code>APPROVED</code> posts publish; pauses auto-publishing after 3 retries per post and 3 consecutive publish failures until manually resumed. Enforces a 500-grapheme limit.</p></div>
+  <div class="card"><h3 class="as-h4">262 Isolated Tests &amp; Strict Checks</h3><p class="compact">Verified 262 passing backend <code>pytest</code> cases under <code>--allow-hosts=127.0.0.1</code> (excluding 3 live external tests) alongside <code>ruff</code>, <code>mypy strict</code>, and <code>import-linter</code>.</p></div>
+  <div class="card"><div class="card-head"><h3 class="as-h4">Active Iteration: Real-World UX</h3><span class="badge badge--outline">In Progress</span></div>
+   <p class="compact">Using the app end-to-end on actual workflows to log friction and ship test-first UX fixes. (Live publishing metrics deferred until rollout.)</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Detail: 03_Threads_자동화도구</div><div class="pg">08 / 13</div></div></section>
+
+<!-- Slide 9: BOOKBOOK & Grids & Circles -->
+<section class="slide"><div class="chrome"><div>Projects 04 &amp; 05 · Devcourse Team Projects</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Team Projects · BOOKBOOK &amp; Grids</span><h2 class="headline">Led service planning, fixed return state consistency, and integrated Next.js UIs</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:46fr 54fr">
+ <div class="stack" style="grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;min-height:0">
+  <div class="media"><div class="media-head"><span class="badge badge--neutral">BOOKBOOK ERD</span><span class="cap">Book Rental &amp; Status Isolation</span></div>
+   <div class="frame"><img src="assets/bookbook_erd.png" alt="BOOKBOOK service ERD"></div></div>
+  <div class="media"><div class="media-head"><span class="badge badge--neutral">Grids &amp; Circles UI</span><span class="cap">Next.js Order History Screen</span></div>
+   <div class="frame"><img src="assets/grids_order_ui.png" alt="Grids &amp; Circles Next.js order history UI"></div></div>
+ </div>
+ <div class="stack" style="grid-template-rows:1.18fr 1fr">
+  <div class="card card--core is-own"><div class="card-head"><h3>BOOKBOOK (P2P Book Rental · 5-Member Team)</h3><span class="badge badge--outline">Owned</span></div>
+   <p class="compact">Initiated the P2P book rental concept and built book list, return, and review APIs. Fixed multi-rental return bugs by querying only active <code>APPROVED</code> records before transitioning to <code>FINISHED</code>, and migrated the Java codebase to Kotlin using AI tools.</p>
+   <div class="inset" style="margin-top:auto">Verified Scope: <strong>Independent per-rental reviews</strong> (post <code>AVAILABLE</code> reset deferred)</div></div>
+  <div class="card is-own"><div class="card-head"><h3>Grids &amp; Circles (Cafe Ordering · 5-Member Team)</h3><span class="badge badge--outline">Owned</span></div>
+   <p class="compact">Built Next.js menu, order, and revenue screens wired to backend APIs using Claude, and updated Spring Boot Multipart upload controller and image field handling. (Auth, OpenAPI, and <code>@Scheduled</code> batch handled by backend teammates.)</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Detail: 04_BOOKBOOK · 05_Grids_and_Circles</div><div class="pg">09 / 13</div></div></section>
+
+<!-- Slide 10: Product & Operations -->
+<section class="slide"><div class="chrome"><div>Experience · Field Delivery &amp; Operational Structuring</div><div class="brand"><i></i>Product Ownership</div></div><div class="title-block"><span class="kicker">Field Execution</span><h2 class="headline">From outsourced app launches to structuring chaotic live operations</h2></div><div class="slide-body">
+<div class="grid cols-2">
+ <div class="card card--core">
+  <div class="card-head"><h3>MyBrains (ReadingPercent)</h3><span class="badge badge--gold">Jun 2020 – Jan 2021</span></div>
+  <p class="body" style="margin-top:10px">As Dev Team Senior Staff and co-founding member after winning the 2020 Pre-Startup Package, led the English learning app from specs to mobile store launch.</p>
+  <div class="steps">
+   <div data-n="1">Authored Software Requirements Specifications (SRS), Figma UI copy, and 4 Python/Selenium web crawlers.</div>
+   <div data-n="2">Recovered vendor rework risks across design (KRW 11M) and app/admin (KRW 35M) contractors using WBS tracking and weekly syncs.</div>
+   <div data-n="3">Executed QA across 80 screens in 6 domains (~30 key fixes re-verified), reviewed pre-launch code, and shipped on Google Play and App Store.</div>
+  </div>
+  <div class="result"><b>Outcome</b>Aligned 2 full-time staff and 2 vendors to ship both mobile apps on schedule</div>
+ </div>
+ <div class="card">
+  <div class="card-head"><h3>Jang-i Co., Ltd. (Inventory &amp; CS)</h3><span class="badge badge--outline">Jan – Apr 2026</span></div>
+  <p class="body" style="margin-top:10px">Audited managed SKUs assumed to be ~50, uncovered 198 actual manufacturing items, and designed an operational ledger fit for floor staff.</p>
+  <div class="steps">
+   <div data-n="1">Built Google Sheets automated aggregation (SUMIF &amp; pivots) separating product, vendor, and process masters from transaction logs.</div>
+   <div data-n="2">Maintained vendor-level reconciliation sheets (1,000-unit batches) and unit-cost tables by process stage.</div>
+   <div data-n="3">Set up regular collection across warehouse, production, and logistics teams plus ordering/inventory/CS manuals.</div>
+  </div>
+  <div class="result"><b>Outcome</b>Zero tool cost (replaced paid software) · Error cut from 4 digits to &lt;10 · Still used post-exit</div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Summary Deck</div><div class="pg">10 / 13</div></div></section>
+
+<!-- Slide 11: Tech Stack & Habits -->
+<section class="slide"><div class="chrome"><div>Skills &amp; Engineering Habits</div><div class="brand"><i></i>MEOHIN</div></div><div class="title-block"><span class="kicker">Tech Stack &amp; Proof</span><h2 class="headline">Core backend stack, AI tooling, and verifiable engineering records</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:1.25fr 1fr">
+ <div class="stack" style="grid-template-rows:1fr 1fr">
+  <div class="card card--core">
+   <div class="card-head"><h3 class="as-h4">Backend · Data · Infra</h3><span class="badge badge--solid">Core Stack</span></div>
+   <div class="pills" style="margin-top:12px">
+    <span class="pill dot-gold">Java 21</span><span class="pill dot-gold">Spring Boot 3</span><span class="pill dot-gold">Spring Data JPA</span>
+    <span class="pill dot">Spring Security</span><span class="pill dot">REST API</span><span class="pill dot-gold">MySQL</span>
+    <span class="pill dot">PostgreSQL</span><span class="pill dot-gold">SQLD</span><span class="pill dot">AWS Lightsail · S3</span>
+    <span class="pill dot">Nginx · SSL</span><span class="pill dot">JUnit · WebMvcTest</span>
+   </div>
+  </div>
+  <div class="card">
+   <div class="card-head"><h3 class="as-h4">AI Workflow · Frontend · Ops</h3><span class="badge badge--outline">Delivery</span></div>
+   <div class="pills" style="margin-top:12px">
+    <span class="pill dot">Claude Code</span><span class="pill dot">Codex CLI</span><span class="pill dot">Python · FastAPI</span>
+    <span class="pill dot">SQLAlchemy · Alembic</span><span class="pill dot">Selenium</span><span class="pill dot">Next.js · TypeScript</span>
+    <span class="pill dot">Thymeleaf</span><span class="pill dot">Git · GitHub · GitLab</span><span class="pill dot">Figma · WBS · QA</span>
+   </div>
+  </div>
+ </div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--1">01</div><div><h3 class="as-h4">492 Tech Blog Posts (84.2% of total)</h3><p class="compact" style="margin-top:4px">Documented 61 error/exception write-ups, 199 <code>TimeTODO</code> logs, and 128 <code>SpringBootBoard</code> posts into repeatable debugging guides.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">Devcourse Peer Review: 4.0+/5 All Sprints</h3><p class="compact" style="margin-top:4px">Zero ratings ≤3 across 4 projects; earned 5/5 from every evaluator on final execution, praised for debugging, FE collaboration, and docs.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><h3 class="as-h4">QA &amp; Cross-Boundary Verification</h3><p class="compact" style="margin-top:4px">Applied 83-TC Emart Mall QA and 80-screen ReadingPercent testing discipline directly to isolated boundary and exception unit tests.</p></div></div></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Summary Deck</div><div class="pg">11 / 13</div></div></section>
+
+<!-- Slide 12: Individual Decks Index -->
+<section class="slide"><div class="chrome"><div>Detail Decks · 7 Individual Project Portfolios</div><div class="brand"><i></i>Portfolio Map</div></div><div class="title-block"><span class="kicker">Project Index</span><h2 class="headline">Explore detailed architecture, code, and troubleshooting in each project deck</h2></div><div class="slide-body">
+<div class="deck-grid">
+ <a class="deck-card core" href="../01_SSOUL/en.html"><div><div class="d-num">01 · PLUM &amp; ROSEGOLD</div><h3 class="as-h4">SSOUL</h3><p>8-person AI cocktail platform. MyBar idempotency, cursor paging, S3 debugging.</p></div><div class="d-link">Open Deck ↗</div></a>
+ <a class="deck-card core" href="../02_TimeTrainer/en.html"><div><div class="d-num">02 · COBALT &amp; AMBER</div><h3 class="as-h4">TimeTrainer</h3><p>Solo service (649 commits). 1:N schema, native SQL, custom auth, Lightsail deploy.</p></div><div class="d-link">Open Deck ↗</div></a>
+ <a class="deck-card core" href="../03_Threads_자동화도구/en.html"><div><div class="d-num">03 · TEAL &amp; COPPER</div><h3 class="as-h4">Threads Automation Tool</h3><p>AI Product Engineering. Spec criteria vs Claude Code build, 262 pytest cases.</p></div><div class="d-link">Open Deck ↗</div></a>
+ <a class="deck-card" href="../04_BOOKBOOK/en.html"><div><div class="d-num">04 · TERRACOTTA &amp; SAGE</div><h3 class="as-h4">BOOKBOOK</h3><p>5-person book rental. Product planning, return state fix, AI Kotlin migration.</p></div><div class="d-link">Open Deck ↗</div></a>
+ <a class="deck-card" href="../05_Grids_and_Circles/en.html"><div><div class="d-num">05 · INDIGO &amp; CORAL</div><h3 class="as-h4">Grids &amp; Circles</h3><p>5-person cafe ordering. Claude Next.js UI &amp; API integration, Multipart BE fix.</p></div><div class="d-link">Open Deck ↗</div></a>
+ <a class="deck-card" href="../06_MEBOARD/en.html"><div><div class="d-num">06 · GRAPHITE &amp; LIME</div><h3 class="as-h4">MEBOARD</h3><p>Personal board (study). 19-day CRUD sprint, JPA relations, Security auth.</p></div><div class="d-link">Open Deck ↗</div></a>
+ <a class="deck-card" href="../07_SBB/en.html"><div><div class="d-num">07 · EMERALD &amp; MINT</div><h3 class="as-h4">SBB (SpringBootBoard)</h3><p>Spring intro board. H2/PostgreSQL profiles, BCrypt, Lightsail &amp; Nginx deploy.</p></div><div class="d-link">Open Deck ↗</div></a>
+ <a class="deck-card" style="border-style:dashed;background:transparent" href="../../en/index.html"><div><div class="d-num">WEB · RESUME</div><h3 class="as-h4">English Resume Main</h3><p>View full experience, skills matrix, credentials, and portfolio links on one page.</p></div><div class="d-link">Back to Resume ↗</div></a>
+</div></div><div class="footer"><div>MEOHIN Portfolio · 7 Project Decks</div><div class="pg">12 / 13</div></div></section>
+
+<!-- Slide 13: Outro -->
+<section class="slide slide--hero">
+<div class="chrome"><div>Summary Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>Minae Hong (MEOHIN)</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+ <span class="kicker">Thank you</span>
+ <h2 class="outro" style="margin-top:16px">Connecting solid Java/Spring backends to<br><em>end-to-end product execution</em> and operations</h2>
+ <p class="lead" style="margin-top:18px;max-width:860px">Explore code repositories, 492 technical write-ups, project decks, or reach out directly below.</p>
+ <dl class="contact">
+  <dt>EMAIL</dt><dd><a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></dd>
+  <dt>GITHUB</dt><dd><a href="https://github.com/meohin">https://github.com/meohin</a></dd>
+  <dt>BLOG</dt><dd><a href="https://blog.naver.com/meohin">https://blog.naver.com/meohin (492 dev/CS posts)</a></dd>
+ </dl>
+ <div class="cta-row">
+  <a class="cta cta--primary" href="../01_SSOUL/en.html">01 SSOUL Deck ↗</a>
+  <a class="cta cta--ghost" href="../02_TimeTrainer/en.html">02 TimeTrainer Deck ↗</a>
+  <a class="cta cta--ghost" href="../03_Threads_자동화도구/en.html">03 Threads Tool Deck ↗</a>
+  <a class="cta cta--ghost" href="../../en/index.html">English Resume ↗</a>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · Summary Deck</div><div><a href="./index.html" style="border-bottom:1px solid var(--border-core)">한국어 버전 보기</a></div></div></section>
+</main>
+
+</body>
+</html>

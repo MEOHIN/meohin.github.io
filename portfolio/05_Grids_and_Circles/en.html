@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="indigo-coral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Grids &amp; Circles Portfolio — Cafe Ordering &amp; Admin UI | MEOHIN</title>
+<meta name="description" content="Grids &amp; Circles portfolio: Claude-assisted Next.js customer/admin UI integration and Spring Boot image upload backend fixes for a coffee ordering app.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="canonical" href="https://meohin.github.io/portfolio/05_Grids_and_Circles/en.html">
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/05_Grids_and_Circles/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/05_Grids_and_Circles/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/05_Grids_and_Circles/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MEOHIN">
+<meta property="og:title" content="Grids &amp; Circles Portfolio — Cafe Ordering &amp; Admin UI | MEOHIN">
+<meta property="og:description" content="Grids &amp; Circles portfolio: Claude-assisted Next.js customer/admin UI integration and Spring Boot image upload backend fixes for a coffee ordering app.">
+<meta property="og:url" content="https://meohin.github.io/portfolio/05_Grids_and_Circles/en.html">
+<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grids &amp; Circles Portfolio — Cafe Ordering &amp; Admin UI | MEOHIN">
+<meta name="twitter:description" content="Grids &amp; Circles portfolio: Claude-assisted Next.js customer/admin UI integration and Spring Boot image upload backend fixes for a coffee ordering app.">
+<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="indigo-coral"] {
+  --canvas-viewport:#0b0c14; --canvas-hero:#11121c; --canvas-slide:#171926;
+  --surface-card:#202336; --surface-inset:#141622;
+  --surface-core-start:#1c1e38; --surface-core-end:#272a4f;
+  --surface-tint:rgba(99,102,241,.16); --surface-badge-secondary:rgba(251,113,133,.12); --surface-before:rgba(52,211,153,.11);
+  --border-card:#2e324d; --border-subtle:#363a59; --border-core:#4f54a3; --border-badge-gold:rgba(251,113,133,.34);
+  --accent-primary:#4f46e5; --accent-primary-soft:#a5b4fc;
+  --accent-secondary:#fb7185; --accent-tertiary:#34d399; --accent-tertiary-soft:#6ee7b7;
+  --text-hero:#ffffff; --text-primary:#f4f5fb; --text-secondary:#abb0c9; --text-muted:#8a90ad;
+  --text-code:#c7d2fe; --text-on-primary:#ffffff; --text-on-soft:#141638;
+  --text-on-secondary:#2b0d14; --text-on-tertiary:#0c221b;
+  --media-bg:#11131e; --code-bg:#0f111a; --hl-row:rgba(165,180,252,.10); --selection:rgba(99,102,241,.35);
+  --glow-1:rgba(99,102,241,.24); --glow-2:rgba(52,211,153,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:normal}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.slide--hero>*{position:relative}
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.35;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
+.legend{display:flex;gap:14px;align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .own{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
+.legend .team{width:0;height:14px;border-left:1px dashed var(--text-muted);display:inline-block}
+.title-block{margin-top:10px}
+.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
+.cover-title{margin-top:16px;font-size:44px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro{font-size:44px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
+.lead{font-size:17.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
+  font-variant-numeric:tabular-nums}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:24px 26px;
+  display:flex;flex-direction:column;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
+.card h3{font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
+.card h4,.card h3.as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:16px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.compact{font-size:15px;line-height:1.55;color:var(--text-secondary);text-wrap:pretty}
+.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.badge--gold{background:var(--surface-badge-secondary);color:var(--accent-secondary);border:1px solid var(--border-badge-gold)}
+.badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+.num--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num--3{background:var(--accent-tertiary);color:var(--text-on-tertiary)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.inset strong{color:var(--accent-primary-soft)}
+.media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.grid{display:grid;gap:20px;flex:1;min-height:0}
+.stack{display:grid;gap:16px;min-height:0}
+.stack>.card{justify-content:center}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
+  font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.summary strong{color:var(--accent-primary-soft)}
+.is-own{border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.is-own>h3::before,.is-own>h4::before,.is-own>.card-head>h3::before,.is-own>h3.as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:9px;vertical-align:.15em}
+.team-col{display:grid;grid-template-rows:auto;align-content:start;gap:10px}
+.team-row{border:1px dashed var(--border-subtle);border-radius:12px;padding:12px 14px;background:transparent}
+.team-row .t{display:flex;gap:10px;align-items:center;font-size:15.5px;font-weight:600;color:var(--text-secondary)}
+.team-row .d{margin-top:4px;font-size:14.5px;line-height:1.48;color:var(--text-muted)}
+.role-code{height:24px;padding:0 8px;border:1px solid var(--border-subtle);border-radius:6px;font-family:"JetBrains Mono",monospace;
+  font-weight:600;font-size:13px;color:var(--text-muted);display:inline-flex;align-items:center}
+.tree{display:grid;gap:12px;margin-top:14px}
+.tree-node{background:color-mix(in srgb,var(--accent-primary-soft) 7%,transparent);border-radius:10px;padding:9px 14px}
+.tree-node h4{font-size:16.5px;font-weight:700;line-height:1.38;color:var(--text-primary)}
+.tree-node p{margin-top:5px;font-size:14.5px;line-height:1.52;color:var(--text-secondary)}
+.spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-hero)}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.spec .meta dd{margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
+.spec .brief{display:grid;gap:12px}
+.spec .brief div{font-size:15px;line-height:1.52;color:var(--text-secondary);display:grid;grid-template-columns:96px 1fr;gap:10px}
+.spec .brief b{color:var(--accent-primary-soft);font-size:13px;font-weight:700;padding-top:2px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
+.cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
+.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
+.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:none;padding:0;gap:0;display:block}
+  .slide{break-after:page;page-break-after:always}
+}
+main{display:flex;flex-direction:column;align-items:center;gap:28px}
+</style>
+</head>
+<body>
+<main>
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 05 / 07 · 5-Member Team Project</div><div class="brand"><i></i>Grids &amp; Circles</div></div>
+<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+ <div>
+  <span class="kicker">Devcourse Phase 1 · Jul 15 – Jul 22, 2025</span>
+  <h1 class="cover-title">Claude-assisted Next.js UI &amp; BE fixes for<br><em>cafe ordering</em> Grids &amp; Circles</h1>
+  <p class="lead" style="margin-top:18px">A coffee bean ordering platform supporting customer carts and admin menu, order, and revenue analytics. Built the Next.js frontend with Claude and adjusted Spring Boot image upload handlers at the FE/BE boundary.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Next.js 15.3</span><span class="pill dot">TypeScript</span><span class="pill dot">Tailwind CSS</span><span class="pill dot">Claude</span><span class="pill dot">Spring Boot (Partial)</span></div>
+ </div>
+ <div class="spec">
+  <div class="spec-head"><b>Frontend · BE Fixes · Minae Hong</b><span class="badge badge--outline">5-Member Team</span></div>
+  <dl class="meta">
+   <div><dt>Period</dt><dd>Jul 15 – 22, 2025</dd></div>
+   <div><dt>Team Size</dt><dd>5 Members</dd></div>
+   <div><dt>Primary Scope</dt><dd>Next.js UI · API Sync</dd></div>
+   <div><dt>Backend Fixes</dt><dd>Upload (2 Commits)</dd></div>
+  </dl>
+  <hr>
+  <div class="brief">
+   <div><b>AI Build</b><span>Built menu, order, and revenue UI screens via Claude</span></div>
+   <div><b>Backend Fix</b><span>Adjusted controller, config, &amp; multipart image field</span></div>
+   <div><b>Team Stack</b><span>Spring Security, JWT, OpenAPI, <code>@Scheduled</code></span></div>
+  </div>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="repo">github.com/prgrms-be-devcourse/NBE6-8-1-Team2</div></div></section>
+
+<section class="slide"><div class="chrome"><div>Grids &amp; Circles · 5-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Ownership</span><h2 class="headline">Owned menu, order, and revenue UI plus backend image upload fixes</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:60fr 40fr">
+ <div class="card card--core is-own"><div class="card-head"><h3>My Scope</h3><span class="badge badge--outline">Owned</span></div>
+  <div class="tree">
+   <div class="tree-node"><h4>Customer Order UI</h4><p>Cart quantity controls, live totals, out-of-stock handling, and order history queries</p></div>
+   <div class="tree-node"><h4>Admin Console UI</h4><p>Menu CRUD, pricing updates, order monitoring, and date-range revenue reporting UI</p></div>
+   <div class="tree-node"><h4>Image Upload Backend Fixes</h4><p>Fixed Spring Boot controller, Multipart config, and image field handling (<code>1630eb7</code>, <code>043cd1b</code>)</p></div>
+  </div>
+  <div class="inset" style="margin-top:auto">Workflow: <strong>Claude-Assisted Frontend</strong> + <strong>API Contract Alignment</strong></div></div>
+ <div class="team-col">
+  <div style="font-size:14px;font-weight:700;color:var(--text-muted);margin-bottom:2px">Teammate Scopes</div>
+  <div class="team-row"><div class="t"><span class="role-code">SEC</span>Auth &amp; Roles</div><div class="d">Spring Security · JWT (Access Header / HttpOnly Cookie)</div></div>
+  <div class="team-row"><div class="t"><span class="role-code">DOC</span>API Docs</div><div class="d">SpringDoc OpenAPI for customer &amp; admin endpoints</div></div>
+  <div class="team-row"><div class="t"><span class="role-code">JOB</span>Daily Batch</div><div class="d"><code>@Scheduled</code> 14:00 daily order settlement</div></div>
+  <div class="team-row"><div class="t"><span class="role-code">DB</span>Core Backend</div><div class="d">Java 21, Spring Boot 3.5.3, JPA, MySQL</div></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Grids &amp; Circles</div><div class="pg">02 / 06</div></div></section>
+
+<section class="slide"><div class="chrome"><div>Grids &amp; Circles · 5-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">API &amp; Integration</span><h2 class="headline">Aligned client requests strictly against customer and admin OpenAPI specs</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:1fr 1fr">
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">Team Spec · Customer API</span><span class="cap">SpringDoc OpenAPI</span></div>
+  <div class="frame"><img src="assets/api_user.png" alt="Customer OpenAPI specification for auth, cart, and orders"></div></div>
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">Team Spec · Admin API</span><span class="cap">Menus · Orders · Revenue</span></div>
+  <div class="frame"><img src="assets/api_admin.png" alt="Admin OpenAPI specification for menu CRUD, image upload, and stats"></div></div>
+</div>
+<div class="summary">Implemented <strong>Authorization headers and HttpOnly refresh cookies</strong> across client fetch wrappers to match team API specs.</div>
+</div><div class="footer"><div>MEOHIN Portfolio · Grids &amp; Circles</div><div class="pg">03 / 06</div></div></section>
+
+<section class="slide"><div class="chrome"><div>Grids &amp; Circles · 5-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Implementation</span><h2 class="headline">Rapid AI UI assembly paired with Spring Multipart boundary fixes</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:50fr 50fr;gap:20px">
+ <div class="media"><div class="media-head"><span class="badge badge--neutral">Next.js Order History UI</span><span class="cap">Implemented Screen</span></div>
+  <div class="frame"><img src="assets/order_history_ui.png" alt="Grids &amp; Circles Next.js order history screen"></div></div>
+ <div class="stack" style="grid-template-rows:repeat(3,auto);gap:10px;align-content:space-between">
+  <div class="card card--core is-own" style="padding:14px 16px"><div class="card-head"><h3 class="as-h4">Claude-Built UI &amp; Feedback</h3><span class="badge badge--outline">Owned</span></div>
+   <p class="compact" style="margin-top:6px;font-size:14px;line-height:1.5">Built Next.js 15.3.5 App Router &amp; TypeScript views for customer ordering and admin stats, pairing Framer Motion and React Toastify feedback.</p></div>
+  <div class="card is-own" style="padding:14px 16px"><div class="card-head"><h3 class="as-h4">Multipart Upload BE Fixes</h3><span class="badge badge--outline">Owned</span></div>
+   <p class="compact" style="margin-top:6px;font-size:14px;line-height:1.5">Adjusted controller bindings, Multipart upload config, and image fields so admin menu creation persisted images reliably (<code>1630eb7</code>, <code>043cd1b</code>).</p></div>
+  <div class="card" style="padding:14px 16px"><div class="card-head"><h3 class="as-h4">Clear Boundary w/ Team BE</h3><span class="badge badge--neutral">Teammates</span></div>
+   <p class="compact" style="margin-top:6px;font-size:14px;line-height:1.5">USER/ADMIN role guards, JWT issuance, OpenAPI specs, and 14:00 <code>@Scheduled</code> aggregation (02:00–14:00 window) were authored by backend teammates.</p></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Grids &amp; Circles</div><div class="pg">04 / 06</div></div></section>
+
+<section class="slide"><div class="chrome"><div>Grids &amp; Circles · 5-Member Team Project</div><div class="legend"><span><i class="own"></i>My Scope</span><span><i class="team"></i>Teammates</span></div></div><div class="title-block"><span class="kicker">Retrospective &amp; Next</span><h2 class="headline">Pairing AI coding velocity with stronger code review and testing discipline</h2></div><div class="slide-body">
+<div class="grid" style="grid-template-columns:48fr 52fr">
+ <div class="stack" style="grid-template-rows:1fr 1fr">
+  <div class="card card--core"><div class="row"><span class="badge badge--solid">Outcome</span><span class="badge badge--outline">Verified</span></div>
+   <p class="body" style="margin-top:12px">Shipped full customer/admin UIs and live API integration within an 8-day sprint, unblocking file uploads with targeted backend fixes.</p></div>
+  <div class="card"><div class="row"><span class="badge badge--outline">Teamwork</span><span class="badge badge--neutral">Peer Review</span></div>
+   <p class="body" style="margin-top:12px">Scored 4.0+/5 across all metrics in Phase 1 peer review (3 evaluators), noted for responsive cross-boundary communication.</p></div>
+ </div>
+ <div class="stack" style="grid-template-rows:repeat(3,1fr)">
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--1">01</div><div><h3 class="as-h4">Stricter AI Code Inspection</h3><p class="compact" style="margin-top:4px">Audited generated React state flows and API error handling so every behavior remained clear and explainable.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">Transition to Core Backend</h3><p class="compact" style="margin-top:4px">Stepped up in BOOKBOOK and SSOUL to lead backend domain APIs, state integrity, and test suites.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><h3 class="as-h4">Spec-First AI Maturity</h3><p class="compact" style="margin-top:4px">By Dec 2026 (Threads Automation Tool), evolved AI coding into upfront specs plus strict 262-test verification.</p></div></div></div>
+ </div>
+</div></div><div class="footer"><div>MEOHIN Portfolio · Grids &amp; Circles</div><div class="pg">05 / 06</div></div></section>
+
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 05 / 07 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>Grids &amp; Circles</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+ <span class="kicker">Thank you</span>
+ <h2 class="outro" style="margin-top:16px">Bridging frontend-backend boundaries and<br><em>launching AI-assisted</em> workflows</h2>
+ <p class="lead" style="margin-top:18px;max-width:860px">Review the repository and connected project decks below.</p>
+ <div class="cta-row"><a class="cta cta--primary" href="https://github.com/prgrms-be-devcourse/NBE6-8-1-Team2">GitHub Repo ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/meohin">Tech Blog ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
+ <div class="deck-nav">
+  <a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Summary Portfolio</span><em>Backend · Delivery · AI</em></a>
+  <a href="../03_Threads_자동화도구/en.html"><b>03</b><span>Threads Tool</span><em>Specs · AI Build · Tests</em></a>
+  <a href="../04_BOOKBOOK/en.html"><b>04</b><span>BOOKBOOK</span><em>Planning · Return Fix · Kotlin</em></a>
+  <a class="cur" href="../05_Grids_and_Circles/en.html"><b>05</b><span>Grids &amp; Circles</span><em>Claude FE · Upload BE</em></a>
+ </div>
+</div>
+<div class="footer"><div>MEOHIN Portfolio · Grids &amp; Circles</div><div><a href="./index.html" style="border-bottom:1px solid var(--border-core)">한국어 버전</a></div></div></section>
+</main>
+</body>
+</html>

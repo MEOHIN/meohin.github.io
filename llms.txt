@@ -1,0 +1,43 @@
+# MEOHIN — Java/Spring Boot 백엔드 개발자 · AI 기반 Product Engineer
+
+> 요구사항 정의와 데이터 모델링, Java/Spring Boot API와 상태 정합성 구현, AWS 배포와 트러블슈팅, AI 코딩 도구 기반 프로토타이핑을 하나로 연결하는 개발자 MEOHIN(홍민애)의 공개 이력서 및 포트폴리오입니다.
+
+## 핵심 프로필
+- 닉네임 / 이름: MEOHIN (홍민애)
+- 주요 포지션: Java/Spring Boot 백엔드 개발자, AI 기반 Product Engineer
+- 자격: SQL개발자(SQLD) 최종합격 (2026.12.04, 한국데이터산업진흥원)
+- 학력: 대구대학교 생명과학과(심화전공) 졸업 (2012.02 ~ 2017.02)
+- 협업 평가: 프로그래머스 클라우드 기반 백엔드 데브코스 4차례 팀 프로젝트 피어리뷰 전 차수 4점 이상 (최종 수행역량 평가자 전원 5점)
+- 기술 기록: 기술 블로그 584건 중 개발·CS 492건 (에러·예외 해결 61건)
+- 공개 연락처:
+  - 이메일: hong-minae@naver.com
+  - GitHub: https://github.com/meohin
+  - 기술 블로그: https://blog.naver.com/meohin
+
+## 주요 경력 (총 2년 10개월)
+- **(주)장이** (2026.01 ~ 2026.04, 재고관리·CS 창구): 198개 품목 전수조사 및 마스터·입출고 분리 자동 집계 표 구축으로 유료 툴 대체(비용 0원) 및 재고 오차 축소(최대 천 단위→십 단위 미만).
+- **티나드랩** (2021.02 ~ 2022.05, 사업기획): 제로웨이스트 CP비누 브랜드 기획, OEM 제조사 비교·위탁제조 계약, 법규 검토 및 스마트스토어 등록.
+- **마이브레인즈** (2020.06 ~ 2021.01, 개발팀 주임 · 공동 창업 멤버): 2020 예창패 최종 선정, '리딩퍼센트' 요구사항명세서, Python·Selenium 크롤러 4건, 외주 2곳 4,600만 원 WBS 관리, 6개 영역 80개 화면 검수 및 양대 스토어 출시.
+- **경북대학교 생체재료연구소** (2017.03 ~ 2017.09, 연구원): 치과재료 생물학적 안전성 시험·데이터 관리.
+
+## 진행 중 프로젝트 (강조 첨부)
+- **Threads 게시물 자동화 도구** (2026.12 ~ 진행 중, 개인 프로젝트): 소재 수집·LLM 초안 생성·승인·예약 발행을 잇는 로컬 웹 앱. 기획·설계 기준 확정 후 Claude Code로 초안(25커밋) 구현, 9개 도메인 계층 분리(`import-linter`), 6단계 상태 전이, 연속 3건 발행 실패 시 자동 발행 중지, 500자(grapheme) 제한, 백엔드 `pytest` 262개 통과(외부 호출 3개 제외), 실사용 UX 개선 중(실제 게시 실적 미기재).
+
+## 기타 주요 프로젝트
+- **SSOUL** (2025.09 ~ 2025.10, 8인 팀): MyBar 저장·해제·복원·순차 재요청 중복 방지, 알림·회원 API, `@WebMvcTest` 4건, AWS S3 기동 오류 원인 특정(리전 설정 누락) 및 GitHub Gist 공유.
+- **TimeTrainer** (2022.11 ~ 2024.02 배포, 개인 프로젝트, 649커밋): `Task` 1:N `TaskMeasures` 분리, 네이티브 SQL(`MAX(tm.id)` 서브쿼리 + `LEFT JOIN`), `TaskStatus` enum 상태 전환, `MySQLAuthenticationProvider` 인증, AWS Lightsail·Nginx·SSL 배포(블로그 199건).
+- **BOOKBOOK** (2025.07 ~ 2025.09, 5인 팀): 서비스 기획 주도, 반납 시 `APPROVED` 기록만 조회해 `FINISHED` 전환, AI 활용 Kotlin 전환.
+- **Grids & Circles** (2025.07, 5인 팀): Claude 활용 Next.js UI/API 연동 및 이미지 업로드 Spring Boot 백엔드 수정.
+
+## 페이지 목록
+- [MEOHIN 메인](https://meohin.github.io/): https://meohin.github.io/
+- [MEOHIN Resume (English)](https://meohin.github.io/en/): https://meohin.github.io/en/
+- [03 Threads 게시물 자동화 도구 (진행 중 · 11장)](https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/): https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/
+- [00 종합 포트폴리오 (13장)](https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/): https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/
+- [01 SSOUL (7장)](https://meohin.github.io/portfolio/01_SSOUL/): https://meohin.github.io/portfolio/01_SSOUL/
+- [02 TimeTrainer (8장)](https://meohin.github.io/portfolio/02_TimeTrainer/): https://meohin.github.io/portfolio/02_TimeTrainer/
+- [04 BOOKBOOK (7장)](https://meohin.github.io/portfolio/04_BOOKBOOK/): https://meohin.github.io/portfolio/04_BOOKBOOK/
+- [05 Grids & Circles (6장)](https://meohin.github.io/portfolio/05_Grids_and_Circles/): https://meohin.github.io/portfolio/05_Grids_and_Circles/
+- [06 MEBOARD (6장)](https://meohin.github.io/portfolio/06_MEBOARD/): https://meohin.github.io/portfolio/06_MEBOARD/
+- [07 SBB (6장)](https://meohin.github.io/portfolio/07_SBB/): https://meohin.github.io/portfolio/07_SBB/
+- English Portfolio Decks: `en.html` under each portfolio path (e.g. `https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/en.html` ~ `07_SBB/en.html`)
