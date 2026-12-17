@@ -32,12 +32,13 @@
 ## 페이지 목록
 - [MEOHIN 메인](https://meohin.github.io/): https://meohin.github.io/
 - [MEOHIN Resume (English)](https://meohin.github.io/en/): https://meohin.github.io/en/
-- [03 Threads 게시물 자동화 도구 (진행 중 · 11장)](https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/): https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/
+- [03 Threads 게시물 자동화 도구 (진행 중 · 13장)](https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/): https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/
 - [00 종합 포트폴리오 (13장)](https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/): https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/
 - [01 SSOUL (7장)](https://meohin.github.io/portfolio/01_SSOUL/): https://meohin.github.io/portfolio/01_SSOUL/
-- [02 TimeTrainer (8장)](https://meohin.github.io/portfolio/02_TimeTrainer/): https://meohin.github.io/portfolio/02_TimeTrainer/
+- [02 TimeTrainer (9장)](https://meohin.github.io/portfolio/02_TimeTrainer/): https://meohin.github.io/portfolio/02_TimeTrainer/
 - [04 BOOKBOOK (7장)](https://meohin.github.io/portfolio/04_BOOKBOOK/): https://meohin.github.io/portfolio/04_BOOKBOOK/
 - [05 Grids & Circles (6장)](https://meohin.github.io/portfolio/05_Grids_and_Circles/): https://meohin.github.io/portfolio/05_Grids_and_Circles/
 - [06 MEBOARD (6장)](https://meohin.github.io/portfolio/06_MEBOARD/): https://meohin.github.io/portfolio/06_MEBOARD/
 - [07 SBB (6장)](https://meohin.github.io/portfolio/07_SBB/): https://meohin.github.io/portfolio/07_SBB/
-- English Portfolio Decks: `en.html` under each portfolio path (e.g. `https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/en.html` ~ `07_SBB/en.html`)
+- [08 재고 관리 개선 (7장)](https://meohin.github.io/portfolio/08_Inventory/): https://meohin.github.io/portfolio/08_Inventory/
+- English Portfolio Decks: `en.html` under each portfolio path (e.g. `https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/en.html` ~ `08_Inventory/en.html`)

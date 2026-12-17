@@ -196,6 +196,7 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
   .slide{break-after:page;page-break-after:always}
 }
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
+@media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
 </style>
 </head>
 <body>
@@ -396,7 +397,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  </div>
  <div class="card">
   <div class="card-head"><h3>(주)장이 (제조·유통 재고·CS)</h3><span class="badge badge--outline">2026.01 ~ 2026.04</span></div>
-  <p class="body" style="margin-top:10px">약 50개로 인지되던 관리 대상을 전수조사해 실제 198개 품목으로 파악하고, 현장에 맞는 데이터 구조를 설계했습니다.</p>
+  <p class="body" style="margin-top:10px">약 50개로 인지되던 관리 대상을 전수조사해 실제 198개 품목으로 파악하고, 현장에 맞는 데이터 구조를 설계했습니다. <a style="color:var(--accent-primary-soft)" href="../08_Inventory/index.html">재고 관리 사례 ↗</a></p>
   <div class="steps">
    <div data-n="1">제품·업체·공정 단계 마스터와 입출고 기록을 분리해 Google Sheets 자동 집계 표(SUMIF·피벗테이블) 구축.</div>
    <div data-n="2">협력업체별 입출고·미회수 수량 비교표(1,000개 단위 대조)와 작업 유형별 단가×수량 비용 계산표 정비.</div>
@@ -436,7 +437,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
 </div></div><div class="footer"><div>홍민애 포트폴리오 · 종합 요약 덱</div><div class="pg">11 / 13</div></div></section>
 
 <!-- Slide 12: Individual Decks Index -->
-<section class="slide"><div class="chrome"><div>Detail Decks · 프로젝트별 상세 포트폴리오 7종</div><div class="brand"><i></i>Portfolio Map</div></div><div class="title-block"><span class="kicker">Project Index</span><h2 class="headline">각 프로젝트의 상세 설계·코드·트러블슈팅을 개별 덱에서 확인할 수 있습니다</h2></div><div class="slide-body">
+<section class="slide"><div class="chrome"><div>Detail Decks · 프로젝트별 상세 포트폴리오 8종</div><a class="brand" href="../../index.html">이력서 ↗</a></div><div class="title-block"><span class="kicker">Project Index</span><h2 class="headline">각 프로젝트의 상세 설계·코드·트러블슈팅을 개별 덱에서 확인할 수 있습니다</h2></div><div class="slide-body">
 <div class="deck-grid">
  <a class="deck-card core" href="../01_SSOUL/index.html"><div><div class="d-num">01 · PLUM &amp; ROSEGOLD</div><h3 class="as-h4">SSOUL</h3><p>8인 팀 AI 칵테일 추천. MyBar 재저장, 커서 목록, S3 리전 누락 추적 및 공유.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
  <a class="deck-card core" href="../02_TimeTrainer/index.html"><div><div class="d-num">02 · COBALT &amp; AMBER</div><h3 class="as-h4">TimeTrainer</h3><p>개인 서비스 649커밋. 1:N 모델링, 네이티브 SQL, Security 인증, Lightsail 배포.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
@@ -445,8 +446,8 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  <a class="deck-card" href="../05_Grids_and_Circles/index.html"><div><div class="d-num">05 · INDIGO &amp; CORAL</div><h3 class="as-h4">Grids &amp; Circles</h3><p>5인 팀 카페 주문. Claude 활용 Next.js UI·API 연동, 이미지 업로드 BE 수정.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
  <a class="deck-card" href="../06_MEBOARD/index.html"><div><div class="d-num">06 · GRAPHITE &amp; LIME</div><h3 class="as-h4">MEBOARD</h3><p>개인 게시판. 빠른 CRUD 연습, JPA 연관관계 및 Security 회원 관리.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
  <a class="deck-card" href="../07_SBB/index.html"><div><div class="d-num">07 · EMERALD &amp; MINT</div><h3 class="as-h4">SBB (SpringBootBoard)</h3><p>Spring 입문 게시판. H2/PostgreSQL 환경 분리, BCrypt, Lightsail·Nginx 배포.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
- <a class="deck-card" style="border-style:dashed;background:transparent" href="../../index.html"><div><div class="d-num">WEB · INDEX</div><h3 class="as-h4">이력서 요약 · 허브</h3><p>경력, 역량 3축, 전체 프로젝트 인덱스를 한 페이지에서 확인합니다.</p></div><div class="d-link">메인 페이지로 ↗</div></a>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · 프로젝트별 상세 덱 7종</div><div class="pg">12 / 13</div></div></section>
+ <a class="deck-card" href="../08_Inventory/index.html"><div><div class="d-num">08 · INVENTORY</div><h3 class="as-h4">재고 관리 개선</h3><p>198개 품목 전수조사, 입출고 기록과 재고 집계 자동화.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
+</div></div><div class="footer"><div>홍민애 포트폴리오 · 프로젝트별 상세 덱 8종</div><div class="pg">12 / 13</div></div></section>
 
 <!-- Slide 13: Outro -->
 <section class="slide slide--hero">

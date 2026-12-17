@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="teal-copper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Inventory tracking and automated stock totals | MEOHIN</title>
+<meta name="description" content="Inventory audit of 198 items, manual transaction entry and automated stock totals in Google Sheets.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="canonical" href="https://meohin.github.io/portfolio/08_Inventory/en.html">
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/08_Inventory/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/08_Inventory/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/08_Inventory/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="MEOHIN">
+<meta property="og:title" content="Inventory tracking and automated stock totals | MEOHIN">
+<meta property="og:description" content="Inventory audit of 198 items, manual transaction entry and automated stock totals in Google Sheets.">
+<meta property="og:url" content="https://meohin.github.io/portfolio/08_Inventory/en.html">
+<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inventory tracking and automated stock totals | MEOHIN">
+<meta name="twitter:description" content="Inventory audit of 198 items, manual transaction entry and automated stock totals in Google Sheets.">
+<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="teal-copper"] {
+  --canvas-viewport:#0a1011; --canvas-hero:#0e1516; --canvas-slide:#131d1f;
+  --surface-card:#1a282b; --surface-inset:#131d1f;
+  --surface-core-start:#142929; --surface-core-end:#1b3838;
+  --surface-tint:rgba(13,148,136,.16); --surface-badge-secondary:rgba(253,186,116,.12); --surface-before:#15262f;
+  --border-card:#263a3d; --border-subtle:#2c4144; --border-core:#2f6660; --border-badge-gold:#4a3a26;
+  --accent-primary:#0f766e; --accent-primary-soft:#5eead4;
+  --accent-secondary:#fdba74; --accent-tertiary:#7dd3fc; --accent-tertiary-soft:#bae6fd;
+  --text-hero:#ffffff; --text-primary:#f2f7f7; --text-secondary:#a3b8bc; --text-muted:#8ea3a7;
+  --text-code:#b5ece2; --text-on-primary:#ffffff; --text-on-soft:#0b1a1a;
+  --text-on-secondary:#241a0e; --text-on-tertiary:#0b1a22;
+  --media-bg:#0f1819; --code-bg:#0d1617; --hl-row:rgba(94,234,212,.10); --selection:rgba(13,148,136,.35);
+  --glow-1:rgba(13,148,136,.20); --glow-2:rgba(253,186,116,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:normal}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+             radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.slide--hero>*{position:relative}
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.35;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
+.title-block{margin-top:10px}
+.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
+.cover-title{margin-top:16px;font-size:44px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro{font-size:44px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
+.lead{font-size:17.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
+  font-variant-numeric:tabular-nums}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:22px 24px;
+  display:flex;flex-direction:column;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
+.card--hl{border:1.5px solid var(--accent-secondary)}
+.card h3{font-size:20px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
+.card h4,.card h3.as-h4{font-size:17px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:15.5px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.compact{font-size:14.5px;line-height:1.54;color:var(--text-secondary);text-wrap:pretty}
+.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--solid-t{background:var(--accent-tertiary);color:var(--text-on-tertiary)}
+.badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.badge--gold{background:var(--surface-badge-secondary);color:var(--accent-secondary);border:1px solid var(--border-badge-gold)}
+.badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.num{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+.num--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.num--4{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:14.5px;line-height:1.54;color:var(--text-secondary)}
+.inset strong{color:var(--accent-primary-soft)}
+.media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scr-pair{grid-template-columns:1fr 1fr;grid-template-rows:256px auto;gap:16px 20px}
+.scr-pair .frame img{max-width:100%;max-height:100%;object-fit:contain}
+.facts{display:grid;gap:8px;margin-top:auto;padding-top:14px}
+.facts>div{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline;background:var(--surface-inset);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.48;color:var(--text-secondary)}
+.facts b{font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
+.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.grid{display:grid;gap:20px;flex:1;min-height:0}
+.stack{display:grid;gap:16px;min-height:0}
+.stack>.card{justify-content:center}
+.split-55{grid-template-columns:1.2fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
+  font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.summary strong{color:var(--accent-secondary)}
+.span-bar{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
+.span-bar::before,.span-bar::after{content:"";flex:1;height:1px;background:var(--border-core)}
+.before{background:var(--surface-before);border-radius:10px;padding:11px 15px;font-size:14.5px;line-height:1.52;color:var(--text-secondary)}
+.before b{color:var(--accent-tertiary);font-weight:700;margin-right:6px}
+.result{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:14.5px;line-height:1.52;color:var(--text-secondary)}
+.result b{color:var(--accent-secondary);margin-right:6px}
+.spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.spec .meta dd{margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
+.spec .brief{display:grid;gap:12px}
+.spec .brief div{font-size:15px;line-height:1.52;color:var(--text-secondary);display:grid;grid-template-columns:96px 1fr;gap:10px}
+.spec .brief b{color:var(--accent-secondary);font-size:13px;font-weight:700;padding-top:2px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
+.cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
+.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
+.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
+.code{font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.58;background:var(--code-bg);border:1px solid var(--border-card);
+  border-radius:12px;padding:14px 16px;color:var(--text-secondary);white-space:pre;overflow:hidden}
+.code .k{color:var(--accent-secondary)}
+.code .c{color:var(--text-muted)}
+.code .s{color:var(--text-code)}
+.code .hl{display:inline-block;width:calc(100% + 36px);margin:0 -18px;padding:4px 18px;background:var(--hl-row);
+  box-shadow:inset 2px 0 0 var(--accent-primary-soft)}
+.code-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.code-cap span{font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:none;padding:0;gap:0;display:block}
+  .slide{break-after:page;page-break-after:always}
+}
+main{display:flex;flex-direction:column;align-items:center;gap:28px}
+
+.case h2{font-size:38px;letter-spacing:-1.4px;line-height:1.25;margin:15px 0 12px}
+.case .eyebrow{margin-top:42px;font-weight:700;color:var(--accent-primary-soft);letter-spacing:2px;font-size:15px}
+.case .desc{font-size:21px;color:var(--text-secondary);line-height:1.55;word-break:keep-all}
+.case .case-content{flex:1;display:flex;flex-direction:column;justify-content:center}
+.case .row{display:grid;grid-template-columns:66px 315px 1fr;align-items:center;border-top:1px solid var(--border-subtle);padding:18px 0;gap:8px}
+.case .row b{color:var(--accent-primary-soft);font-size:20px}
+.case strong{font-size:23px;letter-spacing:-.6px}
+.case .row span{font-size:19px;line-height:1.48;word-break:keep-all;color:var(--text-secondary)}
+.case .note{background:var(--surface-tint);border-left:4px solid var(--accent-primary-soft);padding:16px 24px;font-size:19px;line-height:1.5;word-break:keep-all}
+.case .stats{display:flex;gap:24px;margin:22px 0}
+.case .stat{flex:1;background:var(--surface-card);padding:30px;border-radius:18px;font-size:19px;line-height:1.5;color:var(--text-secondary);word-break:keep-all}
+.case .stat b{display:block;font-size:45px;line-height:1.3;color:var(--accent-primary-soft);margin:12px 0}
+.case .stat:first-child b{color:var(--accent-secondary)}
+.case .stat small{font-size:16px;font-weight:700}
+
+.case{word-break:keep-all}.case .row{padding:15px 0}.case .eyebrow{margin-top:32px}.case .case-content{gap:0}.case a{color:inherit}
+.case{word-break:normal}.case .row span{word-break:normal}.case .stat{word-break:normal}.cover-title{font-size:43px}.case h2{font-size:34px}@media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
+</style></head><body><main>
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 08 / 08 · Work experience</div><div class="brand"><i></i>Inventory Management</div></div>
+<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+ <div>
+  <span class="kicker">Manufacturing · Inventory and logistics</span>
+<h1 class="cover-title">Inventory tracking and<br><em>automated stock totals</em></h1>
+<p class="lead" style="margin-top:18px">I built a spreadsheet that totals stock by item and condition. Staff record incoming and outgoing quantities and track goods sent to suppliers.</p>
+<div class="pills" style="margin-top:24px"><span class="pill dot">Google Sheets</span><span class="pill dot">Excel</span><span class="pill dot">SUMIF</span><span class="pill dot">Pivot Table</span></div></div>
+<div class="spec"><div class="spec-head"><b>Inventory operations · MEOHIN</b><span class="badge badge--gold">Work experience</span></div>
+<dl class="meta"><div><dt>Company</dt><dd>Jang-i Co., Ltd.</dd></div><div><dt>Period</dt><dd>2026.01 ~ 2026.04</dd></div><div><dt>Items tracked</dt><dd>198</dd></div><div><dt>Workbook</dt><dd>5 sheets</dd></div></dl><hr>
+<div class="brief"><div><b>Audit</b><span>Checked quantities and production stages.</span></div><div><b>Design</b><span>Separated reference data from stock movements.</span></div><div><b>Result</b><span>Reduced discrepancies and replaced a paid tool.</span></div></div></div></div>
+<div class="footer"><div>MEOHIN Portfolio · Inventory</div><div class="repo">Inventory Management</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">INVENTORY AUDIT</div><h2>An inventory audit identified 198 items</h2><div class="desc">The initial estimate was about 50 items. I checked the stock on hand and defined which differences needed separate records.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Product identity</strong><span>I assigned product codes based on the product line, design and specifications.</span></div><div class="row"><b>02</b><strong>Production stage</strong><span>I mapped each stage to the supplier and the work they performed.</span></div><div class="row"><b>03</b><strong>Condition</strong><span>I counted standard and B-grade units separately for each item.</span></div></div></div><div class="note">The estimate and the audit count refer to distinct items, not units in stock.</div><div class="footer"><div>MEOHIN · INVENTORY AUDIT</div><div class="pg">02 / 07</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">DATA MODEL</div><h2>Reference data and stock movements live on separate sheets</h2><div class="desc">The Google Sheets workbook keeps product and supplier details separate from quantities that change daily.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Products</strong><span>Stores codes, categories, product lines, designs and process types.</span></div><div class="row"><b>02</b><strong>Suppliers</strong><span>Stores basic details for each supplier.</span></div><div class="row"><b>03</b><strong>Process stages</strong><span>Links each production step to its supplier and task.</span></div><div class="row"><b>04</b><strong>Stock movements</strong><span>Records receipts, dispatches and quantity adjustments.</span></div><div class="row"><b>05</b><strong>Summary</strong><span>Totals standard and B-grade units by item and shows combined stock.</span></div></div></div><div class="note">Reconstructed from work records. Product names and supplier details are omitted.</div><div class="footer"><div>MEOHIN · DATA MODEL</div><div class="pg">03 / 07</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">RECONCILIATION</div><h2>How many units are still with the supplier?</h2><div class="desc">I built a separate reconciliation sheet for goods sent out for processing. These figures illustrate the calculation.</div><div class="case-content"><div class="stats"><div class="stat"><small>Sent to supplier A</small><b>120 units</b>Two shipments of the same item total 80 + 40 units.</div><div class="stat"><small>Returned by A</small><b>95 units</b>Two deliveries bring back 60 + 35 units.</div><div class="stat"><small>Outstanding</small><b>25 units</b>Subtract returns from dispatches to find the quantity to check.</div></div></div><div class="note">Match both the supplier and the item before comparing quantities.</div><div class="footer"><div>MEOHIN · RECONCILIATION</div><div class="pg">04 / 07</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">DAILY OPERATIONS</div><h2>Staff enter movements. Formulas calculate stock.</h2><div class="desc">The workflow is partly automated. Staff record incoming and outgoing quantities, and the workbook updates the totals.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Collect counts</strong><span>Warehouse, production and logistics staff reported stock counts regularly.</span></div><div class="row"><b>02</b><strong>Sum by item</strong><span>SUMIF aggregates quantities by item, separating standard and B-grade units.</span></div><div class="row"><b>03</b><strong>Review totals</strong><span>Pivot tables let staff inspect the stock figures they need.</span></div><div class="row"><b>04</b><strong>Document the process</strong><span>I documented where to enter data, how totals work and how to maintain formula cells.</span></div></div></div><div class="note">The summary shows both grades without requiring staff to reconcile every transaction by hand.</div><div class="footer"><div>MEOHIN · DAILY OPERATIONS</div><div class="pg">05 / 07</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">RESULTS</div><h2>Smaller discrepancies and a documented process</h2><div class="desc">I changed how items were classified, how the workbook calculated totals and how staff checked quantities.</div><div class="case-content"><div class="stats"><div class="stat"><small>Items audited</small><b>198</b>I organized items by specification and production stage.</div><div class="stat"><small>Count discrepancy</small><b>Under 10 units</b>Discrepancies had reached thousands of units.</div><div class="stat"><small>Software fee</small><b>₩0</b>The workbook replaced the paid inventory service.</div></div></div><div class="note">I documented data entry, ordering, receipts and dispatches so new staff could follow the same procedures.</div><div class="footer"><div>MEOHIN · RESULTS</div><div class="pg">06 / 07</div></div></section>
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 08 / 08</div><div class="brand"><i></i>Inventory Management</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+ <span class="kicker">Thank you</span>
+ <h2 class="outro" style="margin-top:16px">Improving inventory records<br><em>by studying daily work</em></h2>
+
+<div class="cta-row"><a class="cta cta--primary" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
+ <div class="deck-nav"><a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Overview</span><em>All projects ↗</em></a><a href="../03_Threads_자동화도구/en.html"><b>03</b><span>Threads</span><em>Drafts and approval ↗</em></a><a href="../02_TimeTrainer/en.html"><b>02</b><span>TimeTrainer</span><em>Time tracking ↗</em></a><a href="../../en/index.html"><b>WEB</b><span>Resume</span><em>Work experience ↗</em></a></div></div><div class="footer"><div>MEOHIN · Inventory Management</div><div>07 / 07</div></div></section>
+</main></body></html>

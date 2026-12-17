@@ -165,12 +165,31 @@ h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;lette
   .slide{break-after:page;page-break-after:always}
 }
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
+
+.case h2{font-size:38px;letter-spacing:-1.4px;line-height:1.25;margin:15px 0 12px}
+.case .eyebrow{margin-top:42px;font-weight:700;color:var(--accent-primary-soft);letter-spacing:2px;font-size:15px}
+.case .desc{font-size:21px;color:var(--text-secondary);line-height:1.55;word-break:keep-all}
+.case .case-content{flex:1;display:flex;flex-direction:column;justify-content:center}
+.case .row{display:grid;grid-template-columns:66px 315px 1fr;align-items:center;border-top:1px solid var(--border-subtle);padding:18px 0;gap:8px}
+.case .row b{color:var(--accent-primary-soft);font-size:20px}
+.case strong{font-size:23px;letter-spacing:-.6px}
+.case .row span{font-size:19px;line-height:1.48;word-break:keep-all;color:var(--text-secondary)}
+.case .note{background:var(--surface-tint);border-left:4px solid var(--accent-primary-soft);padding:16px 24px;font-size:19px;line-height:1.5;word-break:keep-all}
+.case .stats{display:flex;gap:24px;margin:22px 0}
+.case .stat{flex:1;background:var(--surface-card);padding:30px;border-radius:18px;font-size:19px;line-height:1.5;color:var(--text-secondary);word-break:keep-all}
+.case .stat b{display:block;font-size:45px;line-height:1.3;color:var(--accent-primary-soft);margin:12px 0}
+.case .stat:first-child b{color:var(--accent-secondary)}
+.case .stat small{font-size:16px;font-weight:700}
+
+.case{word-break:keep-all}.case .row{padding:15px 0}.case .eyebrow{margin-top:32px}.case .case-content{gap:0}.case a{color:inherit}
+
+@media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
 </style>
 </head>
 <body>
 <main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 03 / 07 · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div>
+<div class="chrome"><div>Portfolio 03 / 08 · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div>
 <div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
  <div>
   <span class="kicker">AI Prototype · Productization · Dec 2026 – Present</span>
@@ -195,7 +214,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  </div>
 </div>
 <div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="repo">Local Web App · Dec 2026</div></div></section>
-
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">WORKFLOW</div><h2>AI drafts the post. The user decides what goes live.</h2><div class="desc">I designed a review step that feeds the reason for each edit into the next draft.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Gather material</strong><span>Use the Naver Search API to find sources and extract text from URLs.</span></div><div class="row"><b>02</b><strong>Draft</strong><span>Pass the source material and saved writing preferences to Claude CLI.</span></div><div class="row"><b>03</b><strong>Review and edit</strong><span>The user edits the draft and records the reason to guide the next draft.</span></div><div class="row"><b>04</b><strong>Approve and schedule</strong><span>Only approved posts enter the queue for scheduled requests to the Threads Graph API.</span></div></div></div><div class="note">A generated draft stays out of the publishing queue until the user approves it.</div><div class="footer"><div>MEOHIN · WORKFLOW</div><div class="pg">02 / 13</div></div></section>
 <section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Overview</span><h2 class="headline">Progressing across four stages from planning to production refinement</h2></div><div class="slide-body">
 <div class="span-bar">Owned Product Specs · Design Rules · Verification (Prototype Coded by Claude Code)</div>
 <div class="grid cols-4">
@@ -205,8 +224,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  <div class="card"><div class="num num--4">04</div><h3 class="as-h4" style="margin-top:14px">Verify &amp; Refine (Active)</h3><p class="body" style="font-size:15px;line-height:1.58">Verified passing backend tests and core flows; refining UX continuously through real daily usage.</p><div class="inset" style="margin-top:auto">Proof: <strong>262 pytest · Live UX Loop</strong></div></div>
 </div>
 <div class="summary">Pipeline: <strong>Gather Sources</strong> → <strong>Draft via Recipes</strong> → <strong>Review &amp; Approve</strong> → <strong>Scheduled Publish</strong></div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">02 / 11</div></div></section>
-
+</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">03 / 13</div></div></section>
 <section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Architecture</span><h2 class="headline">Enforced clean boundaries across 9 domain layers and external adapters</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:50fr 50fr">
  <div class="media"><div class="media-head"><span class="badge badge--neutral">System Context</span><span class="cap">Backend Process Architecture</span></div>
@@ -216,8 +234,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   <div class="card"><h3 class="as-h4">Ports &amp; Adapters</h3><p class="compact">Isolated Naver Search, extraction (trafilatura with Playwright fallback), Claude CLI, and Threads Graph API behind adapters.</p></div>
   <div class="card"><h3 class="as-h4">Local Storage &amp; Secrets</h3><p class="compact">Persists state with SQLite, SQLAlchemy, and Alembic migrations while storing Threads tokens in the OS keychain.</p></div>
  </div>
-</div></div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">03 / 11</div></div></section>
-
+</div></div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">04 / 13</div></div></section>
 <section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">FastAPI &amp; Data</span><h2 class="headline">FastAPI routers, typed domain exceptions, and 21 SQLAlchemy tables</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:55fr 45fr">
  <div class="card" style="padding:20px 22px">
@@ -242,8 +259,7 @@ _STATUS = {
   <div class="card"><h3 class="as-h4">SQLAlchemy · 21 Tables</h3><p class="compact">Models 21 tables including <code>recipes</code>, <code>generation_runs</code>, <code>contents</code>, <code>publish_jobs</code>, and <code>auto_publish_state</code> (migration <code>be238daac4f4</code>).</p></div>
   <div class="card"><h3 class="as-h4">Adapters &amp; Test Isolation</h3><p class="compact">Isolated external calls like <code>ThreadsGraphClient</code> (<code>httpx</code>, 30s timeout) and ran 262 tests under <code>--allow-hosts=127.0.0.1</code>.</p></div>
  </div>
-</div></div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">04 / 11</div></div></section>
-
+</div></div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">05 / 13</div></div></section>
 <section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Planning Decisions</span><h2 class="headline">Resolved spec contradictions and over-scoping before coding</h2></div><div class="slide-body">
 <div class="grid cols-3">
  <div class="card card--core card--hl"><div class="card-head"><h3>Reusable Recipes</h3><span class="badge badge--solid">Model Fix</span></div>
@@ -263,8 +279,7 @@ _STATUS = {
   <div class="inset" style="margin-top:auto">Impact: <strong>Summarizes into 1 compact memo past 20 edits</strong></div></div>
 </div>
 <div class="summary">Pre-implementation decisions were locked in an addendum spec that overrides the initial draft.</div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">05 / 11</div></div></section>
-
+</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">06 / 13</div></div></section>
 <section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Domain Rules</span><h2 class="headline">Protected content states and safety limits with automated tests</h2></div><div class="slide-body">
 <div class="grid split-55">
  <div class="media"><div class="media-head"><span class="badge badge--neutral">State Machine</span><span class="cap">AI Software Architecture Doc</span></div>
@@ -276,8 +291,7 @@ _STATUS = {
  </div>
 </div>
 <div class="summary">Tests: <code>test_three_consecutive_failures_disable_auto_publish</code>, <code>test_body_over_500_graphemes_cannot_be_approved</code></div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">06 / 11</div></div></section>
-
+</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">07 / 13</div></div></section>
 <section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Work Plan</span><h2 class="headline">Advancing through four milestone-gated productization phases</h2></div><div class="slide-body">
 <div class="span-bar">Managed by completion gates rather than arbitrary calendar deadlines</div>
 <div class="grid cols-4">
@@ -287,8 +301,8 @@ _STATUS = {
 <div class="card"><div class="card-head"><div class="num num--4">D</div><span class="badge badge--neutral">Continuous</span></div><h3 class="as-h4" style="margin-top:14px">Public Write-Ups</h3><p class="compact" style="margin-top:8px">Publish before/after UX logs and response studies after scrubbing tokens, keys, and local paths.</p><div class="result"><b>Exit Gate</b>Stage posts live</div></div>
 </div>
 <div class="summary"><strong>Release Gate</strong>: 0 P1 bugs · End-to-end flow without blocks · Green CI &amp; merged branch · Usable without documentation</div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">07 / 11</div></div></section>
-
+</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">08 / 13</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">VERIFICATION</div><h2>When should setup count as complete?</h2><div class="desc">The setup screen tells users whether they can start generating drafts.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Observation</strong><span>Saving a command template was enough to mark setup as complete.</span></div><div class="row"><b>02</b><strong>Cause</strong><span>The check looked for a saved command before testing the connection.</span></div><div class="row"><b>03</b><strong>Proposed change</strong><span>Show completion only after a successful connection test.</span></div><div class="row"><b>04</b><strong>Test plan</strong><span>Compare the status after saving a template, a failed connection and a valid response.</span></div></div></div><div class="note">Proposed on December 14, 2026. The test results on the next slide predate this change.</div><div class="footer"><div>MEOHIN · VERIFICATION</div><div class="pg">09 / 13</div></div></section>
 <section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Verification &amp; Next</span><h2 class="headline">Tested prototype verification paired with codebase deep-dive study</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:42fr 58fr">
  <div class="stack" style="grid-template-rows:1.2fr 1fr 1.1fr;gap:12px">
@@ -305,8 +319,7 @@ _STATUS = {
  <div class="card card--core card--hl" style="padding:16px 22px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><div class="row" style="gap:10px"><h3 class="as-h4">Architecture Code Audit</h3><span class="badge badge--solid">Priority</span></div><p class="compact" style="margin-top:4px">Audit all agent-written modules line-by-line against architecture docs so every component and invariant is thoroughly owned and verified.</p></div></div></div>
  <div class="card" style="padding:14px 20px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--4">04</div><div><h3 class="as-h4">Adapter Expansion</h3><p class="compact" style="margin-top:3px">Evaluate Codex CLI and direct API-based LLM adapters post-MVP.</p></div></div></div>
 </div>
-</div></div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">08 / 11</div></div></section>
-
+</div></div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">10 / 13</div></div></section>
 <section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Product Screens 1</span><h2 class="headline">Configuring source gathering and generation recipes in the UI</h2></div><div class="slide-body">
 <div class="grid scr-pair">
  <div class="media"><div class="media-head"><span class="badge badge--neutral">Materials Feed</span><span class="cap">Naver Blog Sources · Dec 14, 2026</span></div>
@@ -318,8 +331,7 @@ _STATUS = {
  <div class="card"><h3 class="as-h4">Recipe Weight Controls</h3><p class="compact" style="margin-top:6px">Controls blending ratios and batch counts consistently across repeated runs.</p>
   <div class="facts"><div><b>Inputs</b><span>Material (what), Style Reference (tone), Product Info (optional)</span></div><div><b>Run Unit</b><span>Weights sum to 100; each run logs a <code>GenerationRun</code></span></div></div></div>
 </div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">09 / 11</div></div></section>
-
+</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">11 / 13</div></div></section>
 <section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Product Screens 2</span><h2 class="headline">Only approved drafts advance to the scheduled publish queue</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:54fr 46fr">
  <div class="media"><div class="media-head"><span class="badge badge--neutral">Review &amp; Approve</span><span class="cap">9 Pending · 355/500 chars</span></div>
@@ -328,10 +340,9 @@ _STATUS = {
   <div class="frame"><img src="assets/screens/publish_queue.png" alt="Publish queue showing 30-minute interval release schedule"></div></div>
 </div>
 <div class="summary">Edit inline with live <strong>500-grapheme</strong> feedback; scheduler publishes 1 approved post <strong>every 30 minutes (09:00–21:00 daily)</strong>.</div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">10 / 11</div></div></section>
-
+</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">12 / 13</div></div></section>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 03 / 07 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>AI Thread Posting</div></div>
+<div class="chrome"><div>Portfolio 03 / 08 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>AI Thread Posting</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
  <span class="kicker">Thank you</span>
  <h2 class="outro" style="margin-top:16px">Prototyping rapidly with AI,<br><em>hardening through specs and tests</em></h2>

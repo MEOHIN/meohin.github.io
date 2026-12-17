@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="teal-copper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>제조 현장의 재고 관리 개선과 재고 집계 자동화 | MEOHIN</title>
+<meta name="description" content="198개 품목을 전수조사하고 담당자가 기록한 입출고 내역을 Google Sheets로 자동 집계한 사례입니다.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="canonical" href="https://meohin.github.io/portfolio/08_Inventory/">
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/08_Inventory/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/08_Inventory/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/08_Inventory/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="MEOHIN">
+<meta property="og:title" content="제조 현장의 재고 관리 개선과 재고 집계 자동화 | MEOHIN">
+<meta property="og:description" content="198개 품목을 전수조사하고 담당자가 기록한 입출고 내역을 Google Sheets로 자동 집계한 사례입니다.">
+<meta property="og:url" content="https://meohin.github.io/portfolio/08_Inventory/">
+<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="제조 현장의 재고 관리 개선과 재고 집계 자동화 | MEOHIN">
+<meta name="twitter:description" content="198개 품목을 전수조사하고 담당자가 기록한 입출고 내역을 Google Sheets로 자동 집계한 사례입니다.">
+<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="teal-copper"] {
+  --canvas-viewport:#0a1011; --canvas-hero:#0e1516; --canvas-slide:#131d1f;
+  --surface-card:#1a282b; --surface-inset:#131d1f;
+  --surface-core-start:#142929; --surface-core-end:#1b3838;
+  --surface-tint:#16302e; --surface-badge-secondary:#2b2419; --surface-before:#15262f;
+  --border-card:#263a3d; --border-subtle:#2c4144; --border-core:#2f6660; --border-badge-gold:#4a3a26;
+  --accent-primary:#0f766e; --accent-primary-soft:#5eead4;
+  --accent-secondary:#fdba74; --accent-tertiary:#7dd3fc; --accent-tertiary-soft:#bae6fd;
+  --text-hero:#ffffff; --text-primary:#f2f7f7; --text-secondary:#a3b8bc; --text-muted:#8ea3a7;
+  --text-code:#b5ece2; --text-on-primary:#ffffff; --text-on-soft:#0b1a1a;
+  --text-on-secondary:#241a0e; --text-on-tertiary:#0b1a22;
+  --media-bg:#0f1819; --code-bg:#0d1617; --hl-row:rgba(94,234,212,.10); --selection:rgba(13,148,136,.35);
+  --glow-1:rgba(13,148,136,.20); --glow-2:rgba(253,186,116,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:keep-all}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",D2Coding,monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+             radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.slide--hero>*{position:relative}
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.35;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
+.title-block{margin-top:10px}
+.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
+  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
+.cover-title{margin-top:16px;font-size:46px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro{font-size:46px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
+.lead{font-size:18px;line-height:1.65;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
+.slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
+.footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
+  font-variant-numeric:tabular-nums}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:24px 26px;
+  display:flex;flex-direction:column;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
+.card--hl{border:1.5px solid var(--accent-secondary)}
+.card h3{font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
+.card h4,.card h3.as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:16.5px;line-height:1.65;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
+.compact{font-size:15.5px;line-height:1.58;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
+.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--solid-t{background:var(--accent-tertiary);color:var(--text-on-tertiary)}
+.badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.badge--gold{background:var(--surface-badge-secondary);color:var(--accent-secondary);border:1px solid var(--border-badge-gold)}
+.badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+.num--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.num--4{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
+.pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
+.inset strong{color:var(--accent-primary-soft)}
+.media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
+.media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scr-pair{grid-template-columns:1fr 1fr;grid-template-rows:256px auto;gap:16px 20px}
+.scr-pair .frame img{max-width:100%;max-height:100%;object-fit:contain}
+.facts{display:grid;gap:8px;margin-top:auto;padding-top:14px}
+.facts>div{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;background:var(--surface-inset);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.5;color:var(--text-secondary)}
+.facts b{font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
+.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.grid{display:grid;gap:20px;flex:1;min-height:0}
+.stack{display:grid;gap:16px;min-height:0}
+.stack>.card{justify-content:center}
+.split-55{grid-template-columns:1.2fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
+  font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
+.summary strong{color:var(--accent-secondary)}
+.span-bar{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
+.span-bar::before,.span-bar::after{content:"";flex:1;height:1px;background:var(--border-core)}
+.before{background:var(--surface-before);border-radius:10px;padding:12px 16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
+.before b{color:var(--accent-tertiary);font-weight:700;margin-right:6px}
+.result{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
+.result b{color:var(--accent-secondary);margin-right:6px}
+.spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.spec .meta dd{margin-top:4px;font-size:16.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
+.spec .brief{display:grid;gap:12px}
+.spec .brief div{font-size:15.5px;line-height:1.55;color:var(--text-secondary);display:grid;grid-template-columns:86px 1fr;gap:10px}
+.spec .brief b{color:var(--accent-secondary);font-size:13px;font-weight:700;padding-top:2px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
+.cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
+.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
+.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.deck-nav span{display:block;margin-top:4px;font-size:16px;font-weight:700;color:var(--text-primary)}
+.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:15px;color:var(--text-secondary)}
+.code{font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.58;background:var(--code-bg);border:1px solid var(--border-card);
+  border-radius:12px;padding:15px 18px;color:var(--text-secondary);white-space:pre;overflow:hidden}
+.code .k{color:var(--accent-secondary)}
+.code .c{color:var(--text-muted)}
+.code .s{color:var(--text-code)}
+.code .hl{display:inline-block;width:calc(100% + 36px);margin:0 -18px;padding:4px 18px;background:var(--hl-row);
+  box-shadow:inset 2px 0 0 var(--accent-primary-soft)}
+.code-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.code-cap span{font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:none;padding:0;gap:0;display:block}
+  .slide{break-after:page;page-break-after:always}
+}
+main{display:flex;flex-direction:column;align-items:center;gap:28px}
+
+.case h2{font-size:38px;letter-spacing:-1.4px;line-height:1.25;margin:15px 0 12px}
+.case .eyebrow{margin-top:42px;font-weight:700;color:var(--accent-primary-soft);letter-spacing:2px;font-size:15px}
+.case .desc{font-size:21px;color:var(--text-secondary);line-height:1.55;word-break:keep-all}
+.case .case-content{flex:1;display:flex;flex-direction:column;justify-content:center}
+.case .row{display:grid;grid-template-columns:66px 315px 1fr;align-items:center;border-top:1px solid var(--border-subtle);padding:18px 0;gap:8px}
+.case .row b{color:var(--accent-primary-soft);font-size:20px}
+.case strong{font-size:23px;letter-spacing:-.6px}
+.case .row span{font-size:19px;line-height:1.48;word-break:keep-all;color:var(--text-secondary)}
+.case .note{background:var(--surface-tint);border-left:4px solid var(--accent-primary-soft);padding:16px 24px;font-size:19px;line-height:1.5;word-break:keep-all}
+.case .stats{display:flex;gap:24px;margin:22px 0}
+.case .stat{flex:1;background:var(--surface-card);padding:30px;border-radius:18px;font-size:19px;line-height:1.5;color:var(--text-secondary);word-break:keep-all}
+.case .stat b{display:block;font-size:45px;line-height:1.3;color:var(--accent-primary-soft);margin:12px 0}
+.case .stat:first-child b{color:var(--accent-secondary)}
+.case .stat small{font-size:16px;font-weight:700}
+
+.case{word-break:keep-all}.case .row{padding:15px 0}.case .eyebrow{margin-top:32px}.case .case-content{gap:0}.case a{color:inherit}
+@media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
+</style></head><body><main>
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 08 / 08 · 실무 프로젝트</div><div class="brand"><i></i>Inventory Management</div></div>
+<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+ <div>
+  <span class="kicker">제조업 · 재고 및 물류 관리</span>
+<h1 class="cover-title">제조 현장의 재고 관리 개선과<br><em>재고 집계 자동화</em></h1>
+<p class="lead" style="margin-top:18px">품목별 입출고 내역과 협력업체별 물품 이동을 기록하고, 담당자가 정상 재고와 B급 재고를 한눈에 확인할 수 있도록 집계를 자동화했습니다.</p>
+<div class="pills" style="margin-top:24px"><span class="pill dot">Google Sheets</span><span class="pill dot">Excel</span><span class="pill dot">SUMIF</span><span class="pill dot">Pivot Table</span></div></div>
+<div class="spec"><div class="spec-head"><b>재고 관리 · 업무 개선 · 홍민애</b><span class="badge badge--gold">실무 경험</span></div>
+<dl class="meta"><div><dt>근무처</dt><dd>(주)장이</dd></div><div><dt>기간</dt><dd>2026.01 ~ 2026.04</dd></div><div><dt>관리 품목</dt><dd>198개</dd></div><div><dt>구성</dt><dd>시트 5종</dd></div></dl><hr>
+<div class="brief"><div><b>조사</b><span>제품별 수량과 공정 단계 확인</span></div><div><b>설계</b><span>기준 정보와 입출고 내역을 분리해 재고 자동 집계</span></div><div><b>성과</b><span>재고 수량 오차 감소 및 유료 서비스 대체</span></div></div></div></div>
+<div class="footer"><div>홍민애 포트폴리오 · 제조 현장 재고 관리</div><div class="repo">Inventory Management</div></div></section>
+<section class="slide case"><div class="chrome"><div>제조 현장 재고 관리 · 홍민애</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">INVENTORY AUDIT</div><h2>관리할 품목을 전수조사해 198개로 정리했습니다</h2><div class="desc">처음에는 관리할 제품이 약 50개로 알려져 있었습니다. 실제 재고를 확인하면서 어떤 차이를 따로 기록할지 정했습니다.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>제품 구분</strong><span>제품 라인과 디자인, 규격을 확인하고 제품별 고유 코드를 정리했습니다.</span></div><div class="row"><b>02</b><strong>공정 구분</strong><span>제품별 공정 유형과 단계에 따라 어떤 업체가 어떤 작업을 맡는지 구분했습니다.</span></div><div class="row"><b>03</b><strong>상태 구분</strong><span>제품별 수량을 확인하고 정상 제품과 B급 제품을 나누어 기록했습니다.</span></div></div></div><div class="note">약 50개는 조사 전 예상치입니다. 실제로 조사하고 분류한 관리 대상은 198개 품목이었습니다.</div><div class="footer"><div>홍민애 포트폴리오 · 제조 현장 재고 관리</div><div class="pg">02 / 07</div></div></section>
+<section class="slide case"><div class="chrome"><div>제조 현장 재고 관리 · 홍민애</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">DATA MODEL</div><h2>기준 정보와 수량이 바뀌는 기록을 분리했습니다</h2><div class="desc">Google Sheets에 시트 5개를 구성했습니다. 제품과 업체 정보는 별도로 관리하고 입고와 출고가 있을 때 수량 변동을 기록했습니다.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>제품 마스터</strong><span>제품 코드, 카테고리, 제품 라인, 디자인명과 공정 유형을 관리합니다.</span></div><div class="row"><b>02</b><strong>업체 마스터</strong><span>거래하는 업체의 기본 정보를 따로 관리합니다.</span></div><div class="row"><b>03</b><strong>공정 단계 마스터</strong><span>각 단계의 담당 업체와 작업 내용을 연결합니다.</span></div><div class="row"><b>04</b><strong>재고 현황</strong><span>신규 입고, 출고, 수량 수정 내역을 기록합니다.</span></div><div class="row"><b>05</b><strong>대표 요약</strong><span>제품별 정상 재고와 B급 재고, 전체 수량을 자동으로 집계합니다.</span></div></div></div><div class="note">업무 기록을 바탕으로 시트 구조를 재구성했습니다. 제품명과 거래처 정보는 제외했습니다.</div><div class="footer"><div>홍민애 포트폴리오 · 제조 현장 재고 관리</div><div class="pg">03 / 07</div></div></section>
+<section class="slide case"><div class="chrome"><div>제조 현장 재고 관리 · 홍민애</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">RECONCILIATION</div><h2>업체에 보낸 물품 중 몇 개가 돌아오지 않았을까?</h2><div class="desc">재고 집계표와 별도로 협력업체별 출고량과 회수량을 비교하는 표를 만들었습니다. 아래는 계산 방식을 보여 주는 가상 예시입니다.</div><div class="case-content"><div class="stats"><div class="stat"><small>업체 A로 출고</small><b>120개</b>같은 업체에 두 차례 보낸 수량을 합산합니다. 80개 + 40개</div><div class="stat"><small>업체 A에서 회수</small><b>95개</b>같은 품목을 두 차례 돌려받은 수량입니다. 60개 + 35개</div><div class="stat"><small>미회수 수량</small><b>25개</b>출고량에서 회수량을 빼면 추가로 확인할 수량이 남습니다.</div></div></div><div class="note">확인 기준  /  업체와 품목을 맞춰 비교해야 아직 회수하지 못한 물품을 구분할 수 있습니다.</div><div class="footer"><div>홍민애 포트폴리오 · 제조 현장 재고 관리</div><div class="pg">04 / 07</div></div></section>
+<section class="slide case"><div class="chrome"><div>제조 현장 재고 관리 · 홍민애</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">DAILY OPERATIONS</div><h2>입출고 내역은 사람이 기록하고, 수량은 수식으로 계산합니다</h2><div class="desc">담당자가 입출고 내역을 입력하면 재고 현황이 자동으로 집계되는 반자동화 방식으로 재고 관리 업무를 개선했습니다.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>현장 수량 취합</strong><span>재고창고와 생산팀, 물류팀에 담당자를 두고 주기적으로 재고 수량을 모았습니다.</span></div><div class="row"><b>02</b><strong>조건별 합산</strong><span>SUMIF로 제품별 수량을 합산하고 정상 재고와 B급 재고를 구분해 요약했습니다.</span></div><div class="row"><b>03</b><strong>현황 확인</strong><span>피벗 테이블로 필요한 재고 현황을 확인할 수 있도록 정리했습니다.</span></div><div class="row"><b>04</b><strong>운영 매뉴얼</strong><span>입력할 시트와 자동 집계 방식, 수식이 있는 영역의 관리 방법을 문서로 남겼습니다.</span></div></div></div><div class="note">담당자는 제품별 입출고 내역을 일일이 대조하는 대신 요약 시트에서 정상 재고와 B급 재고를 확인할 수 있습니다.</div><div class="footer"><div>홍민애 포트폴리오 · 제조 현장 재고 관리</div><div class="pg">05 / 07</div></div></section>
+<section class="slide case"><div class="chrome"><div>제조 현장 재고 관리 · 홍민애</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">RESULTS</div><h2>재고 오차를 줄이고 업무 절차를 문서로 남겼습니다</h2><div class="desc">품목 분류와 집계표, 담당자별 확인 절차를 함께 바꾼 결과입니다.</div><div class="case-content"><div class="stats"><div class="stat"><small>전수조사</small><b>198개</b>제품의 규격과 공정 등을 기준으로 관리할 품목을 정리했습니다.</div><div class="stat"><small>수량 오차</small><b>10개 미만</b>최대 천 단위였던 재고 수량 오차를 줄였습니다.</div><div class="stat"><small>재고 서비스 이용료</small><b>0원</b>Google Sheets로 기존 유료 재고 관리 서비스를 대체했습니다.</div></div></div><div class="note">업무 표준화  /  담당자가 바뀌어도 같은 기준으로 재고를 관리할 수 있도록 시트 입력 방법과 발주, 입출고 절차를 매뉴얼로 정리했습니다.</div><div class="footer"><div>홍민애 포트폴리오 · 제조 현장 재고 관리</div><div class="pg">06 / 07</div></div></section>
+<section class="slide slide--hero">
+<div class="chrome"><div>Portfolio 08 / 08</div><div class="brand"><i></i>Inventory Management</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+ <span class="kicker">Thank you</span>
+ <h2 class="outro" style="margin-top:16px">현장의 업무를 이해하고<br><em>재고 관리 방식을 개선한 경험</em></h2>
+
+<div class="cta-row"><a class="cta cta--primary" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
+ <div class="deck-nav"><a href="../00_종합_포트폴리오/index.html"><b>00</b><span>종합 포트폴리오</span><em>프로젝트 전체 보기 ↗</em></a><a href="../03_Threads_자동화도구/index.html"><b>03</b><span>Threads</span><em>AI 초안과 승인 ↗</em></a><a href="../02_TimeTrainer/index.html"><b>02</b><span>TimeTrainer</span><em>작업 시간 비교 ↗</em></a><a href="../../index.html"><b>WEB</b><span>이력서</span><em>경력과 기술 ↗</em></a></div></div><div class="footer"><div>MEOHIN · Inventory Management</div><div>07 / 07</div></div></section>
+</main></body></html>

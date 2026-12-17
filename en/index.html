@@ -108,7 +108,8 @@
         { "@type": "ListItem", "position": 5, "name": "BOOKBOOK — P2P Book Sharing Platform", "url": "https://meohin.github.io/portfolio/04_BOOKBOOK/en.html" },
         { "@type": "ListItem", "position": 6, "name": "Grids & Circles — Cafe Menu & Order Management", "url": "https://meohin.github.io/portfolio/05_Grids_and_Circles/en.html" },
         { "@type": "ListItem", "position": 7, "name": "MEBOARD — Personal Board Practice", "url": "https://meohin.github.io/portfolio/06_MEBOARD/en.html" },
-        { "@type": "ListItem", "position": 8, "name": "SBB (SpringBootBoard) — Spring Boot Study Board", "url": "https://meohin.github.io/portfolio/07_SBB/en.html" }
+        { "@type": "ListItem", "position": 8, "name": "SBB (SpringBootBoard) — Spring Boot Study Board", "url": "https://meohin.github.io/portfolio/07_SBB/en.html" },
+        {"@type": "ListItem", "position": 9, "name": "Inventory tracking", "url": "https://meohin.github.io/portfolio/08_Inventory/en.html"}
       ]
     }
   ]
@@ -572,10 +573,11 @@ strong{color:var(--ink);font-weight:700}
             <div class="entry-role">Manufacturing &amp; Distribution Inventory Data Structuring and Operations Standardization</div>
             <ul class="bullets">
               <li>Audited all managed SKUs and organized 198 actual items from an initial management assumption of ~50 items</li>
-              <li>Built a Google Sheets automated aggregation workbook separating product, vendor, and process master sheets from inbound/outbound logs using <code>SUMIF</code> and pivot tables (replacing paid inventory software at zero cost)</li>
+              <li>Staff enter receipts and dispatches in Google Sheets. SUMIF calculates stock by item, and pivot tables show totals by condition.</li>
               <li>Reduced inventory count discrepancies from up to four digits to under two digits and established periodic data collection across warehouse, production, and logistics staff</li>
               <li>Authored vendor-level inbound/outbound reconciliation sheets (per 1,000-unit batches), unit-cost calculation tables by work type, and SOP manuals for ordering, inventory, and CS still used internally after departure</li>
             </ul>
+            <div class="entry-links"><a class="inline-link" href="../portfolio/08_Inventory/en.html">Inventory case study (7p) ↗</a></div>
           </div>
         </article>
 
@@ -634,7 +636,7 @@ strong{color:var(--ink);font-weight:700}
             </div>
             <div class="entry-role">Product Spec · Design Criteria · Verification (Prototype via Claude Code)</div>
             <div class="entry-links">
-              <a class="inline-link" href="../portfolio/03_Threads_자동화도구/en.html">Portfolio (11p) ↗</a>
+              <a class="inline-link" href="../portfolio/03_Threads_자동화도구/en.html">Portfolio (13p) ↗</a>
             </div>
             <ul class="bullets">
               <li>Defined product specs and pre-implementation edge cases for a local web app connecting source gathering (Naver Search &amp; article extraction), LLM drafting (Claude CLI), approval review, and scheduled publishing (Threads Graph API)</li>
@@ -711,7 +713,7 @@ strong{color:var(--ink);font-weight:700}
             <div class="entry-links">
               <a class="inline-link inline-link--neutral" href="https://github.com/MEOHIN/todo-pe" target="_blank" rel="noopener">GitHub ↗</a>
               <a class="inline-link inline-link--neutral" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=16&amp;parentCategoryNo=16" target="_blank" rel="noopener">199 Blog Posts ↗</a>
-              <a class="inline-link" href="../portfolio/02_TimeTrainer/en.html">Portfolio (8p) ↗</a>
+              <a class="inline-link" href="../portfolio/02_TimeTrainer/en.html">Portfolio (9p) ↗</a>
             </div>
             <ul class="bullets">
               <li>Normalized tasks and measurement records into a 1:N schema and retrieved latest measurement history via native SQL</li>
@@ -874,7 +876,7 @@ strong{color:var(--ink);font-weight:700}
         <div>
           <div class="attach-featured-meta">
             <span class="badge-progress">In Progress · Dec 2026 ~</span>
-            <span class="badge-slides">11 Slides · AI Product Engineering</span>
+            <span class="badge-slides">13 Slides · AI Product Engineering</span>
           </div>
           <h3>03. Threads Post Automation Tool</h3>
           <p>Spec-first Claude Code prototype (25 commits) · 9 domain layers · 6-stage state transitions · 262 <code>pytest</code> passed · Active UX refinement</p>
@@ -895,7 +897,7 @@ strong{color:var(--ink);font-weight:700}
         </a>
         <a class="attach-row" href="../portfolio/02_TimeTrainer/en.html">
           <span class="attach-name">02. TimeTrainer</span>
-          <span class="attach-desc">Solo Service (649 Commits) · 1:N Modeling, Native SQL &amp; Lightsail Deployment (8p)</span>
+          <span class="attach-desc">Solo Service (649 Commits) · 1:N Modeling, Native SQL &amp; Lightsail Deployment (9p)</span>
           <span class="attach-go">Open ↗</span>
         </a>
         <a class="attach-row" href="../portfolio/04_BOOKBOOK/en.html">
@@ -916,6 +918,11 @@ strong{color:var(--ink);font-weight:700}
         <a class="attach-row" href="../portfolio/07_SBB/en.html">
           <span class="attach-name">07. SBB (SpringBootBoard)</span>
           <span class="attach-desc">Spring Study Board · H2/PostgreSQL Separation, BCrypt &amp; Lightsail SSL Deploy (6p)</span>
+          <span class="attach-go">Open ↗</span>
+        </a>
+        <a class="attach-row" href="../portfolio/08_Inventory/en.html">
+          <span class="attach-name">08. Inventory tracking</span>
+          <span class="attach-desc">198 items · Staff-entered transactions and automated totals in Google Sheets (7p)</span>
           <span class="attach-go">Open ↗</span>
         </a>
       </div>

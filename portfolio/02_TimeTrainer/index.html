@@ -234,12 +234,31 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
 body{word-break:keep-all}
 .kicker{align-self:flex-start;width:fit-content}
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
+
+.case h2{font-size:38px;letter-spacing:-1.4px;line-height:1.25;margin:15px 0 12px}
+.case .eyebrow{margin-top:42px;font-weight:700;color:var(--accent-primary-soft);letter-spacing:2px;font-size:15px}
+.case .desc{font-size:21px;color:var(--text-secondary);line-height:1.55;word-break:keep-all}
+.case .case-content{flex:1;display:flex;flex-direction:column;justify-content:center}
+.case .row{display:grid;grid-template-columns:66px 315px 1fr;align-items:center;border-top:1px solid var(--border-subtle);padding:18px 0;gap:8px}
+.case .row b{color:var(--accent-primary-soft);font-size:20px}
+.case strong{font-size:23px;letter-spacing:-.6px}
+.case .row span{font-size:19px;line-height:1.48;word-break:keep-all;color:var(--text-secondary)}
+.case .note{background:var(--surface-tint);border-left:4px solid var(--accent-primary-soft);padding:16px 24px;font-size:19px;line-height:1.5;word-break:keep-all}
+.case .stats{display:flex;gap:24px;margin:22px 0}
+.case .stat{flex:1;background:var(--surface-card);padding:30px;border-radius:18px;font-size:19px;line-height:1.5;color:var(--text-secondary);word-break:keep-all}
+.case .stat b{display:block;font-size:45px;line-height:1.3;color:var(--accent-primary-soft);margin:12px 0}
+.case .stat:first-child b{color:var(--accent-secondary)}
+.case .stat small{font-size:16px;font-weight:700}
+
+.case{word-break:keep-all}.case .row{padding:15px 0}.case .eyebrow{margin-top:32px}.case .case-content{gap:0}.case a{color:inherit}
+
+@media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
 </style>
 </head>
 <body>
 <main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 02 / 07 · 개인 프로젝트</div><div class="brand"><i></i>TimeTrainer</div></div>
+<div class="chrome"><div>Portfolio 02 / 08 · 개인 프로젝트</div><div class="brand"><i></i>TimeTrainer</div></div>
 <div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
  <div>
   <span class="kicker">Java · Spring 웹 서비스</span>
@@ -264,7 +283,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  </div>
 </div>
 <div class="footer"><div>홍민애 포트폴리오 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="repo">github.com/MEOHIN/todo-pe</div></div></section>
-
+<section class="slide case"><div class="chrome"><div>TimeTrainer · 홍민애</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">MEASUREMENT</div><h2>일시정지한 시간을 빼면 실제로 얼마나 일했을까?</h2><div class="desc">예상 시간과 실제 시간을 비교하려면 쉬는 시간과 작업한 시간을 구분해야 합니다. 아래는 계산 예시입니다.</div><div class="case-content"><div class="stats"><div class="stat"><small>예상 시간</small><b>40분</b>작업을 등록할 때 예상 소요 시간을 입력합니다.</div><div class="stat"><small>시작부터 종료까지</small><b>45분</b>10시부터 10시 45분까지 작업을 열어 두고 중간에 10분간 일시정지했습니다.</div><div class="stat"><small>실제 작업 시간</small><b>35분</b>경과 시간에서 일시정지한 10분을 빼면 예상보다 5분 적게 걸렸습니다.</div></div></div><div class="note">설계 기준  /  작업 정보와 측정 이력을 분리해 여러 번 측정한 기록을 남기고, 목록에서는 최신 기록을 조회합니다.</div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">02 / 09</div></div></section>
 <section class="slide"><div class="chrome"><div class="sec">TimeTrainer · 개인 프로젝트</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Project Lifecycle</span><h2 class="headline">기획 문서에서 AWS 배포까지 649개 커밋으로 진행했습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:46fr 54fr;gap:20px">
  <div class="stack" style="grid-template-rows:repeat(4,auto) auto;gap:9px;align-content:space-between">
@@ -289,8 +308,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  <div class="media"><div class="media-head"><span class="badge badge--neutral">초기 기획 와이어프레임</span><span class="cap">Figma 4화면 흐름 (TimeTODO)</span></div>
   <div class="frame"><img src="assets/timetrainer_wireframe.png" alt="TimeTODO 초기 기획 와이어프레임 4화면"></div></div>
 </div>
-</div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">02 / 08</div></div></section>
-
+</div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">03 / 09</div></div></section>
 <section class="slide"><div class="chrome"><div class="sec">TimeTrainer · 개인 프로젝트</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Data Model</span><h2 class="headline">작업 1건에 측정 기록을 여러 건 쌓아 수행 시간을 남깁니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:58fr 42fr">
  <div class="card" style="padding:22px 24px">
@@ -313,8 +331,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   <div class="card"><h3 class="as-h4">enum은 변환기로 저장</h3><p class="compact"><code>AttributeConverter</code>로 상태를 문자열 컬럼에 저장하고, 정의되지 않은 값을 읽으면 예외를 던집니다.</p></div>
   <div class="card"><h3 class="as-h4">시간은 초 단위로 누적</h3><p class="compact">일시정지마다 구간 시간을 <code>elapsed_paused_time</code>에 더하고, 완료 시 마지막 구간을 합쳐 총 시간을 저장합니다.</p></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">03 / 08</div></div></section>
-
+</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">04 / 09</div></div></section>
 <section class="slide"><div class="chrome"><div class="sec">TimeTrainer · 개인 프로젝트</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Native SQL</span><h2 class="headline">작업 목록은 작업별 최신 측정 기록 1건과 함께 조회합니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:57fr 43fr">
  <div class="card" style="padding:20px 22px">
@@ -343,8 +360,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
    </div></div>
   <div class="inset">이후 <code>pause_time</code>, <code>continue_time</code> 컬럼을 추가해 <strong>목록에서 타이머 상태를 바로 표시</strong>했습니다.</div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">04 / 08</div></div></section>
-
+</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">05 / 09</div></div></section>
 <section class="slide"><div class="chrome"><div class="sec">TimeTrainer · 개인 프로젝트</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">UI Showcase</span><h2 class="headline">일시정지를 빼고 실제 작업 시간만 화면에 표시합니다</h2></div><div class="slide-body">
 <div class="grid split-55">
  <div class="media"><div class="media-head"><span class="badge badge--neutral">작업 목록 화면</span><span class="cap">예상 시간과 진행 타이머</span></div>
@@ -354,8 +370,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   <div class="card"><h3 class="as-h4">상태별 버튼과 타이머</h3><p class="compact">대기, 진행, 일시정지 상태에 따라 시작, 일시정지, 계속, 완료 버튼이 바뀝니다.</p></div>
   <div class="card"><h3 class="as-h4">표시와 동기화</h3><p class="compact">브라우저가 1초마다 타이머를 갱신하고 주기적으로 서버 값과 맞춥니다. 기록은 사용자별 도표로 보여 줍니다.</p></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">05 / 08</div></div></section>
-
+</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">06 / 09</div></div></section>
 <section class="slide"><div class="chrome"><div class="sec">TimeTrainer · 개인 프로젝트</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Troubleshooting</span><h2 class="headline">MySQL 회원 데이터로 로그인하도록 인증 과정을 구성했습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:62fr 38fr">
  <div class="card card--core"><div class="card-head"><h3>회원 인증 연동</h3><span class="badge badge--solid">Spring Security</span></div>
@@ -379,8 +394,7 @@ UserDetails mySQLUser = userSecurityService.loadUserByUsername(userId);
   </div>
   <div class="inset" style="margin-top:18px;display:grid;gap:6px">운영 구성<div class="pills" style="margin-top:4px"><span class="pill">Lightsail 무료 티어</span><span class="pill">Nginx</span><span class="pill">SSL 인증서</span></div></div>
   <div class="result"><b>기록</b>쿼리와 자원 사용량 분석, 서버 사양 변경을 개선 방향으로 기록했습니다.</div></div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">06 / 08</div></div></section>
-
+</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">07 / 09</div></div></section>
 <section class="slide"><div class="chrome"><div class="sec">TimeTrainer · 개인 프로젝트</div><div class="brand"><i></i>TimeTrainer</div></div><div class="title-block"><span class="kicker">Outcome &amp; Next Step</span><h2 class="headline">상태 관리, 목록 조회, 테스트를 이후 팀 프로젝트로 이어 갔습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:40fr 60fr">
  <div class="card card--core"><div class="row"><span class="badge badge--solid">결과</span></div>
@@ -394,10 +408,9 @@ UserDetails mySQLUser = userSecurityService.loadUserByUsername(userId);
   <div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap;align-items:flex-start"><div class="num num--2">02</div><div><h3 class="as-h4">최신순 목록 → 커서 기반 목록</h3><p class="compact" style="margin-top:4px">작업 목록을 <code>start_time DESC</code>로 정렬하던 조회에서 나아가,</p><p class="compact">SSOUL MyBar 목록을 오프셋 방식에서 <code>(kept_at, id)</code> 커서 조건으로 바꿨습니다.</p></div></div></div>
   <div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap;align-items:flex-start"><div class="num num--3">03</div><div><h3 class="as-h4">기능과 함께 테스트 작성</h3><p class="compact" style="margin-top:4px"><code>@SpringBootTest</code>로 저장소 조회 건수를 확인하던 습관을,</p><p class="compact">SSOUL 담당 API의 <code>@WebMvcTest</code> 컨트롤러 테스트 파일 4개 작성으로 이어 갔습니다.</p></div></div></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">07 / 08</div></div></section>
-
+</div></div><div class="footer"><div>홍민애 포트폴리오 · TimeTrainer</div><div class="pg">08 / 09</div></div></section>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 02 / 07 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="brand"><i></i>TimeTrainer</div></div>
+<div class="chrome"><div>Portfolio 02 / 08 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="brand"><i></i>TimeTrainer</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
  <span class="kicker">Thank you</span>
  <h2 class="outro" style="margin-top:16px">작업과 측정 기록을 분리한 설계,<br><em>기획부터 배포까지</em>의 Spring 웹 서비스</h2>

@@ -108,7 +108,8 @@
         { "@type": "ListItem", "position": 5, "name": "BOOKBOOK — P2P 도서 공유 플랫폼", "url": "https://meohin.github.io/portfolio/04_BOOKBOOK/" },
         { "@type": "ListItem", "position": 6, "name": "Grids & Circles — 카페 메뉴·주문 관리", "url": "https://meohin.github.io/portfolio/05_Grids_and_Circles/" },
         { "@type": "ListItem", "position": 7, "name": "MEBOARD — 개인 게시판 구현 연습", "url": "https://meohin.github.io/portfolio/06_MEBOARD/" },
-        { "@type": "ListItem", "position": 8, "name": "SBB (SpringBootBoard) — Spring Boot 게시판", "url": "https://meohin.github.io/portfolio/07_SBB/" }
+        { "@type": "ListItem", "position": 8, "name": "SBB (SpringBootBoard) — Spring Boot 게시판", "url": "https://meohin.github.io/portfolio/07_SBB/" },
+        {"@type": "ListItem", "position": 9, "name": "재고 관리 개선", "url": "https://meohin.github.io/portfolio/08_Inventory/"}
       ]
     }
   ]
@@ -572,10 +573,11 @@ strong{color:var(--ink);font-weight:700}
             <div class="entry-role">제조·유통 재고 데이터 구조화 및 운영 표준화</div>
             <ul class="bullets">
               <li>대표가 약 50개로 파악하던 관리 대상을 전수조사해 실제 198개 품목으로 정리</li>
-              <li>제품, 업체, 공정 단계 마스터와 입출고 기록을 분리한 Google Sheets 자동 집계 표 구축(SUMIF와 피벗테이블 활용, 유료 재고 관리 서비스 대체로 비용 0원)</li>
+              <li>담당자가 입출고 내역을 입력하면 Google Sheets에서 SUMIF로 품목별 재고를 자동 집계하고 피벗 테이블로 현황을 확인하도록 구성</li>
               <li>재고 수량 오차를 최대 천 단위에서 십 단위 미만으로 축소하고 재고창고, 생산팀, 물류팀 담당자 주기 취합 체계 정착</li>
               <li>협력업체별 입출고·미회수 수량 비교표(1,000개 단위 대조) 및 작업 유형별 단가·수량 비용 계산표, 발주·입출고·고객 응대 매뉴얼 작성(퇴사 후에도 사내 사용)</li>
             </ul>
+            <div class="entry-links"><a class="inline-link" href="./portfolio/08_Inventory/index.html">재고 관리 개선 사례 (7장) ↗</a></div>
           </div>
         </article>
 
@@ -634,7 +636,7 @@ strong{color:var(--ink);font-weight:700}
             </div>
             <div class="entry-role">기획 · 설계 기준 확정 · 검증 (프로토타입 구현 Claude Code)</div>
             <div class="entry-links">
-              <a class="inline-link" href="./portfolio/03_Threads_자동화도구/index.html">포트폴리오 (11장) ↗</a>
+              <a class="inline-link" href="./portfolio/03_Threads_자동화도구/index.html">포트폴리오 (13장) ↗</a>
             </div>
             <ul class="bullets">
               <li>소재 수집(네이버 검색·본문 추출), LLM 초안 생성(Claude CLI), 검토 승인, 예약 발행(Threads Graph API)을 잇는 로컬 웹 앱 기획 및 구현 전 쟁점 사전 정리</li>
@@ -711,7 +713,7 @@ strong{color:var(--ink);font-weight:700}
             <div class="entry-links">
               <a class="inline-link inline-link--neutral" href="https://github.com/MEOHIN/todo-pe" target="_blank" rel="noopener">GitHub ↗</a>
               <a class="inline-link inline-link--neutral" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=16&amp;parentCategoryNo=16" target="_blank" rel="noopener">블로그 199건 ↗</a>
-              <a class="inline-link" href="./portfolio/02_TimeTrainer/index.html">포트폴리오 (8장) ↗</a>
+              <a class="inline-link" href="./portfolio/02_TimeTrainer/index.html">포트폴리오 (9장) ↗</a>
             </div>
             <ul class="bullets">
               <li>작업과 측정 기록을 1:N으로 분리하고 네이티브 SQL로 최신 측정 이력을 함께 조회</li>
@@ -874,7 +876,7 @@ strong{color:var(--ink);font-weight:700}
         <div>
           <div class="attach-featured-meta">
             <span class="badge-progress">진행 중 · 2026.12 ~</span>
-            <span class="badge-slides">11장 슬라이드 · AI Product Engineering</span>
+            <span class="badge-slides">13장 슬라이드 · AI Product Engineering</span>
           </div>
           <h3>03. Threads 게시물 자동화 도구</h3>
           <p>기획·설계 기준 확정 후 Claude Code로 초안(25커밋) 구현 · 9개 도메인 계층 분리 · 6단계 상태 전이 · <code>pytest</code> 262개 통과 · 실사용 UX 개선 사이클 진행 중</p>
@@ -895,7 +897,7 @@ strong{color:var(--ink);font-weight:700}
         </a>
         <a class="attach-row" href="./portfolio/02_TimeTrainer/index.html">
           <span class="attach-name">02. TimeTrainer</span>
-          <span class="attach-desc">개인 서비스 649커밋 · 1:N 모델링·네이티브 SQL·AWS Lightsail 배포 (8장)</span>
+          <span class="attach-desc">개인 서비스 649커밋 · 1:N 모델링·네이티브 SQL·AWS Lightsail 배포 (9장)</span>
           <span class="attach-go">열기 ↗</span>
         </a>
         <a class="attach-row" href="./portfolio/04_BOOKBOOK/index.html">
@@ -916,6 +918,11 @@ strong{color:var(--ink);font-weight:700}
         <a class="attach-row" href="./portfolio/07_SBB/index.html">
           <span class="attach-name">07. SBB (SpringBootBoard)</span>
           <span class="attach-desc">Spring 입문 게시판 · H2/PostgreSQL 분리·BCrypt·Lightsail SSL 배포 (6장)</span>
+          <span class="attach-go">열기 ↗</span>
+        </a>
+        <a class="attach-row" href="./portfolio/08_Inventory/index.html">
+          <span class="attach-name">08. 재고 관리 개선</span>
+          <span class="attach-desc">198개 품목 전수조사 · 입출고 기록과 Google Sheets 재고 집계 자동화 (7장)</span>
           <span class="attach-go">열기 ↗</span>
         </a>
       </div>

@@ -194,6 +194,7 @@ h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;lette
   .slide{break-after:page;page-break-after:always}
 }
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
+@media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
 </style>
 </head>
 <body>
@@ -394,7 +395,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  </div>
  <div class="card">
   <div class="card-head"><h3>Jang-i Co., Ltd. (Inventory &amp; CS)</h3><span class="badge badge--outline">Jan – Apr 2026</span></div>
-  <p class="body" style="margin-top:10px">Audited managed SKUs assumed to be ~50, uncovered 198 actual manufacturing items, and designed an operational ledger fit for floor staff.</p>
+  <p class="body" style="margin-top:10px">Audited managed SKUs assumed to be ~50, uncovered 198 actual manufacturing items, and designed an operational ledger fit for floor staff. <a style="color:var(--accent-primary-soft)" href="../08_Inventory/en.html">Case study ↗</a></p>
   <div class="steps">
    <div data-n="1">Built Google Sheets automated aggregation (SUMIF &amp; pivots) separating product, vendor, and process masters from transaction logs.</div>
    <div data-n="2">Maintained vendor-level reconciliation sheets (1,000-unit batches) and unit-cost tables by process stage.</div>
@@ -434,7 +435,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
 </div></div><div class="footer"><div>MEOHIN Portfolio · Summary Deck</div><div class="pg">11 / 13</div></div></section>
 
 <!-- Slide 12: Individual Decks Index -->
-<section class="slide"><div class="chrome"><div>Detail Decks · 7 Individual Project Portfolios</div><div class="brand"><i></i>Portfolio Map</div></div><div class="title-block"><span class="kicker">Project Index</span><h2 class="headline">Explore detailed architecture, code, and troubleshooting in each project deck</h2></div><div class="slide-body">
+<section class="slide"><div class="chrome"><div>Detail Decks · 8 Individual Project Portfolios</div><a class="brand" href="../../en/index.html">Resume ↗</a></div><div class="title-block"><span class="kicker">Project Index</span><h2 class="headline">Explore detailed architecture, code, and troubleshooting in each project deck</h2></div><div class="slide-body">
 <div class="deck-grid">
  <a class="deck-card core" href="../01_SSOUL/en.html"><div><div class="d-num">01 · PLUM &amp; ROSEGOLD</div><h3 class="as-h4">SSOUL</h3><p>8-person AI cocktail platform. MyBar idempotency, cursor paging, S3 debugging.</p></div><div class="d-link">Open Deck ↗</div></a>
  <a class="deck-card core" href="../02_TimeTrainer/en.html"><div><div class="d-num">02 · COBALT &amp; AMBER</div><h3 class="as-h4">TimeTrainer</h3><p>Solo service (649 commits). 1:N schema, native SQL, custom auth, Lightsail deploy.</p></div><div class="d-link">Open Deck ↗</div></a>
@@ -443,8 +444,8 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  <a class="deck-card" href="../05_Grids_and_Circles/en.html"><div><div class="d-num">05 · INDIGO &amp; CORAL</div><h3 class="as-h4">Grids &amp; Circles</h3><p>5-person cafe ordering. Claude Next.js UI &amp; API integration, Multipart BE fix.</p></div><div class="d-link">Open Deck ↗</div></a>
  <a class="deck-card" href="../06_MEBOARD/en.html"><div><div class="d-num">06 · GRAPHITE &amp; LIME</div><h3 class="as-h4">MEBOARD</h3><p>Personal board (study). 19-day CRUD sprint, JPA relations, Security auth.</p></div><div class="d-link">Open Deck ↗</div></a>
  <a class="deck-card" href="../07_SBB/en.html"><div><div class="d-num">07 · EMERALD &amp; MINT</div><h3 class="as-h4">SBB (SpringBootBoard)</h3><p>Spring intro board. H2/PostgreSQL profiles, BCrypt, Lightsail &amp; Nginx deploy.</p></div><div class="d-link">Open Deck ↗</div></a>
- <a class="deck-card" style="border-style:dashed;background:transparent" href="../../en/index.html"><div><div class="d-num">WEB · RESUME</div><h3 class="as-h4">English Resume Main</h3><p>View full experience, skills matrix, credentials, and portfolio links on one page.</p></div><div class="d-link">Back to Resume ↗</div></a>
-</div></div><div class="footer"><div>MEOHIN Portfolio · 7 Project Decks</div><div class="pg">12 / 13</div></div></section>
+ <a class="deck-card" href="../08_Inventory/en.html"><div><div class="d-num">08 · INVENTORY</div><h3 class="as-h4">Inventory tracking</h3><p>Staff enter stock movements. Google Sheets totals 198 inventory items.</p></div><div class="d-link">Open deck ↗</div></a>
+</div></div><div class="footer"><div>MEOHIN Portfolio · 8 Project Decks</div><div class="pg">12 / 13</div></div></section>
 
 <!-- Slide 13: Outro -->
 <section class="slide slide--hero">
