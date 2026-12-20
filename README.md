@@ -1,6 +1,6 @@
 # MEOHIN — 공개 이력서 및 포트폴리오
 
-Java/Spring Boot 백엔드 개발자 · AI 기반 Product Engineer **MEOHIN(홍민애)**의 공개 이력서 및 포트폴리오 정적 웹사이트 저장소입니다.
+Java/Spring Boot 웹 개발자 · Product Engineering 지향 **MEOHIN(홍민애)**의 공개 이력서 및 포트폴리오 정적 웹사이트 저장소입니다.
 
 ## 바로가기
 
@@ -15,13 +15,13 @@ Java/Spring Boot 백엔드 개발자 · AI 기반 Product Engineer **MEOHIN(홍�
 | --- | --- | --- |
 | 00 | 종합 포트폴리오 (13장) | `portfolio/00_종합_포트폴리오/` |
 | 01 | SSOUL (7장) | `portfolio/01_SSOUL/` |
-| 02 | TimeTrainer (9장) | `portfolio/02_TimeTrainer/` |
-| 03 | Threads 게시물 자동화 도구 (13장) | `portfolio/03_Threads_자동화도구/` |
-| 04 | BOOKBOOK (7장) | `portfolio/04_BOOKBOOK/` |
-| 05 | Grids & Circles (6장) | `portfolio/05_Grids_and_Circles/` |
+| 02 | TimeTrainer (8장) | `portfolio/02_TimeTrainer/` |
+| 03 | Threads 게시물 자동화 도구 (9장) | `portfolio/03_Threads_자동화도구/` |
+| 04 | BOOKBOOK (8장) | `portfolio/04_BOOKBOOK/` |
+| 05 | Grids & Circles (7장) | `portfolio/05_Grids_and_Circles/` |
 | 06 | MEBOARD (6장) | `portfolio/06_MEBOARD/` |
 | 07 | SBB / SpringBootBoard (6장) | `portfolio/07_SBB/` |
-| 08 | 제조 현장 재고 관리 개선 (7장) | `portfolio/08_Inventory/` |
+| 08 | 제조 현장 재고 관리 개선 (8장) | `portfolio/08_Inventory/` |
 
 ## 저장소 구조
 

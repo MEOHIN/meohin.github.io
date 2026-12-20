@@ -1,95 +1,69 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="plum-rosegold">
+<html lang="ko" data-theme="lavender-champagne">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280">
 <title>SSOUL 포트폴리오 — AI 칵테일 추천 백엔드 API | MEOHIN</title>
-<meta name="description" content="AI 바텐더 칵테일 추천 서비스 SSOUL 포트폴리오. Spring Boot 회원·MyBar 재저장 정합성, 커서 기반 알림 API, @WebMvcTest 및 S3 오류 추적을 다룹니다.">
-<meta name="robots" content="index, follow">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="canonical" href="https://meohin.github.io/portfolio/01_SSOUL/">
-<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/01_SSOUL/">
-<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/01_SSOUL/en.html">
-<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/01_SSOUL/">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="MEOHIN">
-<meta property="og:title" content="SSOUL 포트폴리오 — AI 칵테일 추천 백엔드 API | MEOHIN">
-<meta property="og:description" content="AI 바텐더 칵테일 추천 서비스 SSOUL 포트폴리오. Spring Boot 회원·MyBar 재저장 정합성, 커서 기반 알림 API, @WebMvcTest 및 S3 오류 추적을 다룹니다.">
-<meta property="og:url" content="https://meohin.github.io/portfolio/01_SSOUL/">
-<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SSOUL 포트폴리오 — AI 칵테일 추천 백엔드 API | MEOHIN">
-<meta name="twitter:description" content="AI 바텐더 칵테일 추천 서비스 SSOUL 포트폴리오. Spring Boot 회원·MyBar 재저장 정합성, 커서 기반 알림 API, @WebMvcTest 및 S3 오류 추적을 다룹니다.">
-<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
-:root, [data-theme="plum-rosegold"] {
-  --canvas-viewport:#0e0b10; --canvas-hero:#161118; --canvas-slide:#1d1721;
-  --surface-card:#271f2d; --surface-inset:#151019;
-  --surface-core-start:#281a33; --surface-core-end:#362247;
-  --surface-tint:rgba(147,51,234,.16); --surface-badge-secondary:rgba(253,164,175,.12); --surface-before:rgba(253,224,71,.10);
-  --border-card:#372c40; --border-subtle:#42364d; --border-core:#6b359c; --border-badge-gold:rgba(253,164,175,.34);
-  --accent-primary:#9333ea; --accent-primary-soft:#d8b4fe;
-  --accent-secondary:#fda4af; --accent-tertiary:#fde047; --accent-tertiary-soft:#fef08a;
-  --text-hero:#ffffff; --text-primary:#f7f4f9; --text-secondary:#b8adc2; --text-muted:#978ba2;
-  --text-code:#e9d5ff; --text-on-primary:#ffffff; --text-on-soft:#1e0b33;
-  --text-on-secondary:#2b1117; --text-on-tertiary:#1d1721;
-  --media-bg:#130e17; --code-bg:#110d14; --hl-row:rgba(216,180,254,.10); --selection:rgba(147,51,234,.35);
-  --glow-1:rgba(147,51,234,.24); --glow-2:rgba(253,224,71,.07);
+:root, [data-theme="lavender-champagne"] {
+  --canvas-viewport:#0b0c10; --canvas-hero:#121318; --canvas-slide:#16181d;
+  --surface-card:#1f2229; --surface-inset:#13151a;
+  --surface-core-start:#1f1c30; --surface-core-end:#29253e;
+  --surface-tint:#251e38; --surface-badge-secondary:#2b261d; --surface-before:#2a191e;
+  --border-card:#2c2f35; --border-subtle:#353942; --border-core:#4c3a7d; --border-badge-gold:#4a4229;
+  --accent-primary:#744ce6; --accent-primary-soft:#c4b5fd;
+  --accent-secondary:#f3e5ab; --accent-tertiary:#d6333f; --accent-tertiary-soft:#fca5a5;
+  --text-hero:#ffffff; --text-primary:#f5f6f8; --text-secondary:#b8c0ce; --text-muted:#949db0;
+  --text-code:#d4ccf7; --text-on-primary:#ffffff; --text-on-soft:#1a1233;
+  --text-on-secondary:#2a2410; --text-on-tertiary:#ffffff;
+  --media-bg:#101116; --code-bg:#0f1014; --hl-row:rgba(196,181,253,.10); --selection:rgba(116,76,230,.35);
+  --glow-1:rgba(116,76,230,.24); --glow-2:rgba(243,229,171,.07);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--canvas-viewport)}
 body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--text-primary);
-  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--selection)}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
 code{font-family:"JetBrains Mono","Fira Code",D2Coding,monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
 strong{color:var(--text-primary);font-weight:700}
 .slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
-  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+  padding:32px 56px 28px;display:flex;flex-direction:column}
 .slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
-.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
-  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
 .slide--hero>*{position:relative}
 .chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
-  line-height:1.35;font-variant-numeric:tabular-nums}
+  line-height:1.25;font-variant-numeric:tabular-nums}
 .chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
-.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
 .legend{display:flex;gap:14px;align-items:center}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend .own{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
 .legend .team{width:0;height:14px;border-left:1px dashed var(--text-muted);display:inline-block}
-.title-block{margin-top:10px}
-.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
-  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
-  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
-.cover-title{margin-top:16px;font-size:46px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
-.cover-title em,.outro em{font-style:normal;color:var(--accent-secondary)}
-.outro{font-size:46px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+.title-block{margin-top:18px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+h1.display{font-size:52px;font-weight:900;line-height:1.22;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h1.outro{font-size:46px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
 h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
 .lead{font-size:18px;line-height:1.65;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
 .slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
 .footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
   font-variant-numeric:tabular-nums}
-.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
-.footer .repo{color:var(--text-secondary)}
 .card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:24px 26px;
   display:flex;flex-direction:column;min-height:0}
 .card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
+.card--hl{border:1.5px solid var(--accent-secondary)}
 .card h3{font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
-.card h4,.card h3.as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.card h4,.card .as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
 .body{font-size:16.5px;line-height:1.65;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
 .compact{font-size:15.5px;line-height:1.58;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
-.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
-.badge{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.card h3+.body,.card h4+.body,.card .as-h4+.body,.card h3+.compact,.card h4+.compact,.card .as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;line-height:1.25;white-space:nowrap}
 .badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--solid-t{background:var(--accent-tertiary);color:var(--text-on-tertiary)}
 .badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
 .badge--gold{background:var(--surface-badge-secondary);color:var(--accent-secondary);border:1px solid var(--border-badge-gold)}
 .badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
@@ -99,30 +73,42 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
 .num--1{background:var(--accent-primary);color:var(--text-on-primary)}
 .num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
 .num--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.num--4{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
 .pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
   letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
 .pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pill.dot-gold::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-secondary)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .inset strong{color:var(--accent-primary-soft)}
 .media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
 .media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
 .media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
-.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media .frame.dark{background:#111}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
 .grid{display:grid;gap:20px;flex:1;min-height:0}
 .stack{display:grid;gap:16px;min-height:0}
 .stack>.card{justify-content:center}
+.split-60{grid-template-columns:1.5fr 1fr}
 .split-55{grid-template-columns:1.2fr 1fr}
+.split-50{grid-template-columns:1fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
+  font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
+.summary strong{color:var(--accent-secondary)}
+.span-bar{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
+.span-bar::before,.span-bar::after{content:"";flex:1;height:1px;background:var(--border-core)}
 .before{background:var(--surface-before);border-radius:10px;padding:12px 16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .before b{color:var(--accent-tertiary);font-weight:700;margin-right:6px}
 .steps{display:grid;gap:10px;margin-top:14px}
 .steps div{font-size:16.5px;line-height:1.6;color:var(--text-secondary);padding-left:26px;position:relative;text-wrap:pretty}
 .steps div::before{content:attr(data-n);position:absolute;left:0;top:0;color:var(--accent-primary-soft);font-weight:800}
 .result{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
-.result b{color:var(--accent-primary-soft);margin-right:6px}
+.result b{color:var(--accent-secondary);margin-right:6px}
 .is-own{border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
-.is-own>h3::before,.is-own>h4::before,.is-own>.card-head>h3::before,.is-own>h3.as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:9px;vertical-align:.15em}
+.is-own>h3::before,.is-own>h4::before,.is-own>.as-h4::before,.is-own>.card-head>h3::before,.is-own>.card-head>.as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:9px;vertical-align:.15em}
 .team-col{display:grid;grid-template-rows:auto;align-content:start;gap:10px}
 .team-row{border:1px dashed var(--border-subtle);border-radius:12px;padding:12px 14px;background:transparent}
 .team-row .t{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600;color:var(--text-secondary)}
@@ -131,162 +117,334 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
   font-weight:600;font-size:13px;color:var(--text-muted);display:inline-flex;align-items:center}
 .tree{display:grid;gap:14px;margin-top:16px}
 .tree-node{background:color-mix(in srgb,var(--accent-primary-soft) 7%,transparent);border-radius:10px;padding:9px 14px}
-.tree-node h4{font-size:17.5px;font-weight:700;line-height:1.38;color:var(--text-primary)}
+.tree-node h4,.tree-node .as-h4{font-size:17.5px;font-weight:700;line-height:1.38;color:var(--text-primary)}
 .tree-node p{margin-top:6px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
-.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-hero)}
-.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:18px}
 .spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
 .spec .meta dd{margin-top:4px;font-size:16.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
 .spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
 .spec .brief{display:grid;gap:12px}
 .spec .brief div{font-size:15.5px;line-height:1.55;color:var(--text-secondary);display:grid;grid-template-columns:86px 1fr;gap:10px}
-.spec .brief b{color:var(--accent-primary-soft);font-size:13px;font-weight:700;padding-top:2px}
+.spec .brief b{color:var(--accent-secondary);font-size:13px;font-weight:700;padding-top:2px}
 .cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
 .cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
-.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
-.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
-.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
-.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:14px;color:var(--text-secondary)}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;padding:0;gap:0;display:block}
   .slide{break-after:page;page-break-after:always}
 }
-main{display:flex;flex-direction:column;align-items:center;gap:28px}
+/* 본문 키커/크롬 정리 및 섹션명 상단 크롬 배치 */
+.chrome .sec b{color:var(--text-secondary);font-weight:700}
+.title-block h2.headline{margin-top:0}
+.sub{margin-top:8px;font-size:16.5px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+/* 엔티티 관계도(HTML) */
+.erd{display:grid;align-items:center;gap:0;min-height:0}
+.ent{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:12px;overflow:hidden;align-self:center}
+.ent.own{border-color:var(--border-core)}
+.ent h5,.ent .as-h5{font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600;padding:9px 14px;background:var(--surface-tint);
+  color:var(--accent-primary-soft);border-bottom:1px solid var(--border-core);display:flex;justify-content:space-between;align-items:center}
+.ent h5 span,.ent .as-h5 span{font-family:Pretendard,sans-serif;font-size:13px;font-weight:600;color:var(--text-muted)}
+.ent ul{list-style:none;padding:6px 0}
+.ent li{display:flex;justify-content:space-between;gap:12px;padding:3px 14px;font-family:"JetBrains Mono",monospace;font-size:15px;line-height:1.5;color:var(--text-secondary)}
+.ent li i{font-style:normal;color:var(--text-muted)}
+.ent li.key{color:var(--text-primary)}
+.ent li.hl{background:var(--hl-row);color:var(--accent-primary-soft)}
+.rel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 6px;font-family:"JetBrains Mono",monospace;
+  font-size:13px;font-weight:600;color:var(--accent-secondary);white-space:nowrap}
+.rel::before{content:"";width:100%;min-width:36px;height:1px;background:var(--border-core)}
+.rel.v{flex-direction:row;padding:6px 0}
+.rel.v::before{width:1px;min-width:0;height:22px}
+.enum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.enum code{padding:3px 9px;border:1px solid var(--border-subtle);border-radius:6px;font-size:13.5px}
+.enum code.on{border-color:var(--border-core);color:var(--accent-primary-soft)}
+.arrow{color:var(--text-muted);font-size:15px}
+/* 코드 블록 */
+.code{font-family:"JetBrains Mono",monospace;font-size:15px;line-height:1.62;background:var(--code-bg);border:1px solid var(--border-card);
+  border-radius:12px;padding:16px 18px;color:var(--text-secondary);white-space:pre;overflow:hidden}
+.code .k{color:var(--accent-secondary)}
+.code .c{color:var(--text-muted)}
+.code .s{color:var(--text-code)}
+.code .hl{display:inline-block;width:calc(100% + 36px);margin:0 -18px;padding:0 18px;background:var(--hl-row);
+  box-shadow:inset 2px 0 0 var(--accent-primary-soft)}
+.code-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.code-cap span{font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+/* 흐름 행 */
+.flow{display:grid;gap:10px}
+.flow-row{display:grid;grid-template-columns:150px 22px 1fr;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--surface-inset);
+  border:1px solid var(--border-subtle)}
+.flow-row .if{font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.flow-row .then{font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+/* 아웃트로 */
+.contact{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:28px;font-size:16.5px}
+.contact dt{font-size:13px;font-weight:700;color:var(--text-muted);padding-top:3px}
+.contact dd{color:var(--text-primary);font-variant-numeric:tabular-nums}
+.contact dd a{border-bottom:1px solid var(--border-core);padding-bottom:1px}
+/* 덱별 테마, 표지 헤드라인, 섹션 키커, 마무리 CTA */
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.title-block{margin-top:10px}
+.kicker{letter-spacing:.02em;text-transform:uppercase;line-height:1.25}
+.title-block .kicker+h2.headline{margin-top:8px}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.cover-title{margin-top:16px;font-size:46px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,h1.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta{gap:10px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta--ghost{background:var(--surface-card)}
+body{word-break:keep-all}
+.kicker{align-self:flex-start;width:fit-content}
+.cover-title{font-size:52px}
+.cover-sub{margin-top:10px;font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary);text-wrap:balance}
+.chrome-r{display:flex;gap:22px;align-items:center}
+.badge--own{background:transparent;color:var(--accent-primary-soft);border:1px solid var(--border-core);padding:3px 10px}
+.mstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.mstrip>div{background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:9px 14px}
+.mstrip dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.mstrip dd{margin-top:3px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.arch{display:flex;align-items:stretch;min-height:0}
+.anode{background:var(--surface-card);border:1px solid var(--border-card);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.anode.own{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.anode.team{background:transparent;border:1px dashed var(--border-subtle)}
+.anode h4,.anode .as-h4{font-size:17.5px;font-weight:700;line-height:1.38;color:var(--text-primary);margin-bottom:3px}
+.anode.own h4::before,.anode.own .as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:8px;vertical-align:.15em}
+.anode.team h4,.anode.team .as-h4{font-size:16px;font-weight:600;color:var(--text-secondary)}
+.anode p{font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+.anode.team p{color:var(--text-muted)}
+.anode p.dim{font-size:13px;font-weight:700;color:var(--text-muted);margin-top:3px}
+.dl2{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15.5px;line-height:1.5}
+.dl2 dt{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--text-code)}
+.dl2 dd{color:var(--text-secondary)}
+.aarrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;flex:none;gap:2px;
+  font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--text-muted)}
+.aarrow::after{content:"\2192";font-family:Pretendard,sans-serif;font-size:20px;line-height:1;color:var(--accent-primary-soft)}
+.agroup{border:1px dashed var(--border-subtle);border-radius:16px;padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.agroup>.cap{font-size:13px;font-weight:700;color:var(--text-muted)}
+.agroup>.arch{flex:1}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+.tbl th{text-align:left;font-size:13px;font-weight:700;color:var(--text-muted);padding:0 10px 8px;border-bottom:1px solid var(--border-subtle)}
+.tbl td{padding:9px 10px;color:var(--text-secondary);border-bottom:1px solid var(--border-card);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl.fill td{padding:14px 10px;font-size:16.5px}
+.tbl td.k{color:var(--text-primary);font-weight:700}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:center;margin-top:24px}
+.outro-grid .cta-row{flex-wrap:wrap}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact .sep{margin:0 10px;color:var(--text-muted)}
+.outro-contact a{margin-left:8px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:15px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.outro-spec .brief span{font-size:15.5px}
+.ts{display:flex;flex-direction:column;gap:14px}
+.card>.ts{flex:1;justify-content:space-evenly}
+.ts>div{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start}
+.ts b{font-size:14px;font-weight:700;line-height:1.25;padding:5px 0;text-align:center;border-radius:6px;border:1px solid var(--border-subtle);color:var(--text-muted);margin-top:2px}
+.ts b.p{color:var(--accent-tertiary-soft);border-color:color-mix(in srgb,var(--accent-tertiary) 45%,transparent);background:var(--surface-before)}
+.ts b.s{color:var(--accent-primary-soft);border-color:var(--border-core);background:var(--surface-tint)}
+.ts b.r{color:var(--accent-secondary);border-color:var(--border-badge-gold);background:var(--surface-badge-secondary)}
+.ts p{font-size:16.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.ts p+p{margin-top:6px}
+.fnodes{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:stretch;margin-top:14px}
+.fnode{background:var(--surface-inset);border:1px solid var(--border-subtle);border-radius:12px;padding:10px 12px;text-align:center}
+.fnode.core{border-color:var(--border-core);background:var(--surface-tint)}
+.fnode b{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--text-muted)}
+.fnode span{display:block;margin-top:2px;font-size:16.5px;font-weight:700;color:var(--text-primary)}
+.fnode em{display:block;font-style:normal;font-size:15.5px;color:var(--text-secondary)}
+.farrow{display:flex;align-items:center;justify-content:center;color:var(--accent-primary-soft);font-size:18px}
+.plist{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.card>.plist,.team-card>.plist{flex:1;justify-content:space-evenly}
+.plist li b{display:block;font-size:16px;font-weight:700;line-height:1.4;color:var(--text-primary)}
+.plist li span{display:block;font-size:16px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty}
+.plist li.muted b{color:var(--text-secondary);font-weight:600}
+.plist li.muted span{color:var(--text-muted)}
+.bl{list-style:none;display:grid;gap:6px}
+.bl li{position:relative;padding-left:16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary);text-wrap:pretty}
+.bl li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.bl.muted li{color:var(--text-muted)}
+.bl.muted li::before{background:var(--text-muted)}
+.h-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.h-row .meta-s{font-size:13px;font-weight:600;color:var(--text-muted)}
+.lnks{display:flex;flex-wrap:wrap;gap:8px}
+.lnk{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9999px;font-size:13px;font-weight:700;
+  border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.lnk--p{background:var(--accent-primary);color:var(--text-on-primary);border-color:var(--accent-primary)}
+.media figcaption{padding:10px 6px 2px;font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+.team-card{border:1px dashed var(--border-subtle);border-radius:18px;padding:18px 22px;background:transparent;display:flex;flex-direction:column;min-height:0}
+.team-card .foot{margin-top:auto;padding-top:10px;font-size:15.5px;line-height:1.5;color:var(--text-muted)}
+.card.tight{padding:18px 22px}
+.card-head .badge{flex:none}
+.agroup .cap code,.tbl th code,.code-cap code{font-size:13px}
+.tree.fill{flex:1;grid-template-rows:repeat(4,1fr)}
+.tree.fill .tree-node{display:flex;flex-direction:column;justify-content:center}
+
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+/* /impeccable-outro-polish */
 </style>
 </head>
 <body>
-<main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 01 / 08 · 8명 팀 프로젝트</div><div class="brand"><i></i>SSOUL</div></div>
-<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+<div class="chrome"><div>Portfolio · Spring Boot 팀 프로젝트 · 8명</div><div class="brand"><i></i>SSOUL</div></div>
+<div style="flex:1;display:grid;grid-template-columns:55fr 45fr;gap:40px;align-items:center;margin-top:12px">
  <div>
-  <span class="kicker">데브코스 최종 프로젝트 · 2025.09.05 ~ 10.20</span>
-  <h1 class="cover-title">AI 바텐더가 칵테일을 추천하는<br><em>커뮤니티 서비스</em> SSOUL</h1>
-  <p class="lead" style="margin-top:18px">AI 바텐더가 취향에 맞는 칵테일을 추천하고 사용자가 레시피를 공유하는 커뮤니티 서비스입니다. 백엔드에서 회원, 마이페이지, MyBar, 알림 관리 API와 S3 기동 오류 추적을 맡았습니다.</p>
-  <div class="pills" style="margin-top:22px"><span class="pill dot">Java 21</span><span class="pill dot">Spring Boot 3.5</span><span class="pill dot">JPA</span><span class="pill dot">MySQL</span><span class="pill dot">AWS S3</span><span class="pill dot">Codex CLI</span></div>
+  <h1 class="cover-title"><em>SSOUL</em></h1>
+  <p class="cover-sub">MyBar 재저장 정합성, 회원·알림 API와 S3 기동 오류 복구</p>
+  <p class="lead" style="margin-top:16px">8명 팀 프로젝트에서 MyBar 보관함, 알림 관리, 활동 이력, 프로필 등급 4개 도메인 API와 <code>@WebMvcTest</code> 4건을 구현하고, S3 기동 오류 원인을 추적해 팀 공유 문서를 남겼습니다.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Java</span><span class="pill dot">Spring Boot</span><span class="pill dot">Spring Data JPA</span><span class="pill dot">MySQL</span><span class="pill dot">JUnit</span><span class="pill dot">SpringDoc OpenAPI</span></div>
  </div>
  <div class="spec">
-  <div class="spec-head"><b>Backend · 홍민애</b><span class="badge badge--outline">8명 팀 프로젝트</span></div>
-  <dl class="meta">
-   <div><dt>기간</dt><dd>2025.09.05 ~ 10.20</dd></div>
-   <div><dt>작업인원</dt><dd>8명</dd></div>
-   <div><dt>담당 영역</dt><dd>회원, MyBar, 알림 관리</dd></div>
-   <div><dt>컨트롤러 테스트</dt><dd>파일 4개</dd></div>
-  </dl>
+  <div class="spec-head"><b>Full-Stack · 홍민애</b><span class="badge badge--gold">팀 프로젝트</span></div>
+  <dl class="meta"><div><dt>구분 · 기간</dt><dd>2025.09.05 ~ 10.20</dd></div><div><dt>인원 · 역할</dt><dd>8명 · 백엔드 개발</dd></div><div><dt>담당 도메인</dt><dd>8개 중 4개 · 55커밋</dd></div><div><dt>검증 · 평가</dt><dd>테스트 4건 · 전원 5점</dd></div></dl>
   <hr>
-  <div class="brief">
-   <div><b>MyBar</b><span>칵테일 저장, 해제, 복원과 커서 기반 목록</span></div>
-   <div><b>회원</b><span>활동 이력 조회, 마이페이지, 회원 등급</span></div>
-   <div><b>문제 해결</b><span>S3 연동 후 기동 오류 원인을 찾아 팀 공유</span></div>
-  </div>
+  <div class="brief"><div><b>정합성</b><span>MyBar 조건부 소프트 삭제와 복합 커서 목록</span></div><div><b>테스트</b><span><code>@WebMvcTest</code> 컨트롤러 테스트 4개 파일</span></div><div><b>장애 해결</b><span>S3 리전 설정 누락을 특정해 기동 복구</span></div></div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="repo">github.com/prgrms-web-devcourse-final-project/WEB6_8_HaeDokCoding_BE</div></div></section>
+<div class="footer"><div>홍민애 · hong-minae@naver.com · github.com/meohin</div><div class="repo">meohin.github.io</div></div></section>
 
-<section class="slide"><div class="chrome"><div>SSOUL · 8명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Ownership</span><h2 class="headline">회원 관련 API 네 영역을 담당했습니다</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:54fr 46fr">
- <div class="card card--core is-own"><div class="card-head"><h3>담당 범위</h3><span class="badge badge--outline">담당</span></div>
-  <div class="tree">
-   <div class="tree-node"><h4>MyBar</h4><p>칵테일 저장, 해제, 복원과 최근 저장 순 커서 기반 목록</p></div>
-   <div class="tree-node"><h4>알림 관리 API</h4><p>알림 목록 조회, 알림 설정 on/off, 읽음 처리, 삭제</p></div>
-   <div class="tree-node"><h4>회원과 활동 이력</h4><p>회원 정보, 내가 쓴 댓글과 좋아요 이력을 커서 방식으로 조회</p></div>
-   <div class="tree-node"><h4>마이페이지와 회원 등급</h4><p>작성 레시피와 저장 목록, 활동 점수에 따른 "나의 알콜도수" 등급</p></div>
-  </div>
-  <div class="inset" style="margin-top:auto">공통 방식: <strong>커서 기반 목록</strong>, <strong><code>@WebMvcTest</code> 컨트롤러 테스트</strong></div></div>
- <div class="stack" style="grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0">
-  <div class="media"><div class="media-head"><span class="badge badge--neutral">Cocktail Recipes</span><span class="cap">MyBar 킵 연동 실제 화면</span></div>
-   <div class="frame" style="background:#1a1a1a;padding:0"><img src="assets/cocktail_recipes.png" alt="SSOUL 칵테일 레시피 및 MyBar 킵 UI"></div></div>
-  <div style="display:grid;gap:6px">
-   <div style="font-size:13px;font-weight:700;color:var(--text-muted)">팀원 담당</div>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-    <div class="team-row" style="padding:8px 10px"><div class="t" style="font-size:13.5px"><span class="role-code">BE</span>알림 실시간 전송</div><div class="d" style="font-size:12.5px;line-height:1.4">SSE 연결·이벤트 전송</div></div>
-    <div class="team-row" style="padding:8px 10px"><div class="t" style="font-size:13.5px"><span class="role-code">AI</span>AI 바텐더 챗봇</div><div class="d" style="font-size:12.5px;line-height:1.4">Spring AI · Gemini 추천</div></div>
-    <div class="team-row" style="padding:8px 10px"><div class="t" style="font-size:13.5px"><span class="role-code">OPS</span>배포</div><div class="d" style="font-size:12.5px;line-height:1.4">Docker · EC2 · Actions</div></div>
-    <div class="team-row" style="padding:8px 10px"><div class="t" style="font-size:13.5px"><span class="role-code">FE</span>프론트엔드</div><div class="d" style="font-size:12.5px;line-height:1.4">Next.js · TypeScript</div></div>
-   </div>
-  </div>
+<section class="slide"><div class="chrome"><div class="sec">SSOUL · 8명 팀 프로젝트</div><div class="chrome-r"><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div><div class="brand"><i></i>SSOUL</div></div></div>
+<div class="title-block"><span class="kicker">Overview</span><h2 class="headline">SSOUL은 취향 기반 AI 칵테일 추천과 레시피 보관 서비스입니다</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr auto;gap:16px;flex:1;min-height:0">
+ <div class="grid" style="grid-template-columns:1fr 1fr;flex:none">
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">기획 의도</span><h3 class="as-h4" style="margin-top:10px">혼술을 즐기는 팀원들의 레시피 탐색 고민에서 출발했습니다.</h3><p class="compact" style="margin-top:6px">팀 브레인스토밍 중 칵테일 바 운영 경험이 있는 팀원을 중심으로 아이디어를 구체화해, 취향에 맞는 레시피를 추천받고 보관·공유하도록 구성했습니다.</p></div>
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">사용 흐름</span><div class="fnodes"><div class="fnode"><b>01</b><span>취향 질문</span><em>AI 바텐더 추천</em></div><div class="farrow">&#8594;</div><div class="fnode core"><b>02</b><span>레시피 보관</span><em>MyBar 킵·복원</em></div><div class="farrow">&#8594;</div><div class="fnode"><b>03</b><span>활동 이력</span><em>알림·회원 등급</em></div></div></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">02 / 07</div></div></section>
+ <div class="grid cols-3"><div class="team-card"><div class="card-head"><h3 class="as-h4" style="font-size:17.5px;font-weight:600;color:var(--text-secondary)">AI 추천 · 탐색</h3><span class="badge badge--neutral">팀원 담당</span></div><ul class="plist"><li class="muted"><b>AI 바텐더 추천</b><span>취향 질문 기반 맞춤형 칵테일 추천</span></li><li class="muted"><b>레시피 · 커뮤니티</b><span>칵테일 레시피 검색과 사용자 게시글 공유</span></li></ul></div><div class="card tight is-own"><div class="card-head"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--1" style="width:34px;height:34px;font-size:13px">01</div><h3 class="as-h4">MyBar · 활동 이력</h3></div><span class="badge badge--own">담당</span></div><ul class="plist"><li><b>레시피 킵·해제·복원</b><span>소프트 삭제 기반 재저장 복원, 중복 방지</span></li><li><b>복합 커서 목록</b><span>동일 시각 저장 건도 누락 없이 무한 스크롤 조회</span></li><li><b>댓글·좋아요 이력</b><span>사용자 활동 기록 커서 기반 조회</span></li></ul></div><div class="card tight is-own"><div class="card-head"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--2" style="width:34px;height:34px;font-size:13px">02</div><h3 class="as-h4">알림 · 회원 등급</h3></div><span class="badge badge--own">담당</span></div><ul class="plist"><li><b>알림 관리 API</b><span>커서 목록, 수신 설정 저장, 읽음·전체 삭제</span></li><li><b>활동 점수 등급</b><span>MyBar·커뮤니티 활동 연동 등급 조회</span></li><li><b>컨트롤러 검증</b><span><code>@WebMvcTest</code> 4개 파일로 API 계약 검증</span></li></ul></div></div>
+ <div class="summary" style="margin-top:0"><strong>대상</strong> 칵테일 입문자 · 레시피 공유 커뮤니티 &nbsp;·&nbsp; <strong>과정</strong> 8명 팀(BE 5 · FE 3), 백엔드 4개 도메인 API 구현</div>
+</div>
+</div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">02 / 07</div></div></section>
 
-<section class="slide"><div class="chrome"><div>SSOUL · 8명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Data &amp; API</span><h2 class="headline">재저장과 목록 조회 규칙을 API로 구현했습니다</h2></div><div class="slide-body">
-<div class="grid split-55">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">ERD</span><span class="cap">서비스 데이터 모델</span></div>
-  <div class="frame" style="background:#282828;padding:0"><img src="assets/erd.png" alt="SSOUL 서비스 ERD"></div></div>
- <div class="stack" style="grid-template-rows:repeat(3,1fr)">
-  <div class="card card--core is-own"><h3 class="as-h4">MyBar 재저장 처리</h3><p class="compact">같은 칵테일을 다시 저장하면 저장 시각(<code>keptAt</code>)을 갱신하고, 해제된 기록은 복원합니다. 기록이 없을 때만 새로 만듭니다.</p></div>
-  <div class="card is-own"><h3 class="as-h4">커서 기반 목록</h3><p class="compact">MyBar, 활동 이력, 알림 목록을 마지막 항목 기준으로 이어서 불러옵니다.</p></div>
-  <div class="card is-own"><h3 class="as-h4">컨트롤러 테스트</h3><p class="compact">알림, 활동 이력, MyBar, 프로필 API의 <code>@WebMvcTest</code> 파일 4개를 작성했습니다.</p></div>
+<section class="slide"><div class="chrome"><div class="sec">SSOUL · 8명 팀 프로젝트</div><div class="chrome-r"><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div><div class="brand"><i></i>SSOUL</div></div></div>
+<div class="title-block"><span class="kicker">Architecture</span><h2 class="headline">SSOUL 백엔드 구조와 커서 조회 설계</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr auto;gap:16px;flex:1;min-height:0">
+<dl class="mstrip"><div><dt>구분 · 기관</dt><dd>교육 · 프로그래머스</dd></div><div><dt>수행 기간</dt><dd>2025.09.05 ~ 10.20</dd></div><div><dt>인원</dt><dd>8명 (BE 5 · FE 3)</dd></div><div><dt>역할</dt><dd>백엔드 개발</dd></div><div><dt>기여도 · 테스트</dt><dd>약 20% · 4건</dd></div></dl>
+<div class="card tight" style="justify-content:center"><div class="arch" style="flex:1">
+ <div class="anode team" style="width:150px"><h3 class="as-h4">클라이언트</h3><p>Next.js · Three.js</p><p>FE 3명</p></div>
+ <div class="aarrow">REST</div>
+ <div class="agroup"><div class="cap">Spring Boot API 서버 · Java · 8개 도메인</div><div class="arch" style="gap:12px">
+  <div class="anode own" style="flex:2.2"><h3 class="as-h4">담당 도메인 4개 + 회원 API 일부</h3>
+   <dl class="dl2"><dt>mybar</dt><dd>킵·해제·복원, 복합 커서 목록</dd><dt>notification</dt><dd>알림 목록·설정 저장·삭제</dd><dt>myhistory · profile</dt><dd>활동 이력, 활동 점수 등급</dd><dt>user (일부)</dt><dd>회원 관리 API</dd></dl></div>
+  <div class="anode team" style="flex:1"><h3 class="as-h4">팀원 담당</h3><p>chatbot · AI 추천</p><p>cocktail · post</p><p>SSE 알림 전송</p><p>OAuth2 · JWT · 배포</p></div>
+ </div></div>
+ <div class="aarrow"></div>
+ <div style="display:grid;grid-template-rows:1.4fr 1fr 1fr;gap:10px;width:170px">
+  <div class="anode own"><h3 class="as-h4" style="font-size:16px">MySQL (JPA)</h3><p><code>my_bar</code> · <code>notification</code></p></div>
+  <div class="anode team"><p>AWS S3 · Redis</p></div>
+  <div class="anode team"><p>Spring AI · SSE</p></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">03 / 07</div></div></section>
+</div></div>
+<div class="grid split-50" style="flex:none">
+ <div class="card tight is-own"><div class="card-head"><h3 class="as-h4">복합 커서</h3><span class="badge badge--own">담당</span></div><p class="compact" style="margin-top:6px"><code>(keptAt &lt; :keptAt OR (keptAt = :keptAt AND id &lt; :id))</code> 조건과 <code>limit + 1</code> 조회로 동일 시각 저장 건의 누락·중복을 막았습니다.</p></div>
+ <div class="card tight is-own"><div class="card-head"><h3 class="as-h4">소프트 삭제</h3><span class="badge badge--own">담당</span></div><p class="compact" style="margin-top:6px">해제를 <code>KeepStatus.DELETED</code> 상태 전환으로 처리해 재저장 복원과 활동 점수 연동을 일관되게 맞췄습니다.</p></div>
+</div></div>
+</div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">03 / 07</div></div></section>
 
-<section class="slide"><div class="chrome"><div>SSOUL · 8명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">UI</span><h2 class="headline">마이페이지에서 저장 목록과 회원 등급을 보여 줍니다</h2></div><div class="slide-body">
-<div class="grid split-55">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">마이페이지 MyBar</span><span class="cap">최근 저장 순 목록</span></div>
-  <div class="frame" style="background:#1a1a1a;padding:0"><img src="assets/mypage_mybar.png" alt="SSOUL 마이페이지 MyBar 화면: 저장한 칵테일 카드 목록"></div></div>
+<section class="slide"><div class="chrome"><div class="sec">SSOUL · 8명 팀 프로젝트</div><div class="chrome-r"><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div><div class="brand"><i></i>SSOUL</div></div></div>
+<div class="title-block"><span class="kicker">Ownership &amp; Stack</span><h2 class="headline">4개의 도메인 API와 활용한 기술</h2></div>
+<div class="slide-body">
+<div class="grid" style="grid-template-columns:0.58fr 0.42fr">
+ <div class="card card--core is-own tight"><div class="card-head"><h3>담당 범위 · 백엔드 4개 도메인</h3><span class="badge badge--own">담당</span></div>
+  <div class="tree fill" style="margin-top:14px;gap:10px">
+   <div class="tree-node"><h3 class="as-h4">MyBar API</h3><p>레시피 저장(킵), 조건부 소프트 삭제(해제), 재저장 복원·점수 연동, 복합 커서 목록</p></div>
+   <div class="tree-node"><h3 class="as-h4">알림 관리 API</h3><p>커서 기반 알림 목록, 알림 설정(on/off) 저장, 읽음 처리·전체 삭제</p></div>
+   <div class="tree-node"><h3 class="as-h4">회원 · 마이페이지</h3><p>회원 관리 API 일부, 댓글·좋아요 활동 이력, 활동 점수 기반 등급 조회</p></div>
+   <div class="tree-node"><h3 class="as-h4">테스트 · 장애 대응</h3><p><code>@WebMvcTest</code> 4개 파일 작성, S3 리전 누락 원인 특정·기동 복구</p></div>
+  </div></div>
  <div class="stack" style="grid-template-rows:auto 1fr">
-  <div class="media" style="padding:14px"><div class="media-head"><span class="badge badge--neutral">나의 알콜도수</span><span class="cap">등급 단계</span></div>
-   <div class="frame" style="height:auto;padding:10px;background:#1a1a1a"><img src="assets/abv_levels.png" alt="나의 알콜도수 등급 단계와 캐릭터 이미지" style="max-height:110px"></div></div>
-  <div class="card is-own"><h3 class="as-h4">활동 점수와 등급</h3><p class="compact">활동 점수에 따라 등급과 캐릭터 이미지가 바뀝니다. 등급 이름은 칵테일 도수(ABV) 개념에서 가져왔습니다.</p><p class="compact" style="margin-top:10px">MyBar 탭은 저장한 칵테일을 최근 저장 순으로 보여 주고, 같은 화면에서 활동 이력과 알림 탭으로 이동합니다.</p></div>
+  <div class="card tight is-own"><div class="card-head"><h3 class="as-h4">활용 기술과 적용 근거</h3><span class="badge badge--own">담당</span></div>
+   <table class="tbl" style="margin-top:8px"><tbody>
+   <tr><td class="k" style="padding-left:0">Spring Boot · JPA · MySQL</td><td>복합 커서 JPQL, 조건부 UPDATE 정합성</td></tr>
+   <tr><td class="k" style="padding-left:0">SpringDoc OpenAPI</td><td>API 명세 자동 생성, FE 3명과 계약 공유</td></tr>
+   <tr><td class="k" style="padding-left:0">JUnit · <code>@WebMvcTest</code></td><td>DB 없이 요청·응답·인증 경계 검증</td></tr>
+   </tbody></table></div>
+  <div class="team-card"><span class="badge badge--neutral" style="align-self:flex-start">팀원 담당</span>
+   <ul class="bl muted" style="margin-top:10px"><li>SSE 실시간 알림 전송</li><li>AI 바텐더 추천, 레시피 검색</li><li>프론트엔드 (FE 3명)</li><li>배포 인프라, OAuth2/JWT 기본 구조</li></ul>
+   <p class="foot">알림 설정 on/off와 SSE 전송 경로 연동은 확장 범위입니다.</p></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">04 / 07</div></div></section>
+</div>
+</div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">04 / 07</div></div></section>
 
-<section class="slide"><div class="chrome"><div>SSOUL · 8명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Troubleshooting</span><h2 class="headline">S3 연동 후 기동 오류의 원인을 찾아 공유했습니다</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:44fr 56fr">
- <div class="card">
-  <div class="before"><b>상황</b>S3 연동 코드가 들어온 뒤 로컬에서 애플리케이션이 기동되지 않았습니다.</div>
-  <div class="inset" style="margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.8">CustomAuthenticationFilter<br>→ EntityManagerFactory<br>→ S3Client 생성 오류</div>
-  <p class="compact" style="margin-top:14px">오류 로그는 인증 필터부터 <code>S3Client</code>까지 여러 Bean 생성 오류로 이어졌습니다.</p>
-  <div class="inset" style="margin-top:auto">접근 방식: <strong>Git 커밋 대조 · 예외 체인 역추적</strong></div>
- </div>
- <div class="card card--core is-own"><div class="card-head"><h3>원인 추적</h3><span class="badge badge--solid">해결</span></div>
-  <div class="steps">
-   <div data-n="1">기동되던 커밋과 오류가 난 커밋을 비교해 변경 범위를 S3 연동으로 좁혔습니다.</div>
-   <div data-n="2">예외 체인을 따라가 <code>S3Client</code> 생성 단계에서 리전 설정이 비어 있는 것을 확인했습니다.</div>
-   <div data-n="3">로컬 환경에서 S3를 비활성화해 기동을 복구했습니다.</div>
-  </div>
-  <div class="inset" style="margin-top:18px">원인: <strong>S3 리전 설정 누락</strong></div>
-  <div class="result"><b>공유</b>원인과 조치를 팀에 공유하고 GitHub Gist로 정리했습니다.</div>
- </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">05 / 07</div></div></section>
+<section class="slide"><div class="chrome"><div class="sec">SSOUL · 8명 팀 프로젝트</div><div class="chrome-r"><div class="brand"><i></i>SSOUL</div></div></div>
+<div class="title-block"><span class="kicker">Troubleshooting 01</span><h2 class="headline">MyBar 중복 저장과 점수 오차 해결</h2></div>
+<div class="slide-body">
+<div class="grid" style="grid-template-columns:42fr 58fr">
+ <div class="card tight card--core is-own"><div class="card-head" style="margin-bottom:14px"><h3 class="as-h4">MyBar 재저장·해제 처리</h3><span class="badge badge--own">담당</span></div><div class="ts"><div><b class="p">상황</b><div><p>같은 레시피를 반복 저장·해제할 때 중복 행 생성과 활동 점수 오증감 위험이 있었습니다.</p></div></div><div><b class="">원인</b><div><p>기존 행의 활성(<code>ACTIVE</code>)·해제(<code>DELETED</code>) 상태를 구분하지 않아 중복 저장과 반복 차감이 생겼습니다.</p></div></div><div><b class="s">해결</b><div><p>재저장 시 <code>ACTIVE</code>는 시각만 갱신하고 <code>DELETED</code>만 복원·가점했습니다. 해제는 <code>status='ACTIVE'</code> 조건부 UPDATE 반환값(<code>changed &gt; 0</code>) 기준으로 감점했습니다.</p><p><code>@Modifying(clearAutomatically = true)</code> 벌크 UPDATE와 <code>getReferenceById</code> 프록시로 영속성 정합성과 쿼리 효율을 맞췄습니다.</p></div></div><div><b class="r">결과</b><div><p>순차 재요청의 중복 저장·점수 오차를 막고, <code>@WebMvcTest</code> 4개 파일로 요청·응답 계약을 검증했습니다.</p></div></div></div></div>
+ <div class="card tight"><div class="code-cap"><span class="badge badge--outline">MyBarService.java · keep() / unkeep()</span><span>신규 저장 분기 생략</span></div>
+  <div class="code" style="flex:1;font-size:15px;line-height:1.42;padding:12px 18px"><span class="k">@Transactional public void</span> keep(Long userId, Long cocktailId) {
+  Optional&lt;MyBar&gt; existing = myBarRepository
+      .findByUser_IdAndCocktail_Id(userId, cocktailId);
+  <span class="k">if</span> (existing.isPresent()) {
+    MyBar myBar = existing.get();
+    myBar.setKeptAt(now);
+<span class="hl">    <span class="k">if</span> (myBar.getStatus() == KeepStatus.DELETED) {</span>
+      myBar.setStatus(KeepStatus.ACTIVE);
+      abvScoreService.awardForKeep(userId); <span class="c">// 복원 시에만 +0.1</span>
+    }
+    <span class="k">return</span>;
+  }
+}
+<span class="k">@Transactional public void</span> unkeep(Long userId, Long cocktailId) {
+<span class="hl">  <span class="k">if</span> (myBarRepository.softDeleteByUserAndCocktail(</span>
+<span class="hl">        userId, cocktailId) &gt; 0) <span class="c">// ACTIVE→DELETED일 때만</span></span>
+    abvScoreService.revokeForKeep(userId);  <span class="c">// -0.1</span>
+}</div></div>
+</div>
+</div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">05 / 07</div></div></section>
 
-<section class="slide"><div class="chrome"><div>SSOUL · 8명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Retrospective &amp; Next</span><h2 class="headline">동시 요청과 쿼리 분석으로 처리 범위를 넓힙니다</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:48fr 52fr">
- <div class="stack" style="grid-template-rows:1fr 1fr">
-  <div class="card card--core"><div class="row"><span class="badge badge--solid">결과</span><span class="badge badge--outline">확인된 범위</span></div>
-   <p class="body" style="margin-top:12px">담당 API 네 영역을 구현했고, MyBar는 순차 재요청에서 갱신, 복원, 신규 저장 동작을 확인했습니다. 담당 코드 개선에는 Codex CLI를 활용했습니다.</p></div>
-  <div class="card"><div class="row"><span class="badge badge--gold">협업</span><span class="badge badge--neutral">팀 공유</span></div>
-   <p class="body" style="margin-top:12px">S3 기동 오류의 원인과 조치를 팀에 공유하고 GitHub Gist 문서로 남겼습니다. 4차례 팀 프로젝트 피어리뷰에서 전 차수 4점 이상(최종 수행역량 평가자 전원 5점)을 받았습니다.</p></div>
+<section class="slide"><div class="chrome"><div class="sec">SSOUL · 8명 팀 프로젝트</div><div class="chrome-r"><div class="brand"><i></i>SSOUL</div></div></div>
+<div class="title-block"><span class="kicker">Troubleshooting 02</span><h2 class="headline">S3 기동 오류 원인 분석과 복구</h2></div>
+<div class="slide-body">
+<div class="grid" style="grid-template-columns:53fr 47fr">
+ <div class="stack" style="grid-template-rows:1fr auto">
+  <div class="card tight card--core is-own" style="justify-content:flex-start"><div class="card-head" style="margin-bottom:12px"><h3 class="as-h4">S3 설정 병합 후 서버 기동 중단</h3><span class="badge badge--own">담당</span></div><div class="ts"><div><b class="p">상황</b><div><p>S3 설정 병합 직후 <code>CustomAuthenticationFilter</code>·<code>EntityManagerFactory</code> 연쇄 오류로 로컬·통합 서버 기동이 중단됐습니다.</p></div></div><div><b class="">원인</b><div><p>정상 실행되던 커밋과 병합 후 코드를 비교하고, 연쇄 예외를 <code>S3Client</code> 초기화 단계까지 추적해 AWS 리전 설정 누락을 찾았습니다.</p></div></div><div><b class="s">복구</b><div><p>로컬에서 S3 연동을 비활성화해 서버를 다시 실행했습니다.</p></div></div><div><b class="r">공유</b><div><p>PR 작성자에게 리전 설정 보완을 요청하고, 원인과 조치 방법을 GitHub Gist에 정리해 팀에 공유했습니다.</p></div></div></div></div>
+  <div class="card tight"><div class="h-row"><span class="badge badge--outline">추후 확장 과제</span><span class="meta-s">운영 안정성 · 검증 확장</span></div>
+   <ul class="bl" style="margin-top:10px"><li><strong>동시 요청 방어:</strong> <code>(user_id, cocktail_id)</code> 복합 유니크 제약과 <code>@Version</code> 낙관적 락, 동시성 테스트 적용을 검토합니다.</li><li><strong>알림 설정 연동:</strong> 설정 저장 API를 SSE 전송 경로 필터와 연결하는 확장을 검토합니다.</li></ul></div>
  </div>
- <div class="stack" style="grid-template-rows:repeat(3,1fr)">
-  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--1">01</div><div><h3 class="as-h4">동시 요청 처리</h3><p class="compact" style="margin-top:4px">유니크 제약이나 잠금으로 동시에 들어온 저장 요청의 중복을 막을 계획입니다.</p></div></div></div>
-  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">알림 설정 연결</h3><p class="compact" style="margin-top:4px">알림 on/off 설정을 실제 전송 경로에서 확인하도록 연결할 예정입니다.</p></div></div></div>
-  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><h3 class="as-h4">쿼리와 인덱스</h3><p class="compact" style="margin-top:4px">목록 조회 쿼리 실행 계획을 점검하고 복합 인덱스를 추가하는 방안을 검토할 예정입니다.</p></div></div></div>
- </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">06 / 07</div></div></section>
+ <figure class="media"><div class="media-head"><span class="badge badge--neutral">동작 화면 · 마이페이지와 MyBar</span></div>
+  <div class="frame"><img src="assets/ssoul_mypage_mybar_crop.png" alt="SSOUL 마이페이지 및 MyBar 동작 화면"></div>
+  <figcaption><code>Codex CLI</code>로 작성한 코드의 리팩토링을 보조받고, 검토하고 테스트한 뒤 반영했습니다.</figcaption>
+  <div class="lnks" style="padding:6px 6px 4px"><a class="lnk lnk--p" href="https://github.com/prgrms-web-devcourse-final-project/WEB6_8_HaeDokCoding_BE" target="_blank" rel="noopener">GitHub ↗</a><a class="lnk" href="https://gist.github.com/MEOHIN/ee66ded285f7b9a217525474df44409f" target="_blank" rel="noopener">S3 분석 Gist ↗</a><a class="lnk" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=84&amp;parentCategoryNo=84" target="_blank" rel="noopener">블로그 ↗</a></div>
+ </figure>
+</div>
+</div><div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div class="pg">06 / 07</div></div></section>
 
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 01 / 08 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="brand"><i></i>SSOUL</div></div>
+<div class="chrome"><div>Thank you · MEOHIN</div><div class="brand"><i></i>SSOUL</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">재저장 정합성과 커서 조회를 구현한<br><em>Spring Boot 회원 영역 API</em></h2>
- <p class="lead" style="margin-top:18px;max-width:860px">백엔드 저장소, 개발 기록, S3 오류 정리 문서를 아래 링크에서 확인할 수 있습니다.</p>
- <div class="cta-row"><a class="cta cta--primary" href="https://github.com/prgrms-web-devcourse-final-project/WEB6_8_HaeDokCoding_BE">GitHub 저장소 ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=84&amp;parentCategoryNo=84">블로그 ↗</a><a class="cta cta--ghost" href="https://gist.github.com/MEOHIN/ee66ded285f7b9a217525474df44409f">S3 기동 오류 정리 ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
- <div class="deck-nav">
-  <a href="../00_종합_포트폴리오/index.html"><b>00</b><span>종합 포트폴리오</span><em>백엔드 · 제품 실행 · AI 요약</em></a>
-  <a class="cur" href="../01_SSOUL/index.html"><b>01</b><span>SSOUL</span><em>팀 API · 커서 조회 · S3 추적</em></a>
-  <a href="../02_TimeTrainer/index.html"><b>02</b><span>TimeTrainer</span><em>데이터 설계 · SQL · AWS 배포</em></a>
-  <a href="../03_Threads_자동화도구/index.html"><b>03</b><span>Threads 자동화 도구</span><em>기획 · AI 초안 · 검증 · 제품화</em></a>
+ <h1 class="outro" style="margin-top:0;font-size:31px">취향에 맞는 칵테일을 추천하고 레시피를 보관하는 서비스<br><em>데이터 정합성을 고려해 백엔드를 구현하며<br>장애 원인을 추적하고 해결한 프로젝트입니다.</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">같은 레시피를 다시 저장하면 기존 기록을 복원하고, 보관 상태가 바뀔 때만 활동 점수를 조정하도록 구현했습니다.<br>팀원이 작업한 S3 연동 코드가 병합된 후 서버 기동 오류가 발생하자 Git 변경 이력과 예외를 추적해 원인을 찾았습니다. 로컬 개발 환경을 우선 복구한 뒤 담당자에게 설정 보완을 요청하고, 분석 과정과 해결 방법을 문서로 정리해 팀에 공유했습니다.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="https://github.com/prgrms-web-devcourse-final-project/WEB6_8_HaeDokCoding_BE" target="_blank" rel="noopener">GitHub 저장소 (55커밋) ↗</a><a class="cta cta--ghost" href="https://gist.github.com/MEOHIN/ee66ded285f7b9a217525474df44409f" target="_blank" rel="noopener">S3 분석 Gist ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=84&amp;parentCategoryNo=84" target="_blank" rel="noopener">블로그 ↗</a></div>
+  <p class="outro-contact">연락처 <a href="mailto:hong-minae@naver.com" style="margin-left:0">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>이 프로젝트에서 확인한 것</b></div>
+  <div class="brief"><div><b>정합성</b><span>재저장 시 기존 기록 복원, 점수 중복 반영 방지</span></div><div><b>목록 조회</b><span>복합 커서로 같은 시각 저장 건 누락 방지</span></div><div><b>테스트</b><span><code>@WebMvcTest</code> 4개 파일로 요청·응답 계약 검증</span></div><div><b>장애 대응</b><span>예외 체인 추적으로 S3 리전 누락 특정, 가이드 공유</span></div></div>
+ </div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div></div></div></section>
-</main>
+<div class="footer"><div>홍민애 포트폴리오 · SSOUL</div><div><a href="../00_종합_포트폴리오/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">종합 포트폴리오 ↗</a> · <a href="../../index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">웹 이력서 ↗</a></div></div></section>
 </body>
 </html>

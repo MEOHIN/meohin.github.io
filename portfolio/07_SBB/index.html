@@ -133,29 +133,49 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
 .cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
 .cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
-.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
-.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
-.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:14px;color:var(--text-secondary)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;padding:0;gap:0;display:block}
   .slide{break-after:page;page-break-after:always}
 }
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
+.cover-sub{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:var(--text-primary);margin-top:12px;word-break:keep-all}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:center;margin-top:24px}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:18px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.outro-spec .brief span{font-size:14.5px}
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+/* /impeccable-outro-polish */
 </style>
 </head>
 <body>
 <main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 07 / 08 · 학습 프로젝트</div><div class="brand"><i></i>SBB (SpringBootBoard)</div></div>
+<div class="chrome"><div>Portfolio · 학습 프로젝트</div><div class="brand"><i></i>SBB (SpringBootBoard)</div></div>
 <div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
  <div>
   <span class="kicker">Spring Boot 입문 · 2022.08 ~ 2022.11</span>
-  <h1 class="cover-title">게시판 구현부터 HTTPS 배포까지 다룬<br><em>Spring Boot 출발점</em> SBB</h1>
-  <p class="lead" style="margin-top:18px">Spring Boot와 JPA, Spring Security의 기본 개념을 다루며 CRUD 게시판 구현부터 H2·PostgreSQL 환경 분리, AWS Lightsail·Nginx·SSL 배포까지 경험한 학습 프로젝트입니다.</p>
+  <h1 class="cover-title"><em>SBB</em></h1>
+  <p class="cover-sub">Spring Boot 게시판 구현, H2·PostgreSQL 분리와 AWS Lightsail HTTPS 배포</p>
+  <p class="lead" style="margin-top:18px">Spring Boot를 처음 배우게 된 학습 프로젝트입니다. SBB 게시판 프로젝트를 완성해 보며 CRUD, 권한 제어, H2·PostgreSQL 분리와 AWS Lightsail·Nginx·SSL 배포까지 경험했습니다.</p>
   <div class="pills" style="margin-top:22px"><span class="pill dot">Java</span><span class="pill dot">Spring Boot</span><span class="pill dot">JPA</span><span class="pill dot">Spring Security</span><span class="pill dot">H2 · PostgreSQL</span><span class="pill dot">AWS Lightsail</span></div>
  </div>
  <div class="spec">
@@ -174,10 +194,10 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   </div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="repo">github.com/MEOHIN/springboot-board</div></div></section>
+<div class="footer"><div>홍민애 포트폴리오 · Java/Spring Boot 웹 개발 · Product Engineering 지향</div><div class="repo">github.com/MEOHIN/springboot-board</div></div></section>
 
-<section class="slide"><div class="chrome"><div>SBB · 학습 프로젝트</div><div class="brand"><i></i>SBB</div></div><div class="title-block"><span class="kicker">Project Overview</span><h2 class="headline">Spring Boot 기본기부터 DB 환경 분리, SSL 배포까지 한 사이클을 밟았습니다</h2></div><div class="slide-body">
-<div class="span-bar">2022.08 ~ 2022.11 · 이후 TimeTrainer 개발 기반 마련</div>
+<section class="slide"><div class="chrome"><div>SBB · 학습 프로젝트</div><div class="brand"><i></i>SBB</div></div><div class="title-block"><span class="kicker">Project Overview</span><h2 class="headline">Spring Boot를 처음 배우며 게시판 완성과 AWS Lightsail 배포까지 경험했습니다</h2></div><div class="slide-body">
+<div class="span-bar">2022.08 ~ 2022.11 · Spring Boot 입문 학습 · 이후 TimeTrainer 개발 기반 마련</div>
 <div class="grid cols-4">
  <div class="card card--core card--hl"><div class="card-head"><h3 class="as-h4">게시판 도메인</h3><span class="badge badge--solid">01</span></div>
   <p class="body" style="font-size:16px;line-height:1.62">질문·답변 CRUD와 검색, 페이징 처리를 구현하며 MVC 계층 흐름을 구성했습니다.</p><div class="inset" style="margin-top:auto">기능: <strong>질문·답변 · 검색 · 페이징</strong></div></div>
@@ -231,20 +251,22 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
 </div></div><div class="footer"><div>홍민애 포트폴리오 · SBB</div><div class="pg">05 / 06</div></div></section>
 
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 07 / 08 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="brand"><i></i>SBB (SpringBootBoard)</div></div>
+<div class="chrome"><div>Thank you · MEOHIN</div><div class="brand"><i></i>SBB (SpringBootBoard)</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">Spring Boot 입문부터 HTTPS 배포까지,<br><em>백엔드 기본기</em>를 세운 출발점 SBB</h2>
- <p class="lead" style="margin-top:18px;max-width:860px">소스 코드와 128건의 개발 기록, 전체 포트폴리오 덱을 아래 링크에서 확인할 수 있습니다.</p>
- <div class="cta-row"><a class="cta cta--primary" href="https://github.com/MEOHIN/springboot-board">GitHub 저장소 ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=26&amp;parentCategoryNo=26">블로그 128건 ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
- <div class="deck-nav">
-  <a href="../00_종합_포트폴리오/index.html"><b>00</b><span>종합 포트폴리오</span><em>백엔드 · 제품 실행 · AI 요약</em></a>
-  <a href="../02_TimeTrainer/index.html"><b>02</b><span>TimeTrainer</span><em>데이터 설계 · SQL · AWS 배포</em></a>
-  <a href="../06_MEBOARD/index.html"><b>06</b><span>MEBOARD</span><em>CRUD 연습 · JPA 연관관계</em></a>
-  <a class="cur" href="../07_SBB/index.html"><b>07</b><span>SBB</span><em>Spring 입문 · H2/PostgreSQL</em></a>
+ <h1 class="outro" style="margin-top:0;font-size:32px">게시판 구현으로 Spring Boot를 배운 학습 프로젝트<br><em>기능 개발부터 AWS Lightsail 배포까지 직접 경험한 출발점입니다.</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">게시글·댓글 CRUD와 검색, 페이징, Spring Security 권한 제어와 BCrypt 비밀번호 해시를 구현했습니다. 개발 DB(H2)와 운영 DB(PostgreSQL)를 분리하고 AWS Lightsail에 Nginx와 SSL 인증서를 적용해 배포했으며, 학습 기록 128건을 블로그에 남겼습니다.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="https://github.com/MEOHIN/springboot-board" target="_blank" rel="noopener">GitHub 저장소 ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=26&amp;parentCategoryNo=26" target="_blank" rel="noopener">블로그 128건 ↗</a></div>
+  <p class="outro-contact">연락처 <a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>이 프로젝트에서 확인한 것</b></div>
+  <div class="brief"><div><b>기본 구현</b><span>게시글·댓글 CRUD, 검색, 페이징, BCrypt</span></div><div><b>DB 분리</b><span>개발 환경 H2, 운영 환경 PostgreSQL 구성</span></div><div><b>배포 구성</b><span>AWS Lightsail, Nginx 리버스 프록시, SSL</span></div><div><b>학습 기록</b><span>2022.08 ~ 11 · 개발 기록 128건 정리</span></div></div>
+ </div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · SBB</div><div></div></div></section>
+<div class="footer"><div>홍민애 포트폴리오 · SBB</div><div><a href="../00_종합_포트폴리오/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">종합 포트폴리오 ↗</a> · <a href="../../index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">웹 이력서 ↗</a></div></div></section>
 </main>
 </body>
 </html>

@@ -4,27 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280">
 <title>Threads 게시물 자동화 도구 포트폴리오 — 기획·AI 구현·검증 | MEOHIN</title>
-<meta name="description" content="소재 수집·LLM 초안 생성·승인·예약 발행을 잇는 Threads 자동화 도구 포트폴리오. 9개 도메인 계층 분리, 6단계 상태 전이 및 pytest 262건 검증을 다룹니다.">
-<meta name="robots" content="index, follow">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="canonical" href="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/">
-<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/">
-<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/en.html">
-<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="MEOHIN">
-<meta property="og:title" content="Threads 게시물 자동화 도구 포트폴리오 — 기획·AI 구현·검증 | MEOHIN">
-<meta property="og:description" content="소재 수집·LLM 초안 생성·승인·예약 발행을 잇는 Threads 자동화 도구 포트폴리오. 9개 도메인 계층 분리, 6단계 상태 전이 및 pytest 262건 검증을 다룹니다.">
-<meta property="og:url" content="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/">
-<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Threads 게시물 자동화 도구 포트폴리오 — 기획·AI 구현·검증 | MEOHIN">
-<meta name="twitter:description" content="소재 수집·LLM 초안 생성·승인·예약 발행을 잇는 Threads 자동화 도구 포트폴리오. 9개 도메인 계층 분리, 6단계 상태 전이 및 pytest 262건 검증을 다룹니다.">
-<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
@@ -45,47 +24,44 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--canvas-viewport)}
 body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--text-primary);
-  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--selection)}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
 code{font-family:"JetBrains Mono","Fira Code",D2Coding,monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
 strong{color:var(--text-primary);font-weight:700}
 .slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
-  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+  padding:32px 56px 28px;display:flex;flex-direction:column}
 .slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
-.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
-             radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
 .slide--hero>*{position:relative}
 .chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
-  line-height:1.35;font-variant-numeric:tabular-nums}
+  line-height:1.25;font-variant-numeric:tabular-nums}
 .chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
 .chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
-.title-block{margin-top:10px}
-.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
-  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
-  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
-.cover-title{margin-top:16px;font-size:46px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
-.cover-title em,.outro em{font-style:normal;color:var(--accent-primary-soft)}
-.outro{font-size:46px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+.legend{display:flex;gap:14px;align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .own{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
+.legend .team{width:0;height:14px;border-left:1px dashed var(--text-muted);display:inline-block}
+.title-block{margin-top:18px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+h1.display{font-size:52px;font-weight:900;line-height:1.22;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h1.outro{font-size:46px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
 h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
 .lead{font-size:18px;line-height:1.65;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
 .slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
 .footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
   font-variant-numeric:tabular-nums}
-.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
-.footer .repo{color:var(--text-secondary)}
 .card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:24px 26px;
   display:flex;flex-direction:column;min-height:0}
 .card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
 .card--hl{border:1.5px solid var(--accent-secondary)}
 .card h3{font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
-.card h4,.card h3.as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.card h4,.card .as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
 .body{font-size:16.5px;line-height:1.65;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
 .compact{font-size:15.5px;line-height:1.58;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
-.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
-.badge{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.card h3+.body,.card h4+.body,.card .as-h4+.body,.card h3+.compact,.card h4+.compact,.card .as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;line-height:1.25;white-space:nowrap}
 .badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
 .badge--solid-t{background:var(--accent-tertiary);color:var(--text-on-tertiary)}
 .badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
@@ -101,23 +77,22 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
 .pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
   letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
 .pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pill.dot-gold::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-secondary)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .inset strong{color:var(--accent-primary-soft)}
 .media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
 .media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
 .media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
-.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.scr-pair{grid-template-columns:1fr 1fr;grid-template-rows:256px auto;gap:16px 20px}
-.scr-pair .frame img{max-width:100%;max-height:100%;object-fit:contain}
-.facts{display:grid;gap:8px;margin-top:auto;padding-top:14px}
-.facts>div{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;background:var(--surface-inset);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.5;color:var(--text-secondary)}
-.facts b{font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
-.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media .frame.dark{background:#111}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
 .grid{display:grid;gap:20px;flex:1;min-height:0}
 .stack{display:grid;gap:16px;min-height:0}
 .stack>.card{justify-content:center}
+.split-60{grid-template-columns:1.5fr 1fr}
 .split-55{grid-template-columns:1.2fr 1fr}
+.split-50{grid-template-columns:1fr 1fr}
 .cols-3{grid-template-columns:repeat(3,1fr)}
 .cols-4{grid-template-columns:repeat(4,1fr)}
 .summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
@@ -127,13 +102,25 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
 .span-bar::before,.span-bar::after{content:"";flex:1;height:1px;background:var(--border-core)}
 .before{background:var(--surface-before);border-radius:10px;padding:12px 16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .before b{color:var(--accent-tertiary);font-weight:700;margin-right:6px}
+.steps{display:grid;gap:10px;margin-top:14px}
+.steps div{font-size:16.5px;line-height:1.6;color:var(--text-secondary);padding-left:26px;position:relative;text-wrap:pretty}
+.steps div::before{content:attr(data-n);position:absolute;left:0;top:0;color:var(--accent-primary-soft);font-weight:800}
 .result{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .result b{color:var(--accent-secondary);margin-right:6px}
+.is-own{border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.is-own>h3::before,.is-own>h4::before,.is-own>.as-h4::before,.is-own>.card-head>h3::before,.is-own>.card-head>.as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:9px;vertical-align:.15em}
+.team-col{display:grid;grid-template-rows:auto;align-content:start;gap:10px}
+.team-row{border:1px dashed var(--border-subtle);border-radius:12px;padding:12px 14px;background:transparent}
+.team-row .t{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600;color:var(--text-secondary)}
+.team-row .d{margin-top:4px;font-size:15.5px;line-height:1.5;color:var(--text-muted)}
+.role-code{height:24px;padding:0 8px;border:1px solid var(--border-subtle);border-radius:6px;font-family:"JetBrains Mono",monospace;
+  font-weight:600;font-size:13px;color:var(--text-muted);display:inline-flex;align-items:center}
+.tree{display:grid;gap:14px;margin-top:16px}
+.tree-node{background:color-mix(in srgb,var(--accent-primary-soft) 7%,transparent);border-radius:10px;padding:9px 14px}
+.tree-node h4,.tree-node .as-h4{font-size:17.5px;font-weight:700;line-height:1.38;color:var(--text-primary)}
+.tree-node p{margin-top:6px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
-.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
-.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:18px}
 .spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
 .spec .meta dd{margin-top:4px;font-size:16.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
 .spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
@@ -142,220 +129,377 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
 .spec .brief b{color:var(--accent-secondary);font-size:13px;font-weight:700;padding-top:2px}
 .cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
 .cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
-.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
-.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
-.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.deck-nav span{display:block;margin-top:4px;font-size:16px;font-weight:700;color:var(--text-primary)}
-.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:15px;color:var(--text-secondary)}
-.code{font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.58;background:var(--code-bg);border:1px solid var(--border-card);
-  border-radius:12px;padding:15px 18px;color:var(--text-secondary);white-space:pre;overflow:hidden}
-.code .k{color:var(--accent-secondary)}
-.code .c{color:var(--text-muted)}
-.code .s{color:var(--text-code)}
-.code .hl{display:inline-block;width:calc(100% + 36px);margin:0 -18px;padding:4px 18px;background:var(--hl-row);
-  box-shadow:inset 2px 0 0 var(--accent-primary-soft)}
-.code-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.code-cap span{font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;padding:0;gap:0;display:block}
   .slide{break-after:page;page-break-after:always}
 }
-main{display:flex;flex-direction:column;align-items:center;gap:28px}
+/* 본문 키커/크롬 정리 및 섹션명 상단 크롬 배치 */
+.chrome .sec b{color:var(--text-secondary);font-weight:700}
+.title-block h2.headline{margin-top:0}
+.sub{margin-top:8px;font-size:16.5px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+/* 엔티티 관계도(HTML) */
+.erd{display:grid;align-items:center;gap:0;min-height:0}
+.ent{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:12px;overflow:hidden;align-self:center}
+.ent.own{border-color:var(--border-core)}
+.ent h5,.ent .as-h5{font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600;padding:9px 14px;background:var(--surface-tint);
+  color:var(--accent-primary-soft);border-bottom:1px solid var(--border-core);display:flex;justify-content:space-between;align-items:center}
+.ent h5 span,.ent .as-h5 span{font-family:Pretendard,sans-serif;font-size:13px;font-weight:600;color:var(--text-muted)}
+.ent ul{list-style:none;padding:6px 0}
+.ent li{display:flex;justify-content:space-between;gap:12px;padding:3px 14px;font-family:"JetBrains Mono",monospace;font-size:15px;line-height:1.5;color:var(--text-secondary)}
+.ent li i{font-style:normal;color:var(--text-muted)}
+.ent li.key{color:var(--text-primary)}
+.ent li.hl{background:var(--hl-row);color:var(--accent-primary-soft)}
+.rel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 6px;font-family:"JetBrains Mono",monospace;
+  font-size:13px;font-weight:600;color:var(--accent-secondary);white-space:nowrap}
+.rel::before{content:"";width:100%;min-width:36px;height:1px;background:var(--border-core)}
+.rel.v{flex-direction:row;padding:6px 0}
+.rel.v::before{width:1px;min-width:0;height:22px}
+.enum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.enum code{padding:3px 9px;border:1px solid var(--border-subtle);border-radius:6px;font-size:13.5px}
+.enum code.on{border-color:var(--border-core);color:var(--accent-primary-soft)}
+.arrow{color:var(--text-muted);font-size:15px}
+/* 코드 블록 */
+.code{font-family:"JetBrains Mono",monospace;font-size:15px;line-height:1.62;background:var(--code-bg);border:1px solid var(--border-card);
+  border-radius:12px;padding:16px 18px;color:var(--text-secondary);white-space:pre;overflow:hidden}
+.code .k{color:var(--accent-secondary)}
+.code .c{color:var(--text-muted)}
+.code .s{color:var(--text-code)}
+.code .hl{display:inline-block;width:calc(100% + 36px);margin:0 -18px;padding:0 18px;background:var(--hl-row);
+  box-shadow:inset 2px 0 0 var(--accent-primary-soft)}
+.code-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.code-cap span{font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+/* 흐름 행 */
+.flow{display:grid;gap:10px}
+.flow-row{display:grid;grid-template-columns:150px 22px 1fr;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--surface-inset);
+  border:1px solid var(--border-subtle)}
+.flow-row .if{font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.flow-row .then{font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+/* 아웃트로 */
+.contact{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:28px;font-size:16.5px}
+.contact dt{font-size:13px;font-weight:700;color:var(--text-muted);padding-top:3px}
+.contact dd{color:var(--text-primary);font-variant-numeric:tabular-nums}
+.contact dd a{border-bottom:1px solid var(--border-core);padding-bottom:1px}
+/* 덱별 테마, 표지 헤드라인, 섹션 키커, 마무리 CTA */
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.title-block{margin-top:10px}
+.kicker{letter-spacing:.02em;text-transform:uppercase;line-height:1.25}
+.title-block .kicker+h2.headline{margin-top:8px}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.cover-title{margin-top:16px;font-size:46px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,h1.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta{gap:10px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta--ghost{background:var(--surface-card)}
+body{word-break:keep-all}
+.kicker{align-self:flex-start;width:fit-content}
+.cover-title{font-size:52px}
+.cover-sub{margin-top:10px;font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary);text-wrap:balance}
+.chrome-r{display:flex;gap:22px;align-items:center}
+.badge--own{background:transparent;color:var(--accent-primary-soft);border:1px solid var(--border-core);padding:3px 10px}
+.mstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.mstrip>div{background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:9px 14px}
+.mstrip dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.mstrip dd{margin-top:3px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.arch{display:flex;align-items:stretch;min-height:0}
+.anode{background:var(--surface-card);border:1px solid var(--border-card);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.anode.own{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.anode.team{background:transparent;border:1px dashed var(--border-subtle)}
+.anode h4,.anode .as-h4{font-size:17.5px;font-weight:700;line-height:1.38;color:var(--text-primary);margin-bottom:3px}
+.anode.own h4::before,.anode.own .as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:8px;vertical-align:.15em}
+.anode.team h4,.anode.team .as-h4{font-size:16px;font-weight:600;color:var(--text-secondary)}
+.anode p{font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+.anode.team p{color:var(--text-muted)}
+.anode p.dim{font-size:13px;font-weight:700;color:var(--text-muted);margin-top:3px}
+.dl2{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15.5px;line-height:1.5}
+.dl2 dt{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--text-code)}
+.dl2 dd{color:var(--text-secondary)}
+.aarrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;flex:none;gap:2px;
+  font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--text-muted)}
+.aarrow::after{content:"\2192";font-family:Pretendard,sans-serif;font-size:20px;line-height:1;color:var(--accent-primary-soft)}
+.agroup{border:1px dashed var(--border-subtle);border-radius:16px;padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.agroup>.cap{font-size:13px;font-weight:700;color:var(--text-muted)}
+.agroup>.arch{flex:1}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+.tbl th{text-align:left;font-size:13px;font-weight:700;color:var(--text-muted);padding:0 10px 8px;border-bottom:1px solid var(--border-subtle)}
+.tbl td{padding:9px 10px;color:var(--text-secondary);border-bottom:1px solid var(--border-card);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl.fill td{padding:14px 10px;font-size:16.5px}
+.tbl td.k{color:var(--text-primary);font-weight:700}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:center;margin-top:24px}
+.outro-grid .cta-row{flex-wrap:wrap}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact .sep{margin:0 10px;color:var(--text-muted)}
+.outro-contact a{margin-left:8px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:15px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.outro-spec .brief span{font-size:15.5px}
+.ts{display:flex;flex-direction:column;gap:14px}
+.card>.ts{flex:1;justify-content:space-evenly}
+.ts>div{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start}
+.ts b{font-size:14px;font-weight:700;line-height:1.25;padding:5px 0;text-align:center;border-radius:6px;border:1px solid var(--border-subtle);color:var(--text-muted);margin-top:2px}
+.ts b.p{color:var(--accent-tertiary-soft);border-color:color-mix(in srgb,var(--accent-tertiary) 45%,transparent);background:var(--surface-before)}
+.ts b.s{color:var(--accent-primary-soft);border-color:var(--border-core);background:var(--surface-tint)}
+.ts b.r{color:var(--accent-secondary);border-color:var(--border-badge-gold);background:var(--surface-badge-secondary)}
+.ts p{font-size:16.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.ts p+p{margin-top:6px}
+.fnodes{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:stretch;margin-top:14px}
+.fnode{background:var(--surface-inset);border:1px solid var(--border-subtle);border-radius:12px;padding:10px 12px;text-align:center}
+.fnode.core{border-color:var(--border-core);background:var(--surface-tint)}
+.fnode b{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--text-muted)}
+.fnode span{display:block;margin-top:2px;font-size:16.5px;font-weight:700;color:var(--text-primary)}
+.fnode em{display:block;font-style:normal;font-size:15.5px;color:var(--text-secondary)}
+.farrow{display:flex;align-items:center;justify-content:center;color:var(--accent-primary-soft);font-size:18px}
+.plist{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.card>.plist,.team-card>.plist{flex:1;justify-content:space-evenly}
+.plist li b{display:block;font-size:16px;font-weight:700;line-height:1.4;color:var(--text-primary)}
+.plist li span{display:block;font-size:16px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty}
+.plist li.muted b{color:var(--text-secondary);font-weight:600}
+.plist li.muted span{color:var(--text-muted)}
+.bl{list-style:none;display:grid;gap:6px}
+.bl li{position:relative;padding-left:16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary);text-wrap:pretty}
+.bl li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.bl.muted li{color:var(--text-muted)}
+.bl.muted li::before{background:var(--text-muted)}
+.h-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.h-row .meta-s{font-size:13px;font-weight:600;color:var(--text-muted)}
+.lnks{display:flex;flex-wrap:wrap;gap:8px}
+.lnk{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9999px;font-size:13px;font-weight:700;
+  border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.lnk--p{background:var(--accent-primary);color:var(--text-on-primary);border-color:var(--accent-primary)}
+.media figcaption{padding:10px 6px 2px;font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+.team-card{border:1px dashed var(--border-subtle);border-radius:18px;padding:18px 22px;background:transparent;display:flex;flex-direction:column;min-height:0}
+.team-card .foot{margin-top:auto;padding-top:10px;font-size:15.5px;line-height:1.5;color:var(--text-muted)}
+.card.tight{padding:18px 22px}
+.card-head .badge{flex:none}
+.agroup .cap code,.tbl th code,.code-cap code{font-size:13px}
+.tree.fill{flex:1;grid-template-rows:repeat(4,1fr)}
+.tree.fill .tree-node{display:flex;flex-direction:column;justify-content:center}
 
-.case h2{font-size:38px;letter-spacing:-1.4px;line-height:1.25;margin:15px 0 12px}
-.case .eyebrow{margin-top:42px;font-weight:700;color:var(--accent-primary-soft);letter-spacing:2px;font-size:15px}
-.case .desc{font-size:21px;color:var(--text-secondary);line-height:1.55;word-break:keep-all}
-.case .case-content{flex:1;display:flex;flex-direction:column;justify-content:center}
-.case .row{display:grid;grid-template-columns:66px 315px 1fr;align-items:center;border-top:1px solid var(--border-subtle);padding:18px 0;gap:8px}
-.case .row b{color:var(--accent-primary-soft);font-size:20px}
-.case strong{font-size:23px;letter-spacing:-.6px}
-.case .row span{font-size:19px;line-height:1.48;word-break:keep-all;color:var(--text-secondary)}
-.case .note{background:var(--surface-tint);border-left:4px solid var(--accent-primary-soft);padding:16px 24px;font-size:19px;line-height:1.5;word-break:keep-all}
-.case .stats{display:flex;gap:24px;margin:22px 0}
-.case .stat{flex:1;background:var(--surface-card);padding:30px;border-radius:18px;font-size:19px;line-height:1.5;color:var(--text-secondary);word-break:keep-all}
-.case .stat b{display:block;font-size:45px;line-height:1.3;color:var(--accent-primary-soft);margin:12px 0}
-.case .stat:first-child b{color:var(--accent-secondary)}
-.case .stat small{font-size:16px;font-weight:700}
 
-.case{word-break:keep-all}.case .row{padding:15px 0}.case .eyebrow{margin-top:32px}.case .case-content{gap:0}.case a{color:inherit}
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex:1;min-height:0}
+.pstep{background:var(--surface-card);border:1px solid var(--border-card);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pstep.ai{background:transparent;border:1px dashed var(--border-subtle)}
+.pstep.me{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.pstep .n{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--text-muted)}
+.pstep h4,.pstep .as-h4{font-size:18px;font-weight:800;line-height:1.35;color:var(--text-primary)}
+.pstep p{font-size:15.5px;line-height:1.58;color:var(--text-secondary);text-wrap:pretty}
+.pstep .ev{font-size:13px;font-weight:600;color:var(--text-muted);border-top:1px solid var(--border-card);padding-top:8px}
+.pstep .ev code{font-size:13px}
+.who{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:9999px}
+.who.me{color:var(--accent-primary-soft);border:1px solid var(--border-core);background:var(--surface-tint)}
+.who.ai{color:var(--accent-secondary);border:1px solid var(--border-badge-gold);background:var(--surface-badge-secondary)}
+.tline{display:grid;grid-template-columns:repeat(7,1fr);gap:0;background:var(--surface-card);border:1px solid var(--border-card);border-radius:14px;padding:12px 10px}
+.tline>div{text-align:center;position:relative;padding:0 4px}
+.tline>div+div::before{content:"\2192";position:absolute;left:-7px;top:0;font-size:15px;color:var(--accent-primary-soft)}
+.tline b{display:block;font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600;color:var(--text-primary)}
+.tline span{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--text-secondary)}
+.tl-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--text-muted)}
+.dec{display:flex;flex-direction:column;gap:10px}
+.dec .row2{display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:16.5px;line-height:1.58}
+.dec .row2 b{font-size:14px;font-weight:700;color:var(--text-muted);padding-top:2px}
+.dec .row2.to b{color:var(--accent-primary-soft)}
+.dec .row2 span{color:var(--text-secondary)}
+.dec .row2.to span{color:var(--text-primary);font-weight:600}
+.dec .eff{font-size:16px;line-height:1.55;color:var(--text-secondary);border-top:1px solid var(--border-card);padding-top:10px}
+.dec .eff strong{color:var(--accent-secondary)}
+.meta-s code{font-size:13px}
+.nw{white-space:nowrap}
+.arch .aarrow{width:46px}
+.pstep ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.pstep li{position:relative;padding-left:13px;font-size:15.5px;line-height:1.45;color:var(--text-primary);font-weight:600}
+.pstep li::before{content:"";position:absolute;left:1px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pstep.ai li::before{background:var(--accent-secondary)}
+.rulebox{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:10px;font-size:16px;line-height:1.55}
+.rulebox dt{font-weight:700;color:var(--accent-primary-soft)}
+.rulebox dd{color:var(--text-secondary)}
 
-@media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
+.times{font-size:19px;font-weight:700;display:flex;justify-content:space-evenly;align-items:center;width:100%;color:#143534;background:#e5f6f3;padding:16px 0}.times b{font-size:16px}
+.states{justify-content:space-between}
+.states .steps{display:flex;align-items:center;justify-content:space-between;background:var(--surface-tint);padding:20px;border-radius:12px;font-size:19px;font-weight:700}
+.states span,.states th{color:var(--accent-primary-soft)}
+.states table{width:100%;border-collapse:collapse;text-align:left;font-size:17px;color:var(--text-secondary)}
+.states td,.states th{padding:9px 6px;border-bottom:1px solid var(--border-card)}
+.media img[src$="review_queue.png"]{object-fit:cover;object-position:right bottom;transform:scale(1.32);transform-origin:right bottom}
+.media img[src$="publish_queue.png"]{object-fit:contain;height:auto}
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+.cta--primary{background:#0f766e;color:#ffffff}
+/* /impeccable-outro-polish */
 </style>
 </head>
 <body>
-<main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 03 / 08 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div>
-<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+<div class="chrome"><div>Portfolio · AI 에이전트 활용 풀스택 개발 · 개인</div><div class="brand"><i></i>Threads 자동화 도구</div></div>
+<div style="flex:1;display:grid;grid-template-columns:55fr 45fr;gap:40px;align-items:center;margin-top:12px">
  <div>
-  <span class="kicker">AI 활용 프로토타입 · 제품화 · 2026.12 ~ 진행 중</span>
-  <h1 class="cover-title">기획에서 AI 프로토타입으로,<br><em>제품화 중인</em> Threads 자동화 도구</h1>
-  <p class="lead" style="margin-top:18px">소재 수집, 초안 생성, 검토와 승인, 예약 발행을 하나의 로컬 앱 프로토타입으로 묶었습니다. 기획과 설계 기준을 문서로 확정해 AI로 초안을 만들었고, 현재 테스트와 실사용 개선, 기술 요소 검증을 거쳐 제품화를 진행하고 있습니다.</p>
-  <div class="pills" style="margin-top:24px"><span class="pill dot">Python</span><span class="pill dot">FastAPI</span><span class="pill dot">SQLAlchemy</span><span class="pill dot">Alembic</span><span class="pill dot">SQLite</span><span class="pill dot">Claude Code</span></div>
+  <h1 class="cover-title"><em>Threads</em> 게시물<br>자동화 도구</h1>
+  <p class="cover-sub">AI 에이전트와 함께 설계하고 검증한 예약 발행 웹 앱</p>
+  <p class="lead" style="margin-top:16px">글감 수집부터 초안 검토와 예약 발행까지 한곳에서 처리하도록 기획했습니다. 글을 다시 승인해야 하는 조건과 발행 중지 기준을 정하고, Claude Code가 구현한 기능을 테스트 결과와 실제 화면으로 확인했습니다.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Python</span><span class="pill dot">FastAPI</span><span class="pill dot">SQLAlchemy · Alembic</span><span class="pill dot">React · TypeScript</span><span class="pill dot">APScheduler</span><span class="pill dot">Claude Code</span></div>
  </div>
  <div class="spec">
-  <div class="spec-head"><b>기획 · 설계 기준 · 검증 · 홍민애</b><span class="badge badge--gold">구현 Claude Code</span></div>
-  <dl class="meta">
-   <div><dt>기간</dt><dd>2026.12 ~ 진행 중</dd></div>
-   <div><dt>작업인원</dt><dd>1명</dd></div>
-   <div><dt>구현 커밋</dt><dd>25개 (2026.12.09)</dd></div>
-   <div><dt>백엔드 테스트</dt><dd>262개 통과</dd></div>
-  </dl>
+  <div class="spec-head"><b>Full-Stack · 홍민애</b><span class="badge badge--gold">개인 프로젝트</span></div>
+  <dl class="meta"><div><dt>구분 · 기간</dt><dd>2026.12 ~ 진행 중</dd></div><div><dt>담당 역할</dt><dd>기획 및 구현 결과 검증</dd></div><div><dt>코드 작성</dt><dd>Claude Code</dd></div><div><dt>검증</dt><dd>백엔드 테스트 262개 통과</dd></div></dl>
   <hr>
-  <div class="brief">
-   <div><b>기획</b><span>목표, 논리 구조, 기능 목록을 기획 문서로 작성</span></div>
-   <div><b>설계 기준</b><span>기획의 모순과 과한 범위를 구현 전에 먼저 정리해 기록</span></div>
-   <div><b>현재</b><span>실제 업무에 써 보며 업무 환경과 UX 개선점 탐색</span></div>
-  </div>
+  <div class="brief"><div><b>요구사항</b><span>반복 사용할 생성 조건과 실행 기록을 분리</span></div><div><b>구현</b><span>Claude Code가 FastAPI 백엔드와 React 화면 작성</span></div><div><b>검증</b><span>대시보드에서 LLM 연결 완료 판정 오류 발견</span></div></div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="repo">로컬 웹 앱 · 2026.12</div></div></section>
-<section class="slide case"><div class="chrome"><div>Threads 자동화 도구 · 홍민애</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">WORKFLOW</div><h2>초안 작성은 AI에 맡기고 발행은 사람이 결정합니다</h2><div class="desc">매번 비슷한 표현을 고치는 수고를 줄이기 위해, 검토할 때 남긴 수정 이유를 다음 초안에 반영하도록 기획했습니다.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>소재 수집</strong><span>네이버 검색 API로 소재를 찾고 URL에서 본문을 추출합니다.</span></div><div class="row"><b>02</b><strong>초안 작성</strong><span>사용자가 정한 생성 조건과 수집한 소재를 Claude CLI에 전달합니다.</span></div><div class="row"><b>03</b><strong>검토와 수정</strong><span>사용자가 초안을 고치고 이유를 남기면 다음 초안의 작성 지침에 반영합니다.</span></div><div class="row"><b>04</b><strong>승인과 예약 발행</strong><span>사용자가 승인한 글만 대기열에 넣고 예약 시각에 Threads Graph API로 발행을 요청합니다.</span></div></div></div><div class="note">설계 기준  /  글이 생성돼도 승인 전에는 발행 대상에 포함하지 않습니다.</div><div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div class="pg">02 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Overview</span><h2 class="headline">기획에서 AI 프로토타입, 실사용 제품화까지 4단계로 진행 중입니다</h2></div><div class="slide-body">
-<div class="span-bar">기획 · 설계 기준 · 제품화 검증 담당 · 프로토타입 구현은 Claude Code</div>
-<div class="grid cols-4">
- <div class="card card--core card--hl"><div class="num num--1">01</div><h3 class="as-h4" style="margin-top:16px">기획</h3><p class="body" style="font-size:16px;line-height:1.62">목표와 기술 스펙, 회사, 제품, 계정, 생성 조건(레시피)의 논리 구조, 기능 목록을 작성했습니다.</p><div class="inset" style="margin-top:auto">산출물: <strong>목표 · 스펙 · 레시피 구조</strong></div></div>
- <div class="card"><div class="num num--2">02</div><h3 class="as-h4" style="margin-top:16px">설계 문서</h3><p class="body" style="font-size:16px;line-height:1.62">기획 문서를 입력으로 AI가 시스템과 소프트웨어 아키텍처, 기능구조도, IA, TDD 전략 5종을 산출했습니다.</p><div class="inset" style="margin-top:auto">산출물: <strong>설계 기준 · 구현 전 쟁점</strong></div></div>
- <div class="card"><div class="num num--3">03</div><h3 class="as-h4" style="margin-top:16px">구현</h3><p class="body" style="font-size:16px;line-height:1.62">Claude Code가 FastAPI와 React 프로토타입을 구현했고, 최소 변경 원칙(ponytail)과 디자인 기준(impeccable, DESIGN.md)을 지침으로 리뷰했습니다.</p><div class="pills" style="margin-top:auto;padding-top:12px"><span class="pill dot">ponytail</span><span class="pill dot">impeccable</span><span class="pill dot">DESIGN.md</span></div></div>
- <div class="card"><div class="num num--4">04</div><h3 class="as-h4" style="margin-top:16px">검증과 제품화 (진행 중)</h3><p class="body" style="font-size:16px;line-height:1.62">백엔드 테스트 통과와 기본 기능 동작을 확인한 뒤, 현재 실제 업무에 쓰며 제품화 개선을 진행하고 있습니다.</p><div class="inset" style="margin-top:auto">검증: <strong>pytest 262개 · 실사용 UX</strong></div></div>
-</div>
-<div class="summary">핵심 흐름: <strong>소재 수집</strong> → 생성 조건(레시피) 기반 <strong>초안 생성</strong> → 사용자 <strong>검토와 승인</strong> → 스케줄 기반 <strong>예약 발행</strong></div>
-</div><div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div class="pg">03 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Architecture</span><h2 class="headline">도메인 9개와 외부 연동을 계층으로 나눴습니다</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:50fr 50fr">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">시스템 구성도</span><span class="cap">백엔드 프로세스 구성 (AI 산출 설계 문서)</span></div>
-  <div class="frame"><img src="assets/sys_context.png" alt="백엔드 구성도: FastAPI API 계층, 도메인 9개, Job Worker와 Scheduler, SQLite, File Store, OS Keychain"></div></div>
- <div class="stack" style="grid-template-rows:repeat(3,1fr)">
-  <div class="card card--core"><h3 class="as-h4">도메인 계층 분리</h3><p class="compact">도메인 계층이 <code>fastapi</code>, <code>sqlalchemy</code>를 가져오지 못하도록 import-linter 규칙으로 검사합니다.</p></div>
-  <div class="card"><h3 class="as-h4">포트와 어댑터</h3><p class="compact">네이버 검색, 본문 추출(trafilatura 후 Playwright 폴백), Claude CLI, Threads Graph API를 어댑터로 연결했습니다.</p></div>
-  <div class="card"><h3 class="as-h4">로컬 저장</h3><p class="compact">SQLite와 SQLAlchemy, Alembic 마이그레이션을 쓰고 Threads 토큰은 OS 키체인에 둡니다.</p></div>
- </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div class="pg">04 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">FastAPI &amp; Data</span><h2 class="headline">FastAPI 라우터와 예외 처리, SQLAlchemy 21개 테이블로 백엔드를 구성했습니다</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:55fr 45fr">
- <div class="card" style="padding:20px 22px">
-  <div class="code-cap"><span class="badge badge--outline">app/api/router.py · errors.py</span><span>코드 대조 검증 · Claude Code 프로토타입 구현</span></div>
-  <div class="code" style="flex:1"><span class="c"># app/api/router.py — 11개 도메인·작업 라우터</span>
-<span class="hl"><span class="k">api_router</span> = APIRouter(prefix=<span class="s">"/api/v1"</span>)</span>
-<span class="k">for</span> module <span class="k">in</span> (dashboard, workspace, account,
-    agent, style, sourcing, generation,
-    content, publishing, settings, jobs):
-    api_router.include_router(module.router)
+<div class="footer"><div>홍민애 · hong-minae@naver.com · github.com/meohin</div><div class="repo">meohin.github.io</div></div></section>
 
-<span class="c"># app/api/errors.py — 도메인 예외 → HTTP 상태</span>
-_STATUS = {
-<span class="hl">    NotFoundError: <span class="s">404</span>, ConflictError: <span class="s">409</span>,</span>
-    InvalidStateError: <span class="s">409</span>, ValidationError: <span class="s">422</span>,
-<span class="hl">    UpstreamError: <span class="s">502</span>,</span>
-}</div>
-  <p class="compact" style="margin-top:12px"><code>DomainError</code>와 <code>RequestValidationError</code>를 전역 핸들러로 JSON 응답에 맞춥니다.</p>
+<section class="slide"><div class="chrome"><div class="sec">Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="chrome-r"><div class="brand"><i></i>Threads 자동화 도구</div></div></div>
+<div class="title-block"><span class="kicker">Overview</span><h2 class="headline">Threads 게시물 자동화 도구는 AI 초안을 검토해 예약 발행하는 웹 앱입니다</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr auto;gap:16px;flex:1;min-height:0">
+ <div class="grid" style="grid-template-columns:1fr 1fr;flex:none">
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">기획 의도</span><h3 class="as-h4" style="margin-top:10px">반복 작업을 줄이면서 게시 전에는 사람이 검토합니다.</h3><p class="compact" style="margin-top:6px">키워드와 문체를 저장해 두면 같은 조건으로 초안을 다시 만들 수 있습니다. 사용자가 검토하고 승인한 글만 예약 시각에 발행합니다.</p></div>
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">사용 흐름</span><div class="fnodes"><div class="fnode"><b>01</b><span>소재 수집</span><em>키워드 검색</em></div><div class="farrow">&#8594;</div><div class="fnode core"><b>02</b><span>초안 생성</span><em>레시피 · Claude CLI</em></div><div class="farrow">&#8594;</div><div class="fnode"><b>03</b><span>승인 · 발행</span><em>예약 스케줄</em></div></div></div>
  </div>
- <div class="stack" style="grid-template-rows:repeat(3,1fr)">
-  <div class="card card--core"><h3 class="as-h4">FastAPI 수명주기와 라우터</h3><p class="compact"><code>create_app()</code>의 <code>lifespan</code>으로 <code>Container</code> 기동과 종료를 관리하고 <code>/api/v1</code> 아래 11개 라우터를 분리했습니다.</p></div>
-  <div class="card"><h3 class="as-h4">SQLAlchemy · Alembic 21개 테이블</h3><p class="compact"><code>recipes</code>, <code>generation_runs</code>, <code>contents</code>, <code>publish_jobs</code>, <code>auto_publish_state</code> 등 21개 ORM 모델과 초기 마이그레이션(<code>be238daac4f4</code>)으로 관리합니다.</p></div>
-  <div class="card"><h3 class="as-h4">외부 통신 어댑터와 테스트 격리</h3><p class="compact"><code>ThreadsGraphClient</code>(<code>httpx</code>, 30초 타임아웃, 폴링) 등 외부 연동을 어댑터로 분리하고, <code>--allow-hosts=127.0.0.1</code>로 262개 테스트를 격리 검증했습니다.</p></div>
- </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div class="pg">05 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Planning Decisions</span><h2 class="headline">구현 전에 기획의 모순과 과한 범위를 먼저 바로잡았습니다</h2></div><div class="slide-body">
+ <div class="grid cols-3"><div class="card tight is-own"><div class="card-head"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--1" style="width:34px;height:34px;font-size:13px">01</div><h3 class="as-h4">소재 수집 · 초안 생성</h3></div><span class="badge badge--own">수집 · 생성</span></div><ul class="plist"><li><b>키워드 소재 수집</b><span>네이버 검색 API로 찾고 URL 본문을 추출</span></li><li><b>레시피(생성 조건)</b><span>소재·문체 레퍼런스 비중과 글 수를 저장해 재실행</span></li><li><b>AI 초안 작성</b><span>페르소나·공통 규칙을 넣어 Claude CLI로 생성</span></li></ul></div><div class="card tight is-own"><div class="card-head"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--2" style="width:34px;height:34px;font-size:13px">02</div><h3 class="as-h4">검토 · 승인</h3></div><span class="badge badge--own">승인 조건</span></div><ul class="plist"><li><b>500자 제한 확인</b><span>화면에 보이는 글자(grapheme) 기준으로 계산</span></li><li><b>수정 이유 반영</b><span>최근 5건(최대 20건)을 다음 생성 프롬프트에 포함</span></li><li><b>승인한 글만 발행</b><span><code>APPROVED</code> 상태만 발행 대기열에 오름</span></li></ul></div><div class="card tight is-own"><div class="card-head"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--3" style="width:34px;height:34px;font-size:13px">03</div><h3 class="as-h4">예약 발행</h3></div><span class="badge badge--own">스케줄 · 재시도</span></div><ul class="plist"><li><b>태그·FIFO 스케줄</b><span>태그별 또는 승인 순서대로 1건씩 발행</span></li><li><b>재시도와 자동 중지</b><span>글마다 3회 재시도, 3건 연속 실패 시 자동 발행 중지</span></li></ul></div></div>
+ <div class="summary" style="margin-top:0"><strong>대상</strong> Threads 계정을 운영하는 1인 사용자(로컬 실행) &nbsp;·&nbsp; <strong>과정</strong> 요구사항 정의 → AI 설계 문서 → Claude Code 구현 → 테스트·실사용 검증</div>
+</div>
+</div><div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div class="pg">02 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="chrome-r"><div class="brand"><i></i>Threads 자동화 도구</div></div></div>
+<div class="title-block"><span class="kicker">Process</span><h2 class="headline">요구사항 정의부터 검증까지 AI 에이전트와 역할을 나눠 진행했습니다</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:1fr auto;gap:16px;flex:1;min-height:0">
+<div class="proc"><div class="pstep me"><span class="who me">홍민애</span><span class="n">01</span><h3 class="as-h4">요구사항 정의</h3><p>목표와 기술 스펙, 논리 구조, 기능 목록을 기획 문서로 작성했습니다.</p><ul style="flex:1;justify-content:center"><li>회사 → 제품 → 계정·레시피</li><li>소재 수집·생성·발행 기능</li></ul><div class="ev"><code>00_기획.md</code></div></div><div class="pstep ai"><span class="who ai">AI 도구</span><span class="n">02</span><h3 class="as-h4">설계 문서 산출</h3><p>기획 문서를 입력으로 설계 문서 5종을 만들었습니다.</p><ul style="flex:1;justify-content:center"><li>시스템·소프트웨어 아키텍처</li><li>기능구조도(WBS)·IA</li><li>TDD 개발 전략</li></ul><div class="ev"><code>docs/planning/output/</code></div></div><div class="pstep me"><span class="who me">홍민애</span><span class="n">03</span><h3 class="as-h4">구현 범위 결정</h3><p>AI가 제시한 질문을 검토하고 첫 버전의 기능과 동작 기준을 정했습니다.</p><ul style="flex:1;justify-content:center"><li>세부 결정 14건</li><li>MVP 범위 축소 5건</li></ul><div class="ev"><code>00_기획.보강.md</code></div></div><div class="pstep ai"><span class="who ai">Claude Code</span><span class="n">04</span><h3 class="as-h4">구현</h3><p>작업 지침과 결정 문서를 기준으로 코드를 작성했습니다.</p><ul style="flex:1;justify-content:center"><li>도메인 → 유스케이스</li><li>SQLite 영속성 → 어댑터</li><li>API → React 화면</li></ul><div class="ev">FastAPI · React</div></div><div class="pstep me"><span class="who me">홍민애</span><span class="n">05</span><h3 class="as-h4">검증</h3><p>검사 결과와 기본 동작을 확인하고 실사용으로 개선점을 찾고 있습니다.</p><ul style="flex:1;justify-content:center"><li><code>pytest</code> 262개 통과</li><li>정적 검사·계층 규칙</li><li>실사용 점검 기록</li></ul><div class="ev">2026.12.10 동작 확인</div></div></div>
+<div class="card tight"><h3 class="as-h4">검증 사례 · LLM 연결 확인</h3><p class="compact">실사용 중 명령어만 등록해도 연결 확인이 완료되는 현상을 발견했습니다. 대시보드의 판정 조건을 확인하고 실제 응답을 기준으로 하는 검증 계획을 세웠습니다.</p></div>
+</div>
+</div><div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div class="pg">03 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="chrome-r"><div class="brand"><i></i>Threads 자동화 도구</div></div></div>
+<div class="title-block"><span class="kicker">Requirements</span><h2 class="headline">AI와 요구사항을 검토하고 구현 범위와 동작 기준을 구체화했습니다</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr;gap:16px;flex:1;min-height:0">
+<div class="card tight card--core"><div class="h-row"><h3 class="as-h4">AI와 기획을 검토하는 방법</h3><span class="meta-s"><code>00_기획.md</code> · 작업 목표</span></div>
+ <dl class="rulebox"><dt>모순</dt><dd>요구사항끼리 충돌하면 AI가 어떤 기준을 적용할지 질문하도록 했습니다.</dd><dt>빈틈</dt><dd>빠진 조건은 AI의 제안을 검토한 뒤 결정했습니다. 변경한 기준은 기획 보강 문서에 기록해 구현에 우선 적용했습니다.</dd></dl></div>
 <div class="grid cols-3">
- <div class="card card--core card--hl"><div class="card-head"><h3>생성 조건(레시피) 재사용</h3><span class="badge badge--solid">구조 교정</span></div>
-  <p class="body" style="margin-top:12px">수집과 생성 조건을 재활용할 수 있게 '레시피'로 정의하고, 실행할 때마다 이력만 따로 남기도록 정리했습니다.</p>
-  <div class="before" style="margin-top:14px"><b>초기안</b>수집 1회마다 조건(레시피) 1개 생성</div>
-  <div class="before" style="margin-top:8px"><b>결정</b>조건(레시피) 1개를 반복 실행하고 실행 이력만 분리</div>
-  <div class="inset" style="margin-top:auto">효과: <strong>같은 조건 재사용, 실행별 이력 추적</strong></div></div>
- <div class="card"><h3>첫 버전 연동 범위 축소</h3>
-  <p class="body">첫 버전의 LLM과 검색 API 연동을 하나씩으로 줄이고 어댑터 구조는 유지해 확장 경로를 남겼습니다.</p>
-  <div class="before" style="margin-top:14px"><b>초기안</b>LLM CLI 3종, 검색 API 2종 동시 연동</div>
-  <div class="before" style="margin-top:8px"><b>결정</b>Claude CLI와 네이버 검색 API 1종씩 먼저 연동</div>
-  <div class="inset" style="margin-top:auto">효과: <strong>어댑터 구조 유지, 이후 교체와 확장 가능</strong></div></div>
- <div class="card"><h3>수정 피드백 자동 반영</h3>
-  <p class="body">검토 때 남긴 수정 이유를 다음 생성 프롬프트에 함께 넣도록 정했습니다.</p>
-  <div class="before" style="margin-top:14px"><b>초기안</b>사용자가 수동 수정하고 끝나는 단발성 편집</div>
-  <div class="before" style="margin-top:8px"><b>결정</b>최근 수정 이유 5건(최대 20건)을 다음 생성에 자동 반영</div>
-  <div class="inset" style="margin-top:auto">효과: <strong>20건 초과 시 메모 1건으로 압축해 반영</strong></div></div>
-</div>
-<div class="summary">구현 전 정리한 쟁점과 변경 기준은 보강 문서로 남겨 원본 기획보다 우선 적용했습니다.</div>
-</div><div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div class="pg">06 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Domain Rules</span><h2 class="headline">콘텐츠 상태와 발행 규칙을 테스트로 고정했습니다</h2></div><div class="slide-body">
-<div class="grid split-55">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">상태 전이</span><span class="cap">AI 산출 소프트웨어 아키텍처 문서</span></div>
-  <div class="frame"><img src="assets/sw_state.png" alt="콘텐츠 6개 상태 전이: GENERATED, APPROVED, PUBLISHING, PUBLISHED, FAILED, DISCARDED"></div></div>
+<div class="card tight"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--1" style="width:34px;height:34px;font-size:13px">01</div><h3 class="as-h4">생성 조건과 이력 분리</h3></div>
+<div class="dec" style="flex:1;margin-top:10px;justify-content:space-evenly"><div class="row2"><b>초기안</b><span>수집 작업과 생성 조건을 모두 레시피로 정의</span></div><div class="row2 to"><b>결정</b><span>조건은 레시피에 저장하고 실행 이력은 <code>GenerationRun</code>으로 분리</span></div><div class="row2"><b>이유</b><span>반복 실행할 때 같은 조건을 다시 입력하는 수고를 줄이기 위해</span></div><p class="eff"><strong>효과</strong> 같은 조건을 재사용하고 실행별 이력 추적</p></div></div>
+<div class="card tight"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--2" style="width:34px;height:34px;font-size:13px">02</div><h3 class="as-h4">첫 버전의 지원 범위</h3></div>
+<div class="dec" style="flex:1;margin-top:10px;justify-content:space-evenly"><div class="row2"><b>초기안</b><span>LLM CLI 3종, 멀티 OS 동시 지원</span></div><div class="row2 to"><b>결정</b><span>Claude CLI·네이버 검색 API·Windows부터, 어댑터 구조는 유지</span></div><div class="row2"><b>이유</b><span>첫 버전에서 검증할 조합을 줄이기 위해</span></div><p class="eff"><strong>효과</strong> 첫 버전 범위를 줄이고 교체·확장 경로 확보</p></div></div>
+<div class="card tight"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--3" style="width:34px;height:34px;font-size:13px">03</div><h3 class="as-h4">수정 이유 반영 기준</h3></div>
+<div class="dec" style="flex:1;margin-top:10px;justify-content:space-evenly"><div class="row2"><b>초기안</b><span>수정 이유를 다음 글 생성에 참고하도록 기획</span></div><div class="row2 to"><b>결정</b><span>기본 5건을 반영하고 레시피별로 0~20건까지 조절</span></div><div class="row2"><b>이유</b><span>수정 이력이 길어져도 입력 분량을 관리하기 위해</span></div><p class="eff"><strong>처리</strong> 20건 초과 시 메모 1건으로 요약</p></div></div>
+</div></div>
+</div><div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div class="pg">04 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="chrome-r"><div class="brand"><i></i>Threads 자동화 도구</div></div></div>
+<div class="title-block"><span class="kicker">Architecture</span><h2 class="headline">외부 서비스 호출을 분리해 발행 규칙을 독립적으로 테스트합니다</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr auto;gap:16px;flex:1;min-height:0">
+<dl class="mstrip"><div><dt>구분</dt><dd>개인 프로젝트</dd></div><div><dt>기간</dt><dd>2026.12 ~ 진행 중</dd></div><div><dt>인원</dt><dd>1명</dd></div><div><dt>역할</dt><dd>요구사항·결정·검증</dd></div><div><dt>코드 작성</dt><dd>Claude Code</dd></div></dl>
+<div class="card tight" style="justify-content:center"><div class="arch" style="flex:1">
+ <div class="anode" style="width:170px"><h3 class="as-h4">React SPA</h3><p>Vite · TypeScript</p><p>화면 기능 9개 폴더</p><p class="dim">i18n 한국어 문구</p></div>
+ <div class="aarrow">REST</div>
+ <div class="agroup"><div class="cap">로컬 FastAPI 프로세스 · 빌드한 SPA 정적 서빙</div><div class="arch">
+  <div class="anode" style="flex:1"><h3 class="as-h4">API 계층</h3><p><code>/api/v1</code></p><p>라우터 11개</p><p>예외 → HTTP 상태</p></div>
+  <div class="aarrow"></div>
+  <div class="anode own" style="flex:1.15"><h3 class="as-h4">도메인 9개</h3><p>domain · application</p><p>상태 · 발행 규칙</p></div>
+  <div class="aarrow"></div>
+  <div class="anode" style="flex:1"><h3 class="as-h4">인프라</h3><p>SQLite 테이블 21개</p><p>Alembic</p><p>APScheduler</p></div>
+ </div></div>
+ <div class="aarrow">포트</div>
+ <div class="anode" style="width:190px"><h3 class="as-h4">외부 연동 어댑터</h3><p>네이버 검색 API</p><p>trafilatura · Playwright</p><p>Claude CLI</p><p>Threads Graph API</p></div>
+</div></div>
+<div class="grid split-50" style="flex:none">
+ <div class="card tight"><h3 class="as-h4">계층 규칙 검사</h3><p class="compact"><code>import-linter</code> 계약 3개로 도메인 계층이 <code>fastapi</code>·<code>sqlalchemy</code>·<code>httpx</code>를 가져오지 못하게 하고, 9개 도메인 간 직접 참조를 막습니다.</p></div>
+ <div class="card tight"><h3 class="as-h4">외부 API 없이 발행 규칙 검증</h3><p class="compact">테스트에서는 외부 서비스 대신 응답을 지정할 수 있는 대역을 사용합니다. 실제 글을 게시하지 않고도 연속 실패 상황을 재현할 수 있습니다.</p></div>
+</div></div>
+</div><div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div class="pg">05 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="chrome-r"><div class="brand"><i></i>Threads 자동화 도구</div></div></div>
+<div class="title-block"><span class="kicker">Domain Rules</span><h2 class="headline">승인한 글을 수정하면 발행을 보류하고 다시 검토합니다</h2></div>
+<div class="slide-body">
+<div class="grid" style="grid-template-columns:58fr 42fr">
+ <div class="card states"><h3 class="as-h4">초안에서 발행까지</h3>
+ <div class="steps">검토 대기 <span>→</span> 승인 <span>→</span> 발행 중 <span>→</span> 발행 완료</div>
+ <h3 class="as-h4">예외 상황별 처리</h3>
+ <table><thead><tr><th>상황</th><th>처리 결과</th></tr></thead><tbody>
+ <tr><td>승인한 본문 수정</td><td>승인 취소 후 검토 대기로 복귀</td></tr>
+ <tr><td>500자 초과</td><td>승인 제한</td></tr>
+ <tr><td>재시도 소진</td><td>발행 실패로 기록</td></tr>
+ <tr><td>실패한 글 재승인</td><td>대기열 마지막에 추가</td></tr>
+ <tr><td>발행 성공</td><td>연속 실패 횟수 초기화</td></tr>
+ </tbody></table></div>
  <div class="stack" style="grid-template-rows:repeat(3,1fr)">
-  <div class="card card--core"><h3 class="as-h4">상태 6개와 승인 게이트</h3><p class="compact">사용자가 승인한 <code>APPROVED</code> 글만 발행 대상입니다. 승인 후 편집하면 다시 <code>GENERATED</code>로 돌아갑니다.</p></div>
-  <div class="card"><h3 class="as-h4">연속 3건 발행 실패 시 중지</h3><p class="compact">글마다 재시도 3회 후 다음 글로 넘어가고, 3건 연속이면 자동 발행을 끄며 재개는 사용자만 합니다.</p></div>
-  <div class="card"><h3 class="as-h4">500자 제한</h3><p class="compact">화면에 보이는 글자(grapheme) 기준으로 셉니다. 해시태그와 링크는 저장할 때 지웁니다.</p></div>
+  <div class="card tight card--core" style="justify-content:center"><h3 class="as-h4">수정한 글은 다시 승인</h3><p class="body" style="margin-top:6px">사용자가 승인한 <code>APPROVED</code> 글만 발행 대상입니다. 승인 후 편집하면 <code>GENERATED</code>로 돌아갑니다.</p></div>
+  <div class="card tight" style="justify-content:center"><h3 class="as-h4">3건 연속 실패 시 자동 발행 중지</h3><p class="body" style="margin-top:6px">발행 오류가 나면 최대 3회 재시도하고, 3건 연속 실패하면 자동 발행을 끕니다. 재개는 사용자가 합니다.</p></div>
+  <div class="card tight" style="justify-content:center"><h3 class="as-h4">본문 정리와 글자 수 계산</h3><p class="body" style="margin-top:6px">화면에 보이는 글자(grapheme) 기준으로 세고, 해시태그와 링크는 저장할 때 지웁니다.</p></div>
  </div>
 </div>
-<div class="summary">테스트 예: <code>test_three_consecutive_failures_disable_auto_publish</code>, <code>test_body_over_500_graphemes_cannot_be_approved</code></div>
-</div><div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div class="pg">07 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Work Plan</span><h2 class="headline">프로토타입을 제품으로 다듬는 4단계를 진행 중입니다</h2></div><div class="slide-body">
-<div class="span-bar">기한이 아니라 단계와 끝나는 조건으로 관리</div>
-<div class="grid cols-4">
-<div class="card card--core card--hl"><div class="card-head"><div class="num num--1">A</div><span class="badge badge--solid">진행 중</span></div><h3 class="as-h4" style="margin-top:14px">사용과 기록</h3><p class="compact" style="margin-top:8px">처음 쓰는 사용자처럼 주요 화면을 모두 써 보며 불편한 점을 기록하고 P1, P2, P3로 분류합니다. 쓰는 중에는 고치지 않습니다.</p><div class="result"><b>끝나는 조건</b>기록 분류 완료</div></div>
-<div class="card"><div class="card-head"><div class="num num--2">B</div><span class="badge badge--outline">기간 유동</span></div><h3 class="as-h4" style="margin-top:14px">개선 사이클</h3><p class="compact" style="margin-top:8px">P1부터 순서대로 재현 테스트를 먼저 쓰고 AI 에이전트가 구현하며, 수동 확인 후 병합할 예정입니다. 개선판으로 처음부터 다시 써 봅니다.</p><div class="result"><b>끝나는 조건</b>완성 게이트 통과</div></div>
-<div class="card"><div class="card-head"><div class="num num--3">C</div><span class="badge badge--gold">완성 후</span></div><h3 class="as-h4" style="margin-top:14px">발행과 반응</h3><p class="compact" style="margin-top:8px">계정 생성과 토큰 발급 뒤 승인한 글을 스케줄로 발행하고, 매일 같은 시각에 반응을 스냅샷으로 모을 예정입니다.</p><div class="result"><b>끝나는 조건</b>반응 며칠 분 수집</div></div>
-<div class="card"><div class="card-head"><div class="num num--4">D</div><span class="badge badge--neutral">전 단계 병행</span></div><h3 class="as-h4" style="margin-top:14px">블로그 기록</h3><p class="compact" style="margin-top:8px">A~C 단계의 불편 기록, 개선 전후 화면, 반응 자료를 모아 글로 쓸 예정입니다. 공개 전에 토큰, 키, 경로 포함 여부를 점검합니다.</p><div class="result"><b>끝나는 조건</b>단계별 글 작성과 공개</div></div>
-</div>
-<div class="summary"><strong>완성 게이트</strong>(초안): P1 0건 · 소재 수집부터 예약까지 막힘 없이 통과 · 테스트 통과와 브랜치 병합 · 처음 쓰는 사람에게 설명 없이 맡길 수 있다는 판단</div>
-</div><div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div class="pg">08 / 13</div></div></section>
-<section class="slide case"><div class="chrome"><div>Threads 자동화 도구 · 홍민애</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">VERIFICATION</div><h2>설정 화면의 ‘완료’는 무엇을 뜻해야 할까?</h2><div class="desc">글을 생성하기 전에 사용자는 설정 화면을 보고 AI를 쓸 준비가 됐는지 판단합니다.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>실사용 중 발견한 문제</strong><span>명령 템플릿만 등록해도 설정이 완료된 것으로 표시됐습니다.</span></div><div class="row"><b>02</b><strong>원인</strong><span>기존 화면은 실제 연결을 시험하기 전에 명령문이 저장됐는지만 확인했습니다.</span></div><div class="row"><b>03</b><strong>개선안</strong><span>연결 테스트에서 응답을 확인한 뒤에만 완료로 표시하고, 연결을 다시 확인해야 하는 상태를 구분합니다.</span></div><div class="row"><b>04</b><strong>검증 계획</strong><span>명령만 저장한 경우, 연결에 실패한 경우, 정상 응답을 받은 경우로 나누어 화면 표시를 대조할 계획입니다.</span></div></div></div><div class="note">2026.12.14 실사용 기록에 따른 개선 제안입니다. 다음 장의 테스트 통과 수에는 이 변경의 검증 결과가 포함되지 않습니다.</div><div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div class="pg">09 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Verification &amp; Next</span><h2 class="headline">테스트로 프로토타입을 검증하고, 제품화와 기술 요소 내재화를 이어 갑니다</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:42fr 58fr">
- <div class="stack" style="grid-template-rows:1.2fr 1fr 1.1fr;gap:12px">
-  <div class="card card--core" style="padding:18px 22px"><div class="row"><span class="badge badge--solid">구현 결과</span><span class="badge badge--outline">확인된 범위</span></div>
-   <p class="compact" style="margin-top:10px">백엔드 테스트 262개가 통과했습니다(2026.12.10, 실제 외부 서비스 호출 3개 제외). 검사 스크립트가 <code>ruff</code>, <code>mypy strict</code>, <code>import-linter</code>를 함께 실행합니다.</p></div>
-  <div class="card" style="padding:18px 22px"><div class="row"><span class="badge badge--gold">추후 과제</span><span class="badge badge--neutral">확장 범위</span></div>
-   <p class="compact" style="margin-top:10px">실제 Threads 게시 운영 결과는 실사용 기간을 거친 뒤 기록할 예정입니다.</p></div>
-  <div class="card" style="padding:18px 22px"><div class="row"><span class="badge badge--gold">병행 기록</span><span class="badge badge--neutral">블로그</span></div>
-   <p class="compact" style="margin-top:10px">개선, 스터디, 발행과 반응까지 모든 작업을 블로그에 동시에 기록할 예정입니다.</p></div>
+</div><div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div class="pg">06 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="chrome-r"><div class="brand"><i></i>Threads 자동화 도구</div></div></div>
+<div class="title-block"><span class="kicker">Verification</span><h2 class="headline">명령어를 저장하자 연결 테스트 전에도 대시보드에 완료로 표시됐습니다</h2></div>
+<div class="slide-body">
+<div class="grid" style="grid-template-columns:47fr 53fr">
+ <div class="stack" style="grid-template-rows:1fr auto">
+  <div class="card tight"><div class="h-row"><h3 class="as-h4">AI가 작성한 코드의 검증 기준</h3><span class="meta-s"><code>scripts/test.ps1</code></span></div>
+   <table class="tbl fill" style="margin-top:8px"><tbody>
+   <tr><td class="k" style="padding-left:0;width:30%">테스트</td><td><code>pytest</code> 262개 통과 (2026.12.10, 실제 외부 호출 3개 제외)</td></tr>
+   <tr><td class="k" style="padding-left:0">정적 검사</td><td><code>ruff</code>, <code>mypy</code> strict, <code>import-linter</code></td></tr>
+   <tr><td class="k" style="padding-left:0">외부 연동</td><td>Fake 포트와 LLM 계약 테스트, 실제 호출은 <code class="nw">-m live</code>로 분리</td></tr>
+   <tr><td class="k" style="padding-left:0">병합 기준</td><td>검사 스크립트 통과 후 기능 브랜치를 main에 병합</td></tr>
+   </tbody></table></div>
+  <div class="card tight"><div class="h-row"><span class="badge badge--outline">추후 과제</span><span class="meta-s">확장 범위</span></div>
+   <ul class="bl" style="margin-top:8px"><li>연결 확인 오류는 원인 분석까지 마쳤습니다. 판정 로직 수정과 회귀 테스트는 다음 작업입니다.</li><li>실제 게시 결과는 운영 데이터가 쌓인 뒤 별도로 검토할 예정입니다.</li></ul></div>
  </div>
- <div class="stack" style="grid-template-rows:1fr 1fr 1.35fr 1fr;gap:12px">
- <div class="card" style="padding:14px 20px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--1">01</div><div><h3 class="as-h4">실사용 관찰과 UX·UI 개선</h3><p class="compact" style="margin-top:3px">업무 흐름에 맞춰 써 보며 찾은 불편을 우선순위로 나눠 화면을 개선하고, 개선 전후 화면을 비교할 예정입니다.</p></div></div></div>
- <div class="card" style="padding:14px 20px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">결정 문서 갱신</h3><p class="compact" style="margin-top:3px">찾은 개선점을 설계 기준에 추가하고 테스트를 먼저 쓰는 방식으로 반영할 계획입니다.</p></div></div></div>
- <div class="card card--core card--hl" style="padding:16px 22px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><div class="row" style="gap:10px"><h3 class="as-h4">기술 스터디</h3><span class="badge badge--solid">중점</span></div><p class="compact" style="margin-top:4px">제품화를 위해 사용된 기술 요소를 모두 파악한다는 기준으로, 산출된 아키텍처 문서와 AI가 구현한 소스코드를 대조하며 설계 의도와 핵심 로직을 학습하고 검증할 계획입니다.</p></div></div></div>
- <div class="card" style="padding:14px 20px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--4">04</div><div><h3 class="as-h4">어댑터 확장</h3><p class="compact" style="margin-top:3px">Codex CLI와 API 방식 LLM 어댑터 추가를 MVP 이후 범위로 검토합니다.</p></div></div></div>
+ <div class="card tight card--core"><div class="card-head" style="margin-bottom:12px"><h3 class="as-h4">실사용 점검 · 대시보드의 LLM 연결 확인</h3><span class="badge badge--gold">2026.12.14</span></div><div class="ts"><div><b class="p">기대</b><div><p>대시보드의 ‘LLM 연결 확인하기’ 항목은 Claude CLI의 응답을 확인한 뒤에 완료되어야 합니다.</p></div></div><div><b class="">원인</b><div><p><code>/onboarding</code> API는 명령어 등록 여부만 확인했습니다. 연결 테스트 결과는 판정에 쓰이지 않았습니다.<br><code>bool(llm.command_template)</code></p></div></div><div><b class="s">개선</b><div><p>연결 테스트에서 응답을 확인한 뒤에만 완료로 표시하고, 재확인이 필요한 상태를 구분할 예정입니다.</p></div></div><div><b class="r">계획</b><div><p>명령만 저장한 경우, 연결에 실패한 경우, 정상 응답을 받은 경우로 나눠 화면 표시를 대조할 계획입니다.</p></div></div></div></div>
 </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div class="pg">10 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Product Screens 1</span><h2 class="headline">소재 수집과 생성 조건(레시피)을 화면에서 조정합니다</h2></div><div class="slide-body">
-<div class="grid scr-pair">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">소재 목록</span><span class="cap">네이버 블로그 검색으로 수집한 글, 2026.12.14</span></div>
-  <div class="frame"><img src="assets/screens/collect_materials.png" alt="소재 목록: 키워드 AI로 수집한 글 5건의 제목, 출처, 수집일"></div></div>
- <div class="media"><div class="media-head"><span class="badge badge--neutral">레시피 비중</span><span class="cap">소재 60 · 문체 레퍼런스 40</span></div>
-  <div class="frame"><img src="assets/screens/recipe_weights.png" alt="레시피 비중 설정: 소재 60, 문체 레퍼런스 40, 합계 100"></div></div>
- <div class="card card--core"><h3 class="as-h4">키워드로 소재 수집</h3><p class="compact" style="margin-top:6px">키워드로 검색해 모은 글이 쌓이고, 레시피가 여기서 소재를 고릅니다.</p>
-  <div class="facts"><div><b>수집 경로</b><span>네이버 검색 API → 본문 추출(trafilatura, Playwright 폴백)</span></div><div><b>목록 항목</b><span>제목과 요약, 출처, 키워드, 수집일, 사용 여부</span></div></div></div>
- <div class="card"><h3 class="as-h4">생성 조건(레시피) 설정</h3><p class="compact" style="margin-top:6px">재료별 반영 비중과 소재당 글 수를 정해 같은 조건으로 반복 실행합니다.</p>
-  <div class="facts"><div><b>반영 재료</b><span>소재(무엇을), 문체 레퍼런스(어떻게), 제품 정보(선택)</span></div><div><b>실행 단위</b><span>비중 합계 100, 실행마다 <code>GenerationRun</code> 기록</span></div></div></div>
+</div><div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div class="pg">07 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="chrome-r"><div class="brand"><i></i>Threads 자동화 도구</div></div></div>
+<div class="title-block"><span class="kicker">Product Screens</span><h2 class="headline">검토 화면에서 글을 승인하고 대기열에서 발행 순서를 확인합니다</h2></div>
+<div class="slide-body">
+<div class="grid" style="grid-template-columns:56fr 44fr">
+ <figure class="media"><div class="media-head"><span class="badge badge--neutral">검토와 승인</span><span class="cap">본문 편집 · 355/500자</span></div>
+  <div class="frame"><img src="assets/review_queue.png" alt="검토 대기 화면"></div>
+  <figcaption>글자 수(500자 제한)를 보며 초안을 고치고, 승인 또는 폐기합니다.</figcaption></figure>
+ <figure class="media"><div class="media-head"><span class="badge badge--neutral">발행 대기열</span><span class="cap">예상 발행 순서 5건</span></div>
+  <div class="frame" style="flex-direction:column;justify-content:space-evenly;padding:8px 14px"><img src="assets/publish_queue.png" alt="발행 대기열 화면"><div class="times"><b>예정 시각</b>16:30 → 17:00 → 17:30 → 18:00 → 18:30</div></div>
+  <figcaption>승인한 글 5건이 30분 간격으로 대기열에 배정된 예시입니다.</figcaption></figure>
 </div>
-</div><div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div class="pg">11 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads 게시물 자동화 도구 · 개인 프로젝트</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Product Screens 2</span><h2 class="headline">승인한 글만 스케줄 순서대로 발행 대기열에 오릅니다</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:54fr 46fr">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">검토와 승인</span><span class="cap">검토 대기 9건 · 355/500자</span></div>
-  <div class="frame"><img src="assets/screens/review_queue.png" alt="검토 대기 화면: 글 목록, 본문 수정, 글자 수 355/500, 승인하기와 폐기하기 버튼"></div></div>
- <div class="media"><div class="media-head"><span class="badge badge--neutral">발행 대기열</span><span class="cap">예상 발행 순서 5건</span></div>
-  <div class="frame"><img src="assets/screens/publish_queue.png" alt="발행 대기열 화면: 오늘 16:30부터 30분 간격의 예상 발행 순서"></div></div>
-</div>
-<div class="summary">승인 화면에서 글자 수(<strong>500자 제한</strong>)를 보며 수정하고, 스케줄은 <strong>매일 09:00~21:00 사이 30분마다</strong> 승인된 글을 1건씩 올립니다.</div>
-</div><div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div class="pg">12 / 13</div></div></section>
+</div><div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div class="pg">08 / 09</div></div></section>
+
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 03 / 08 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="brand"><i></i>AI Thread Posting</div></div>
+<div class="chrome"><div>Thank you · MEOHIN</div><div class="brand"><i></i>Threads 자동화 도구</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">AI로 프로토타입을 만들고,<br><em>기획과 기술 검증</em>으로 제품화를 이어 갑니다</h2>
- <p class="lead" style="margin-top:18px;max-width:860px">Claude Code 활용 기록과 문의 연락처를 아래 링크에서 확인할 수 있습니다.</p>
- <div class="cta-row"><a class="cta cta--primary" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=90&amp;parentCategoryNo=88">Claude Code 블로그 ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
- <div class="deck-nav">
-  <a href="../00_종합_포트폴리오/index.html"><b>00</b><span>종합 포트폴리오</span><em>백엔드 · 제품 실행 · AI 요약</em></a>
-  <a href="../01_SSOUL/index.html"><b>01</b><span>SSOUL</span><em>팀 API · 커서 조회 · S3 추적</em></a>
-  <a href="../02_TimeTrainer/index.html"><b>02</b><span>TimeTrainer</span><em>데이터 설계 · SQL · AWS 배포</em></a>
-  <a class="cur" href="../03_Threads_자동화도구/index.html"><b>03</b><span>Threads 자동화 도구</span><em>기획 · AI 초안 · 검증 · 제품화</em></a>
+ <h1 class="outro" style="margin-top:0;font-size:31px">게시물 초안 작성부터 검토와 예약 발행까지 지원하는 도구<br><em>AI 에이전트와 함께 요구사항을 구체화하고<br>구현 결과를 테스트와 실사용으로 확인한 프로젝트입니다.</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">같은 조건으로 여러 번 글을 만들 수 있도록 생성 조건과 실행 이력을 분리하고, 첫 버전에서 지원할 외부 서비스를 정했습니다.<br>Claude Code가 구현한 기능을 점검하다가 연결 테스트 전에도 완료로 표시되는 문제를 발견했습니다. 대시보드의 API가 명령어 등록 여부만 확인한다는 점을 찾아냈습니다.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=90&amp;parentCategoryNo=88" target="_blank" rel="noopener">Claude Code 활용 기록 ↗</a></div>
+  <p class="outro-contact">연락처 <a href="mailto:hong-minae@naver.com" style="margin-left:0">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>이 프로젝트에서 확인한 것</b></div>
+  <div class="brief"><div><b>요구사항</b><span>생성 조건과 실행 이력 분리</span></div><div><b>구현</b><span>Claude Code로 FastAPI와 React 화면 구현</span></div><div><b>검증</b><span><code>pytest</code> 262개 통과, 정적 검사·계층 규칙 검사</span></div><div><b>실사용</b><span>LLM 연결 완료 표시 오류의 원인 확인</span></div></div>
+ </div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · Threads 게시물 자동화 도구</div><div></div></div></section>
-</main>
+<div class="footer"><div>홍민애 포트폴리오 · Threads 자동화 도구</div><div><a href="../00_종합_포트폴리오/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">종합 포트폴리오 ↗</a> · <a href="../../index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">웹 이력서 ↗</a></div></div></section>
 </body>
 </html>

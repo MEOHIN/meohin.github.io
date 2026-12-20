@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280">
 <title>BOOKBOOK 포트폴리오 — P2P 도서 공유 플랫폼 &amp; Kotlin 전환 | MEOHIN</title>
-<meta name="description" content="이웃 간 P2P 도서 공유 플랫폼 BOOKBOOK 포트폴리오. 서비스 기획 주도, APPROVED 대여 기록 반납 정합성 구현 및 AI 기반 Kotlin 전환 경험을 담았습니다.">
+<meta name="description" content="이웃 간 P2P 도서 공유 플랫폼 BOOKBOOK 포트폴리오. 서비스 기획 참여, APPROVED 대여 기록 반납 정합성 구현 및 AI 기반 Kotlin 전환 경험을 담았습니다.">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -16,14 +16,14 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="MEOHIN">
 <meta property="og:title" content="BOOKBOOK 포트폴리오 — P2P 도서 공유 플랫폼 &amp; Kotlin 전환 | MEOHIN">
-<meta property="og:description" content="이웃 간 P2P 도서 공유 플랫폼 BOOKBOOK 포트폴리오. 서비스 기획 주도, APPROVED 대여 기록 반납 정합성 구현 및 AI 기반 Kotlin 전환 경험을 담았습니다.">
+<meta property="og:description" content="이웃 간 P2P 도서 공유 플랫폼 BOOKBOOK 포트폴리오. 서비스 기획 참여, APPROVED 대여 기록 반납 정합성 구현 및 AI 기반 Kotlin 전환 경험을 담았습니다.">
 <meta property="og:url" content="https://meohin.github.io/portfolio/04_BOOKBOOK/">
 <meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BOOKBOOK 포트폴리오 — P2P 도서 공유 플랫폼 &amp; Kotlin 전환 | MEOHIN">
-<meta name="twitter:description" content="이웃 간 P2P 도서 공유 플랫폼 BOOKBOOK 포트폴리오. 서비스 기획 주도, APPROVED 대여 기록 반납 정합성 구현 및 AI 기반 Kotlin 전환 경험을 담았습니다.">
+<meta name="twitter:description" content="이웃 간 P2P 도서 공유 플랫폼 BOOKBOOK 포트폴리오. 서비스 기획 참여, APPROVED 대여 기록 반납 정합성 구현 및 AI 기반 Kotlin 전환 경험을 담았습니다.">
 <meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
@@ -148,59 +148,117 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
 .cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
 .cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
-.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
-.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
-.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:14px;color:var(--text-secondary)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;padding:0;gap:0;display:block}
   .slide{break-after:page;page-break-after:always}
 }
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
+.cover-sub{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:var(--text-primary);margin-top:12px;word-break:keep-all}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:center;margin-top:24px}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:18px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.outro-spec .brief span{font-size:14.5px}
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+/* /impeccable-outro-polish */
+/* overview-slide */
+.card.tight{padding:18px 20px}
+.summary{margin-top:0;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;font-size:15.5px;color:var(--text-secondary)}
+.summary strong{color:var(--accent-secondary)}
+.fnodes{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:stretch;margin-top:12px}
+.fnode{background:var(--surface-inset);border:1px solid var(--border-subtle);border-radius:12px;padding:10px 10px;text-align:center}
+.fnode.core{border-color:var(--border-core);background:var(--surface-tint)}
+.fnode b{display:block;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.fnode span{display:block;margin-top:2px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.fnode em{display:block;font-style:normal;font-size:13.5px;color:var(--text-secondary);margin-top:2px}
+.farrow{display:flex;align-items:center;justify-content:center;color:var(--accent-primary-soft);font-size:17px}
+.plist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.card>.plist,.team-card>.plist{flex:1;justify-content:space-evenly}
+.plist li b{display:block;font-size:15.5px;font-weight:700;line-height:1.35;color:var(--text-primary)}
+.plist li span{display:block;font-size:14.5px;line-height:1.45;color:var(--text-secondary);text-wrap:pretty}
+.plist li.muted b{color:var(--text-secondary);font-weight:600}
+.plist li.muted span{color:var(--text-muted)}
+.ov-title{font-size:17px;font-weight:700;color:var(--text-primary);margin-top:8px;line-height:1.35}
+.ov-desc{font-size:14.5px;line-height:1.5;color:var(--text-secondary);margin-top:6px;text-wrap:pretty}
+.team-card{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.chrome-r{display:flex;align-items:center;gap:16px}
+.badge--own{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.fnode.core b{color:#f5d5be}.fnode.core em{color:#f2dfd3}
+/* /overview-slide */
 </style>
 </head>
 <body>
 <main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 04 / 08 · 5명 팀 프로젝트</div><div class="brand"><i></i>BOOKBOOK</div></div>
+<div class="chrome"><div>Portfolio · 5명 팀 프로젝트</div><div class="brand"><i></i>BOOKBOOK</div></div>
 <div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
  <div>
   <span class="kicker">데브코스 2·3차 프로젝트 · 2025.07.23 ~ 09.04</span>
-  <h1 class="cover-title">기획 주도와 상태 정합성을 구현한<br><em>P2P 도서 공유</em> BOOKBOOK</h1>
-  <p class="lead" style="margin-top:18px">읽고 난 책을 이웃과 빌려주고 빌리는 도서 공유 플랫폼입니다. 중고서적 경험을 바탕으로 서비스 기획을 주도하고, 대여·반납·리뷰 API와 AI 기반 Kotlin 전환을 맡았습니다.</p>
-  <div class="pills" style="margin-top:22px"><span class="pill dot">Java 21</span><span class="pill dot">Spring Boot 3.5</span><span class="pill dot">JPA</span><span class="pill dot">MySQL</span><span class="pill dot">Kotlin 1.9 (AI 전환)</span></div>
+  <h1 class="cover-title"><em>BOOKBOOK</em></h1>
+  <p class="cover-sub">P2P 도서 공유 플랫폼 기획, 반납 정합성 개선과 AI 활용 Kotlin 전환</p>
+  <p class="lead" style="margin-top:18px">읽고 난 책을 이웃과 빌려주고 빌리는 도서 공유 플랫폼입니다. 중고서적 경험을 바탕으로 서비스 기획을 제안해 참여하고, 대여·반납·리뷰 API와 AI 기반 Kotlin 전환을 맡았습니다.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Java</span><span class="pill dot">Spring Boot</span><span class="pill dot">JPA</span><span class="pill dot">MySQL</span><span class="pill dot">Kotlin (AI 전환)</span></div>
  </div>
  <div class="spec">
   <div class="spec-head"><b>Planning · Backend · 홍민애</b><span class="badge badge--gold">5명 팀 프로젝트</span></div>
   <dl class="meta">
    <div><dt>기간</dt><dd>2025.07.23 ~ 09.04</dd></div>
    <div><dt>작업인원</dt><dd>5명 (2·3차 연속)</dd></div>
-   <div><dt>담당 영역</dt><dd>기획 주도, 도서·반납</dd></div>
+   <div><dt>담당 영역</dt><dd>서비스 기획, 도서·반납</dd></div>
    <div><dt>전환 과제</dt><dd>AI 기반 Kotlin 전환</dd></div>
   </dl>
   <hr>
   <div class="brief">
-   <div><b>기획 주도</b><span>중고서적 경험 기반 P2P 도서 대여 컨셉 제안</span></div>
+   <div><b>서비스 기획</b><span>중고서적 경험 기반 P2P 도서 대여 컨셉 제안</span></div>
    <div><b>도메인 API</b><span>등록·대여·찜 목록 조회 및 반납·리뷰 처리</span></div>
    <div><b>문제 해결</b><span>다중 대여 기록 조회 오류 재현 및 상태 전환 수정</span></div>
   </div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="repo">github.com/prgrms-be-devcourse/NBE6-8-2-Team01</div></div></section>
+<div class="footer"><div>홍민애 포트폴리오 · Java/Spring Boot 웹 개발 · Product Engineering 지향</div><div class="repo">github.com/prgrms-be-devcourse/NBE6-8-2-Team01</div></div></section>
 
-<section class="slide"><div class="chrome"><div>BOOKBOOK · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Ownership</span><h2 class="headline">서비스 기획 주도와 도서·반납·리뷰 영역을 담당했습니다</h2></div><div class="slide-body">
+<section class="slide"><div class="chrome"><div class="sec">BOOKBOOK · 5명 팀 프로젝트</div><div class="chrome-r"><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div><div class="brand"><i></i>BOOKBOOK</div></div></div>
+<div class="title-block"><h2 class="headline">BOOKBOOK은 이웃 간 도서를 공유하고 대여하는 P2P 플랫폼입니다</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr auto;gap:16px;flex:1;min-height:0">
+ <div class="grid" style="grid-template-columns:1fr 1fr;flex:none">
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">기획 의도</span><h3 class="ov-title">팀원들의 학습 목표와 책장 정리 경험을 하나의 서비스로 묶었습니다.</h3><p class="ov-desc">5명 팀원이 각각 해 보고 싶었던 관리자·게시판·채팅·배포를 담으면서, 중고 판매가 어려운 책을 이웃과 나누고 소통할 수 있는 도서 공유 커뮤니티를 제안했습니다.</p></div>
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">사용 흐름</span><div class="fnodes"><div class="fnode"><b>01</b><span>도서 등록</span><em>알라딘 검색</em></div><div class="farrow">&#8594;</div><div class="fnode core"><b>02</b><span>대여·반납</span><em>상태 전환</em></div><div class="farrow">&#8594;</div><div class="fnode"><b>03</b><span>리뷰 작성</span><em>대여 건별 기록</em></div></div></div>
+ </div>
+ <div class="grid cols-3"><div class="team-card"><div class="card-head"><h3 style="font-size:16.5px;font-weight:600;color:var(--text-secondary)">탐색 · 인증 · 채팅</h3><span class="badge badge--neutral">팀원 담당</span></div><ul class="plist"><li class="muted"><b>인증·보안</b><span>OAuth2·JWT 기반 로그인 및 회원 인증</span></li><li class="muted"><b>도서 정보·채팅</b><span>알라딘·Google Vision API 등록, WebSocket·STOMP 채팅</span></li></ul></div><div class="card tight is-own"><div class="card-head"><h3 style="font-size:16.5px;font-weight:700;color:var(--text-primary)">도서 · 대여 목록</h3><span class="badge badge--own">담당</span></div><ul class="plist"><li><b>등록한 도서 목록</b><span>사용자가 등록한 대여 가능 도서(LendList) 조회</span></li><li><b>빌린 도서 목록</b><span>진행·종료 대여 내역(RentList) 조회</span></li><li><b>찜한 도서 목록</b><span>관심 도서 저장 및 목록 조회 API</span></li></ul></div><div class="card tight is-own"><div class="card-head"><h3 style="font-size:16.5px;font-weight:700;color:var(--text-primary)">반납 · 리뷰 · Kotlin 전환</h3><span class="badge badge--own">담당</span></div><ul class="plist"><li><b>반납 상태 정합성</b><span>진행 중(<code>APPROVED</code>) 대여 기록만 마감 처리</span></li><li><b>대여 건별 리뷰</b><span>완료된 대여 기록 단위 리뷰 작성 연동</span></li><li><b>Java→Kotlin 전환</b><span>AI 보조로 전환하며 언어 간 스펙 차이 확인</span></li></ul></div></div>
+ <div class="summary"><strong>대상</strong> 지역 이웃 간 도서 공유 사용자 &nbsp;·&nbsp; <strong>과정</strong> 5명 팀 프로젝트(2차 Java 구현 · 3차 Kotlin 전환)</div>
+</div>
+</div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">02 / 08</div></div></section>
+
+<section class="slide"><div class="chrome"><div>BOOKBOOK · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Ownership</span><h2 class="headline">서비스 기획과 도서·반납·리뷰 영역을 담당했습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:54fr 46fr">
  <div class="card card--core is-own"><div class="card-head"><h3>담당 범위</h3><span class="badge badge--outline">담당</span></div>
   <div class="tree">
-   <div class="tree-node"><h4>서비스 기획 주도</h4><p>팀 아이디어 부재 시 중고서적 경험을 바탕으로 P2P 대여 서비스 제안 및 기획 주도</p></div>
+   <div class="tree-node"><h4>서비스 기획</h4><p>중고서적 경험을 바탕으로 P2P 대여 서비스 컨셉 제안 및 화면 흐름 정리</p></div>
    <div class="tree-node"><h4>도서 목록 API</h4><p>등록한 도서(LendList), 빌린 도서(RentList), 찜한 도서 목록 조회</p></div>
    <div class="tree-node"><h4>반납 및 리뷰 API</h4><p>도서 반납 처리, 진행 중 대여 기록 필터링 및 대여 건별 독립 리뷰</p></div>
    <div class="tree-node"><h4>AI 기반 Kotlin 전환</h4><p>1차 Java 구현 후 2차 과제로 AI 도구를 활용해 Kotlin 1.9.25로 전환</p></div>
   </div>
-  <div class="inset" style="margin-top:auto">핵심 성과: <strong>서비스 기획 주도 · 반납 정합성 해결 · Kotlin 전환</strong></div></div>
+  <div class="inset" style="margin-top:auto">핵심 성과: <strong>서비스 기획 · 반납 정합성 개선 · Kotlin 전환</strong></div></div>
  <div class="stack" style="grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0">
   <div class="media"><div class="media-head"><span class="badge badge--neutral">BOOKBOOK 홈</span><span class="cap">실제 구현 서비스 메인 화면</span></div>
    <div class="frame"><img src="assets/bookbook_home.png" alt="BOOKBOOK 메인 홈 화면 UI"></div></div>
@@ -214,7 +272,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
    </div>
   </div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">02 / 07</div></div></section>
+</div></div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">03 / 08</div></div></section>
 
 <section class="slide"><div class="chrome"><div>BOOKBOOK · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Data Model &amp; Domain</span><h2 class="headline">도서 게시글과 대여 기록의 관계를 ERD로 설계했습니다</h2></div><div class="slide-body">
 <div class="grid split-55">
@@ -225,7 +283,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   <div class="card is-own"><h3 class="as-h4">찜한 도서 목록</h3><p class="compact">관심 도서 북마크를 관리하고, 대여 요청 전후 상태 변화와 함께 목록에 반영합니다.</p></div>
   <div class="card is-own"><h3 class="as-h4">대여 건별 리뷰 연계</h3><p class="compact">반납이 완료된 대여 기록을 기준으로 리뷰 작성 가능 여부를 판별해 대여 건별 독립 리뷰를 남깁니다.</p></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">03 / 07</div></div></section>
+</div></div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">04 / 08</div></div></section>
 
 <section class="slide"><div class="chrome"><div>BOOKBOOK · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">UI Showcase</span><h2 class="headline">마이페이지에서 등록 도서와 대여 도서를 분리해 보여 줍니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -235,7 +293,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   <div class="frame"><img src="assets/borrowed_books.png" alt="빌린 도서 목록 화면"></div></div>
 </div>
 <div class="summary">대여 신청 → 일대일 채팅 협의 → 대여 승인(<code>APPROVED</code>) → <strong>도서 반납(<code>FINISHED</code>)</strong> → <strong>리뷰 작성</strong> 흐름을 화면과 연동했습니다.</div>
-</div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">04 / 07</div></div></section>
+</div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">05 / 08</div></div></section>
 
 <section class="slide"><div class="chrome"><div>BOOKBOOK · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Troubleshooting</span><h2 class="headline">다중 대여 기록 조회 오류를 재현해 반납 상태 정합성을 맞췄습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:45fr 55fr">
@@ -253,7 +311,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   </div>
   <div class="result"><b>결과</b>다중 대여 기록 조회 오류를 해소하고 대여 건별 리뷰 작성을 지원했습니다.</div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">05 / 07</div></div></section>
+</div></div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">06 / 08</div></div></section>
 
 <section class="slide"><div class="chrome"><div>BOOKBOOK · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Kotlin &amp; Next Step</span><h2 class="headline">AI 도구로 Kotlin 전환을 수행하고 재대여 확장 과제를 정리했습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:48fr 52fr">
@@ -268,23 +326,25 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">위치 기반과 추천 확장</h3><p class="compact" style="margin-top:4px">시·군·구 선택 방식에서 현재 위치 기반 탐색과 AI 도서 추천을 도입하는 방안을 검토합니다.</p></div></div></div>
   <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><h3 class="as-h4">배포와 통합 테스트</h3><p class="compact" style="margin-top:4px">발표 당시 미완료였던 배포 환경을 구성하고 반납 상태 전이 단위 테스트를 보강할 계획입니다.</p></div></div></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">06 / 07</div></div></section>
+</div></div><div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div class="pg">07 / 08</div></div></section>
 
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 04 / 08 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="brand"><i></i>BOOKBOOK</div></div>
+<div class="chrome"><div>Thank you · MEOHIN</div><div class="brand"><i></i>BOOKBOOK</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">문제 기획부터 상태 정합성 해결까지,<br><em>AI 활용 Kotlin 전환</em>을 경험한 BOOKBOOK</h2>
- <p class="lead" style="margin-top:18px;max-width:860px">팀 저장소와 시연 영상, 다른 프로젝트 상세 덱을 아래 링크에서 확인할 수 있습니다.</p>
- <div class="cta-row"><a class="cta cta--primary" href="https://github.com/prgrms-be-devcourse/NBE6-8-2-Team01">GitHub 저장소 ↗</a><a class="cta cta--ghost" href="https://youtu.be/RmcSjd8bRjQ">사용자 시연 ↗</a><a class="cta cta--ghost" href="https://youtu.be/pEM2h-0EZSA">관리자 시연 ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
- <div class="deck-nav">
-  <a href="../00_종합_포트폴리오/index.html"><b>00</b><span>종합 포트폴리오</span><em>백엔드 · 제품 실행 · AI 요약</em></a>
-  <a href="../01_SSOUL/index.html"><b>01</b><span>SSOUL</span><em>팀 API · 커서 조회 · S3 추적</em></a>
-  <a href="../03_Threads_자동화도구/index.html"><b>03</b><span>Threads 자동화 도구</span><em>기획 · AI 초안 · 검증 · 제품화</em></a>
-  <a class="cur" href="../04_BOOKBOOK/index.html"><b>04</b><span>BOOKBOOK</span><em>기획 주도 · 반납 정합성 · Kotlin</em></a>
+ <h1 class="outro" style="margin-top:0;font-size:32px">이웃 간 P2P 도서 공유 플랫폼<br><em>반납 상태 정합성을 개선하고, Java에서 Kotlin으로 전환하며 언어 차이를 학습한 프로젝트입니다.</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">중고서적 거래 경험을 바탕으로 서비스 흐름을 제안하고 등록·대여·찜 목록, 반납·리뷰 API를 구현했습니다. 동일 게시글 재대여 오류를 재현한 뒤 반납 시 진행 중(<code>APPROVED</code>) 대여 기록만 마감하도록 수정했고, 2차 과제에서는 AI를 보조 도구로 활용해 Java 코드를 Kotlin으로 전환하며 언어 간 스펙 차이로 생긴 수정 사항을 확인했습니다.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="https://github.com/prgrms-be-devcourse/NBE6-8-2-Team01" target="_blank" rel="noopener">GitHub 저장소 ↗</a><a class="cta cta--ghost" href="https://youtu.be/RmcSjd8bRjQ" target="_blank" rel="noopener">사용자 시연 ↗</a><a class="cta cta--ghost" href="https://youtu.be/pEM2h-0EZSA" target="_blank" rel="noopener">관리자 시연 ↗</a></div>
+  <p class="outro-contact">연락처 <a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>이 프로젝트에서 확인한 것</b></div>
+  <div class="brief"><div><b>서비스 기획</b><span>중고서적 경험 기반 P2P 도서 대여 컨셉 제안</span></div><div><b>도메인 API</b><span>등록·대여·찜 목록 조회 및 반납·리뷰 처리</span></div><div><b>상태 정합성</b><span>진행 중(<code>APPROVED</code>) 기록만 <code>FINISHED</code> 전환</span></div><div><b>언어 전환</b><span>AI 보조로 Java→Kotlin 전환, 언어 간 스펙 차이 확인</span></div></div>
+ </div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div></div></div></section>
+<div class="footer"><div>홍민애 포트폴리오 · BOOKBOOK</div><div><a href="../00_종합_포트폴리오/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">종합 포트폴리오 ↗</a> · <a href="../../index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">웹 이력서 ↗</a></div></div></section>
 </main>
 </body>
 </html>

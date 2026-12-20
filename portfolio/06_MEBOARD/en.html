@@ -132,29 +132,49 @@ h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;lette
 .cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
 .cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
-.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
-.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
-.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;padding:0;gap:0;display:block}
   .slide{break-after:page;page-break-after:always}
 }
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
+.cover-sub{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:var(--text-primary);margin-top:12px;word-break:keep-all}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:center;margin-top:24px}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:18px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.outro-spec .brief span{font-size:14.5px}
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+/* /impeccable-outro-polish */
 </style>
 </head>
 <body>
 <main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 06 / 08 · Solo Study</div><div class="brand"><i></i>MEBOARD</div></div>
+<div class="chrome"><div>Portfolio · Solo Project</div><div class="brand"><i></i>MEBOARD</div></div>
 <div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
  <div>
   <span class="kicker">CRUD Practice Sprint · Jan – Mar 2025</span>
-  <h1 class="cover-title">Scoped goal setting and 19-day<br><em>personal board</em> MEBOARD</h1>
-  <p class="lead" style="margin-top:18px">A solo practice board implementing registration, authentication, post/comment CRUD, and MyPage user activity history. Built as a short CRUD exercise.</p>
+  <h1 class="cover-title"><em>MEBOARD</em></h1>
+  <p class="cover-sub">19-Day CRUD Practice with JPA Relations &amp; Spring Security Auth</p>
+  <p class="lead" style="margin-top:18px">Set a personal time-boxed challenge to see how quickly a core CRUD board could be completed—implementing auth, post/comment CRUD, search, and MyPage activity history across 19 working days (57 hours).</p>
   <div class="pills" style="margin-top:22px"><span class="pill dot">Java</span><span class="pill dot">Spring Boot</span><span class="pill dot">Spring Data JPA</span><span class="pill dot">Spring Security</span><span class="pill dot">MySQL</span><span class="pill dot">Thymeleaf</span></div>
  </div>
  <div class="spec">
@@ -173,9 +193,9 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   </div>
  </div>
 </div>
-<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="repo">github.com/MEOHIN/meboard</div></div></section>
+<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot Web Dev · Product Engineering Oriented</div><div class="repo">github.com/MEOHIN/meboard</div></div></section>
 
-<section class="slide"><div class="chrome"><div>MEBOARD · Solo Project</div><div class="brand"><i></i>MEBOARD</div></div><div class="title-block"><span class="kicker">Project Overview</span><h2 class="headline">Prioritized essential features across a 19-day incremental build</h2></div><div class="slide-body">
+<section class="slide"><div class="chrome"><div>MEBOARD · Solo Project</div><div class="brand"><i></i>MEBOARD</div></div><div class="title-block"><span class="kicker">Project Overview</span><h2 class="headline">Completed a core CRUD board through a 19-day time-boxed challenge</h2></div><div class="slide-body">
 <div class="span-bar">Solo Delivery · ~3 Hours/Day · 19 Days (57 Hours Total)</div>
 <div class="grid cols-4">
  <div class="card card--core card--hl"><div class="card-head"><h3 class="as-h4">Scoping</h3><span class="badge badge--solid">01</span></div>
@@ -187,7 +207,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  <div class="card"><div class="card-head"><h3 class="as-h4">Wrap-Up</h3><span class="badge badge--neutral">04</span></div>
   <p class="body" style="margin-top:10px">Logged next steps for REST API separation and OAuth before joining Devcourse team projects.</p><div class="inset" style="margin-top:auto">Next: <strong>REST API · OAuth</strong></div></div>
 </div>
-<div class="summary">Classification: <strong>CRUD Practice Solo Project</strong></div>
+<div class="summary">Goal: <strong>Time-boxed CRUD completion challenge (19 days · 57 hours)</strong></div>
 </div><div class="footer"><div>MEOHIN Portfolio · MEBOARD</div><div class="pg">02 / 06</div></div></section>
 
 <section class="slide"><div class="chrome"><div>MEBOARD · Solo Project</div><div class="brand"><i></i>MEBOARD</div></div><div class="title-block"><span class="kicker">UI Showcase</span><h2 class="headline">Board list search UI and MyPage activity history views</h2></div><div class="slide-body">
@@ -227,20 +247,22 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
 </div></div><div class="footer"><div>MEOHIN Portfolio · MEBOARD</div><div class="pg">05 / 06</div></div></section>
 
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 06 / 08 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>MEBOARD</div></div>
+<div class="chrome"><div>Thank you · MEOHIN</div><div class="brand"><i></i>MEBOARD</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">19-day CRUD sprint and JPA mapping<br><em>personal board</em> MEBOARD</h2>
- <p class="lead" style="margin-top:18px;max-width:860px">Explore the source repository and other project portfolios below.</p>
- <div class="cta-row"><a class="cta cta--primary" href="https://github.com/MEOHIN/meboard">GitHub Repo ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/meohin">Tech Blog ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
- <div class="deck-nav">
-  <a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Summary Portfolio</span><em>Backend · Delivery · AI</em></a>
-  <a href="../02_TimeTrainer/en.html"><b>02</b><span>TimeTrainer</span><em>1:N Schema · SQL · AWS</em></a>
-  <a class="cur" href="../06_MEBOARD/en.html"><b>06</b><span>MEBOARD</span><em>19-Day CRUD · JPA</em></a>
-  <a href="../07_SBB/en.html"><b>07</b><span>SBB</span><em>Spring Intro · H2/PG</em></a>
+ <h1 class="outro" style="margin-top:0;font-size:28px">Short CRUD challenge to test hands-on coding skills<br><em>Coded core board CRUD, auth, and JPA mapping<br>in 57 hours without AI tools</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">Built signup/login, post and comment CRUD, search/filter, and MyPage activity history across 19 working days (57 hours total). Practiced breaking features into priorities and delivering inside a short schedule.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="https://github.com/MEOHIN/meboard" target="_blank" rel="noopener">GitHub Repo ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/meohin" target="_blank" rel="noopener">Tech Blog ↗</a></div>
+  <p class="outro-contact">Contact <a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>Verified Outcomes</b></div>
+  <div class="brief"><div><b>Effort</b><span>2025.01 ~ 03 · 19 active days (57 hours)</span></div><div><b>Features</b><span>Auth, post/comment CRUD, search &amp; activity logs</span></div><div><b>Data</b><span>JPA entity relationships with MySQL</span></div><div><b>Security</b><span>Spring Security login and profile updates</span></div></div>
+ </div>
  </div>
 </div>
-<div class="footer"><div>MEOHIN Portfolio · MEBOARD</div><div><a href="./index.html" style="border-bottom:1px solid var(--border-core)">한국어 버전</a></div></div></section>
+<div class="footer"><div>Minae Hong Portfolio · MEBOARD</div><div><a href="../00_종합_포트폴리오/en.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Summary Deck ↗</a> · <a href="../../en/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Web Resume ↗</a></div></div></section>
 </main>
 </body>
 </html>

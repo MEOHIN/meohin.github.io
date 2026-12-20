@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280">
-<title>종합 포트폴리오 — Java/Spring Boot &amp; AI 기반 Product Engineer | MEOHIN</title>
-<meta name="description" content="Java/Spring Boot 백엔드 설계·상태 정합성·AWS 운영과 AI 기반 제품 프로토타이핑 역량을 13장 요약으로 정리한 MEOHIN(홍민애) 종합 포트폴리오입니다.">
+<title>종합 포트폴리오 — Java/Spring Boot 웹 개발 · Product Engineering 지향 | MEOHIN</title>
+<meta name="description" content="Java/Spring Boot 백엔드 개발, 데이터 설계, AWS 배포와 AI 도구 활용 경험을 13장 요약으로 정리한 MEOHIN(홍민애) 종합 포트폴리오입니다.">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -15,15 +15,15 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="MEOHIN">
-<meta property="og:title" content="종합 포트폴리오 — Java/Spring Boot &amp; AI 기반 Product Engineer | MEOHIN">
-<meta property="og:description" content="Java/Spring Boot 백엔드 설계·상태 정합성·AWS 운영과 AI 기반 제품 프로토타이핑 역량을 13장 요약으로 정리한 MEOHIN(홍민애) 종합 포트폴리오입니다.">
+<meta property="og:title" content="종합 포트폴리오 — Java/Spring Boot 웹 개발 · Product Engineering 지향 | MEOHIN">
+<meta property="og:description" content="Java/Spring Boot 백엔드 개발, 데이터 설계, AWS 배포와 AI 도구 활용 경험을 13장 요약으로 정리한 MEOHIN(홍민애) 종합 포트폴리오입니다.">
 <meta property="og:url" content="https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/">
 <meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="종합 포트폴리오 — Java/Spring Boot &amp; AI 기반 Product Engineer | MEOHIN">
-<meta name="twitter:description" content="Java/Spring Boot 백엔드 설계·상태 정합성·AWS 운영과 AI 기반 제품 프로토타이핑 역량을 13장 요약으로 정리한 MEOHIN(홍민애) 종합 포트폴리오입니다.">
+<meta name="twitter:title" content="종합 포트폴리오 — Java/Spring Boot 웹 개발 · Product Engineering 지향 | MEOHIN">
+<meta name="twitter:description" content="Java/Spring Boot 백엔드 개발, 데이터 설계, AWS 배포와 AI 도구 활용 경험을 13장 요약으로 정리한 MEOHIN(홍민애) 종합 포트폴리오입니다.">
 <meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
@@ -197,22 +197,48 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
 }
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
 @media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
+h1.outro{font-weight:900;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h1.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:32px;align-items:center;margin-top:16px}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:16px}
+.outro-contact{margin-top:12px;font-size:14.5px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.outro-spec .brief span{font-size:14.5px}
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+/* /impeccable-outro-polish */
 </style>
 </head>
 <body>
 <main>
 <!-- Slide 1: Cover -->
 <section class="slide slide--hero">
-<div class="chrome"><div>종합 포트폴리오 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="brand"><i></i>홍민애</div></div>
+<div class="chrome"><div>종합 포트폴리오 · Java/Spring Boot 웹 개발 · Product Engineering 지향</div><div class="brand"><i></i>홍민애</div></div>
 <div style="flex:1;display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:center;margin-top:12px">
  <div>
-  <span class="kicker">Backend Engineering · Product Ownership · AI Execution</span>
-  <h1 class="cover-title">Java/Spring Boot 백엔드 기반 위에서<br><em>제품 문제를 실제로</em> 해결합니다</h1>
-  <p class="lead" style="margin-top:18px">요구사항 정의와 데이터 모델링, API와 상태 정합성 구현, 배포와 트러블슈팅, AI 코딩 도구 기반 프로토타이핑을 하나로 연결하는 개발자입니다.</p>
-  <div class="pills" style="margin-top:22px"><span class="pill dot">Java 21</span><span class="pill dot">Spring Boot</span><span class="pill dot">JPA · SQL</span><span class="pill dot">MySQL · PostgreSQL</span><span class="pill dot">AWS Lightsail · S3</span><span class="pill dot">Python · FastAPI</span><span class="pill dot">Claude Code</span></div>
+  <span class="kicker">Java / Spring Boot · Web Development · AI Workflow</span>
+  <h1 class="cover-title">기획과 백엔드 구현, AI 활용을 이어 온<br><em>프로젝트 요약</em></h1>
+  <p class="lead" style="margin-top:18px">변화하는 개발 환경에 맞춰 서비스 기획과 외주 협업에서 백엔드 구현, 배포, AI 도구 활용까지 확장해 온 프로젝트들을 정리했습니다.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Java</span><span class="pill dot">Spring Boot</span><span class="pill dot">JPA · SQL</span><span class="pill dot">MySQL · PostgreSQL</span><span class="pill dot">AWS Lightsail · S3</span><span class="pill dot">Python · FastAPI</span><span class="pill dot">Claude Code</span></div>
  </div>
  <div class="spec">
-  <div class="spec-head"><b>홍민애 · Backend / Product Engineer</b><span class="badge badge--gold">SQLD · 2026.12</span></div>
+  <div class="spec-head"><b>홍민애 · Java/Spring Boot 웹 개발</b><span class="badge badge--gold">SQLD · 2026.12</span></div>
   <dl class="meta">
    <div><dt>개인 배포 커밋</dt><dd>649개 (TimeTrainer)</dd></div>
    <div><dt>기술 블로그</dt><dd>492건 (에러 61건)</dd></div>
@@ -226,6 +252,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
    <div><b>AI 활용</b><span>기획과 설계 기준 확정 후 AI 코딩 도구로 구현·검증</span></div>
   </div>
  </div>
+
 </div>
 <div class="footer"><div>홍민애 포트폴리오 · 종합 요약 덱</div><div class="repo">github.com/meohin · blog.naver.com/meohin</div></div></section>
 
@@ -330,7 +357,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  <div class="stack" style="grid-template-rows:repeat(3,1fr)">
   <div class="card card--core"><h3 class="as-h4">예상 vs 실제 시간 · 1초 타이머</h3><p class="compact">일시정지 누적 시간을 빼고 실제 작업 시간만 계산합니다. 브라우저는 1초 단위로 갱신하고 주기적으로 서버와 동기화합니다.</p></div>
   <div class="card"><h3 class="as-h4"><code>MySQLAuthenticationProvider</code></h3><p class="compact">MySQL 회원 데이터를 조회해 비밀번호를 검증하도록 <code>AuthenticationProvider</code>를 구현해 Spring Security 인증을 연동했습니다.</p></div>
-  <div class="card"><h3 class="as-h4">Lightsail 배포와 서버 자원 회고</h3><p class="compact">2024.02.22 Nginx·SSL로 배포했으나 1인 접속만으로 CPU 고점이 지속돼 무료 티어 여건상 운영을 종료하고 쿼리·사양 점검 과제를 남겼습니다.</p></div>
+  <div class="card"><h3 class="as-h4">Lightsail 배포와 서버 자원 회고</h3><p class="compact">2024.02.22 AWS Lightsail에 Nginx와 SSL 인증서를 적용해 배포했으며, 개발 과정의 시행착오와 리팩토링 199건을 블로그에 정리했습니다.</p></div>
  </div>
 </div></div><div class="footer"><div>홍민애 포트폴리오 · 상세: 02_TimeTrainer</div><div class="pg">06 / 13</div></div></section>
 
@@ -365,7 +392,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
 </div></div><div class="footer"><div>홍민애 포트폴리오 · 상세: 03_Threads_자동화도구</div><div class="pg">08 / 13</div></div></section>
 
 <!-- Slide 9: BOOKBOOK & Grids & Circles -->
-<section class="slide"><div class="chrome"><div>Project 04 &amp; 05 · 데브코스 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Team Projects · BOOKBOOK &amp; Grids</span><h2 class="headline">기획 주도와 상태 정합성 해결, AI 활용 협업을 수행했습니다</h2></div><div class="slide-body">
+<section class="slide"><div class="chrome"><div>Project 04 &amp; 05 · 데브코스 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Team Projects · BOOKBOOK &amp; Grids</span><h2 class="headline">서비스 기획과 상태 정합성 개선, AI 활용 협업을 수행했습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:46fr 54fr">
  <div class="stack" style="grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;min-height:0">
   <div class="media"><div class="media-head"><span class="badge badge--neutral">BOOKBOOK ERD</span><span class="cap">도서 대여와 상태 분리</span></div>
@@ -375,7 +402,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  </div>
  <div class="stack" style="grid-template-rows:1.18fr 1fr">
   <div class="card card--core is-own"><div class="card-head"><h3>BOOKBOOK (P2P 도서 대여 · 5인 팀)</h3><span class="badge badge--outline">담당</span></div>
-   <p class="compact">중고서적 경험을 바탕으로 서비스 기획을 주도하고, 등록·대여·찜 목록과 반납·리뷰 API를 구현했습니다. 동일 게시글 재대여 오류를 재현한 뒤 진행 중(<code>APPROVED</code>) 대여 기록만 조회해 <code>FINISHED</code>로 전환하도록 개선했으며, 2차 과제로 AI 도구를 활용해 Java 코드를 Kotlin으로 전환했습니다.</p>
+   <p class="compact">중고서적 경험을 바탕으로 서비스 기획을 제안해 참여하고, 등록·대여·찜 목록과 반납·리뷰 API를 구현했습니다. 동일 게시글 재대여 오류를 재현한 뒤 진행 중(<code>APPROVED</code>) 대여 기록만 조회해 <code>FINISHED</code>로 전환하도록 개선했으며, 2차 과제로 AI 도구를 활용해 Java 코드를 Kotlin으로 전환했습니다.</p>
    <div class="inset" style="margin-top:auto">확인 범위: <strong>다중 대여 건별 독립 리뷰 지원</strong> (기존 글 <code>AVAILABLE</code> 복귀는 미구현)</div></div>
   <div class="card is-own"><div class="card-head"><h3>Grids &amp; Circles (카페 주문 · 5인 팀)</h3><span class="badge badge--outline">담당</span></div>
    <p class="compact">Claude를 활용해 Next.js 기반 메뉴·주문·매출 화면과 API 연동을 구현했고, 메뉴 이미지 업로드에 필요한 Spring Boot 컨트롤러·설정·이미지 필드 처리도 일부 수정했습니다. (인증·OpenAPI·<code>@Scheduled</code>는 팀 백엔드 구성)</p></div>
@@ -387,7 +414,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
 <div class="grid cols-2">
  <div class="card card--core">
   <div class="card-head"><h3>마이브레인즈 (리딩퍼센트)</h3><span class="badge badge--gold">2020.06 ~ 2021.01</span></div>
-  <p class="body" style="margin-top:10px">개발팀 주임이자 공동 창업 멤버로 2020년 예비창업패키지 선정 후 AI 영어 학습 앱 기획부터 출시까지 이끌었습니다.</p>
+  <p class="body" style="margin-top:10px">개발팀 주임이자 공동 창업 멤버로 2020년 예비창업패키지 선정 후 AI 영어 학습 앱 기획과 외주 일정 관리, 검수를 거쳐 스토어에 출시했습니다.</p>
   <div class="steps">
    <div data-n="1">요구사항명세서와 Figma 화면 문구 작성, Python·Selenium 크롤러 코드 4건 작성.</div>
    <div data-n="2">디자인(1,100만 원)·앱/관리자(3,500만 원) 외주 협업 중 재작업 위기를 WBS와 주간 회의·문서화로 일정에 맞춰 인계.</div>
@@ -442,7 +469,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  <a class="deck-card core" href="../01_SSOUL/index.html"><div><div class="d-num">01 · PLUM &amp; ROSEGOLD</div><h3 class="as-h4">SSOUL</h3><p>8인 팀 AI 칵테일 추천. MyBar 재저장, 커서 목록, S3 리전 누락 추적 및 공유.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
  <a class="deck-card core" href="../02_TimeTrainer/index.html"><div><div class="d-num">02 · COBALT &amp; AMBER</div><h3 class="as-h4">TimeTrainer</h3><p>개인 서비스 649커밋. 1:N 모델링, 네이티브 SQL, Security 인증, Lightsail 배포.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
  <a class="deck-card core" href="../03_Threads_자동화도구/index.html"><div><div class="d-num">03 · TEAL &amp; COPPER</div><h3 class="as-h4">Threads 자동화 도구</h3><p>AI Product Engineer 실증. 기획·설계 기준 vs Claude Code 구현, pytest 262개.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
- <a class="deck-card" href="../04_BOOKBOOK/index.html"><div><div class="d-num">04 · TERRACOTTA &amp; SAGE</div><h3 class="as-h4">BOOKBOOK</h3><p>5인 팀 도서 대여. 기획 주도, 반납 상태 정합성 해결, AI 활용 Kotlin 전환.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
+ <a class="deck-card" href="../04_BOOKBOOK/index.html"><div><div class="d-num">04 · TERRACOTTA &amp; SAGE</div><h3 class="as-h4">BOOKBOOK</h3><p>5인 팀 도서 대여. 서비스 기획, 반납 상태 정합성 개선, AI 활용 Kotlin 전환.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
  <a class="deck-card" href="../05_Grids_and_Circles/index.html"><div><div class="d-num">05 · INDIGO &amp; CORAL</div><h3 class="as-h4">Grids &amp; Circles</h3><p>5인 팀 카페 주문. Claude 활용 Next.js UI·API 연동, 이미지 업로드 BE 수정.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
  <a class="deck-card" href="../06_MEBOARD/index.html"><div><div class="d-num">06 · GRAPHITE &amp; LIME</div><h3 class="as-h4">MEBOARD</h3><p>개인 게시판. 빠른 CRUD 연습, JPA 연관관계 및 Security 회원 관리.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
  <a class="deck-card" href="../07_SBB/index.html"><div><div class="d-num">07 · EMERALD &amp; MINT</div><h3 class="as-h4">SBB (SpringBootBoard)</h3><p>Spring 입문 게시판. H2/PostgreSQL 환경 분리, BCrypt, Lightsail·Nginx 배포.</p></div><div class="d-link">상세 덱 열기 ↗</div></a>
@@ -451,23 +478,22 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
 
 <!-- Slide 13: Outro -->
 <section class="slide slide--hero">
-<div class="chrome"><div>종합 포트폴리오 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="brand"><i></i>홍민애</div></div>
+<div class="chrome"><div>Thank you · 종합 포트폴리오</div><div class="brand"><i></i>홍민애</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">견고한 Java/Spring 백엔드 위에서<br><em>제품의 문제 해결</em>을 운영까지 연결합니다</h2>
- <p class="lead" style="margin-top:18px;max-width:860px">코드 저장소와 기술 기록, 상세 포트폴리오 및 연락처를 통해 바로 확인하실 수 있습니다.</p>
- <dl class="contact">
-  <dt>EMAIL</dt><dd><a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></dd>
-  <dt>GITHUB</dt><dd><a href="https://github.com/meohin">https://github.com/meohin</a></dd>
-  <dt>BLOG</dt><dd><a href="https://blog.naver.com/meohin">https://blog.naver.com/meohin (개발·CS 기록 492건)</a></dd>
- </dl>
- <div class="cta-row">
-  <a class="cta cta--primary" href="../01_SSOUL/index.html">01 SSOUL 상세 ↗</a>
-  <a class="cta cta--ghost" href="../02_TimeTrainer/index.html">02 TimeTrainer 상세 ↗</a>
-  <a class="cta cta--ghost" href="../03_Threads_자동화도구/index.html">03 Threads 자동화 도구 상세 ↗</a>
+ <h1 class="outro" style="margin-top:0;font-size:31px">시대 변화에 맞춰 배우고 만들며 검증해 나가고 있습니다.<br><em>AI가 소프트웨어를 만드는 시대에<br>프로덕트 엔지니어를 지향하는 개발자 홍민애입니다.</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">서비스 기획과 외주 협업에서 출발해 Java·Spring Boot 백엔드 구현과 배포, AI 도구 활용까지 경험 범위를 넓혀 왔습니다. 코드 저장소와 기술 기록, 프로젝트별 상세 덱에서 내용을 확인하실 수 있습니다.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="https://github.com/meohin" target="_blank" rel="noopener">GitHub 저장소 ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/meohin" target="_blank" rel="noopener">기술 블로그 ↗</a><a class="cta cta--ghost" href="../../index.html">웹 이력서 ↗</a></div>
+  <p class="outro-contact">연락처 <a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>이 포트폴리오의 요약</b></div>
+  <div class="brief"><div><b>백엔드</b><span>Java·Spring Boot API, 데이터 설계, 상태 정합성</span></div><div><b>협업·현장</b><span>외주 2곳 WBS 출시 관리, 198개 재고 구조화</span></div><div><b>AI 활용</b><span>기획·승인 조건 정리 후 Claude Code 구현</span></div><div><b>기록·자격</b><span>기술 블로그 492건, 테스트 262개, SQLD 합격</span></div></div>
+ </div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · 종합 요약 덱</div><div></div></div></section>
+<div class="footer"><div>홍민애 포트폴리오 · 종합 요약 덱</div><div><a href="./en.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">English Version ↗</a></div></div></section>
 </main>
 
 </body>

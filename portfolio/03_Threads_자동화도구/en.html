@@ -3,28 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280">
-<title>Threads Post Automation Tool Portfolio — Specs &amp; AI Build | MEOHIN</title>
-<meta name="description" content="Threads automation tool portfolio: local web app for sourcing, AI drafting, approval, and scheduling with 9-domain layering and 262 pytest checks.">
-<meta name="robots" content="index, follow">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="canonical" href="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/en.html">
-<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/">
-<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/en.html">
-<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="en_US">
-<meta property="og:site_name" content="MEOHIN">
-<meta property="og:title" content="Threads Post Automation Tool Portfolio — Specs &amp; AI Build | MEOHIN">
-<meta property="og:description" content="Threads automation tool portfolio: local web app for sourcing, AI drafting, approval, and scheduling with 9-domain layering and 262 pytest checks.">
-<meta property="og:url" content="https://meohin.github.io/portfolio/03_Threads_%EC%9E%90%EB%8F%99%ED%99%94%EB%8F%84%EA%B5%AC/en.html">
-<meta property="og:image" content="https://meohin.github.io/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Threads Post Automation Tool Portfolio — Specs &amp; AI Build | MEOHIN">
-<meta name="twitter:description" content="Threads automation tool portfolio: local web app for sourcing, AI drafting, approval, and scheduling with 9-domain layering and 262 pytest checks.">
-<meta name="twitter:image" content="https://meohin.github.io/assets/og-image.png">
+<title>Threads Post Automation Tool — Spec, AI Build & Verification | MEOHIN</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
@@ -32,7 +11,7 @@
   --canvas-viewport:#0a1011; --canvas-hero:#0e1516; --canvas-slide:#131d1f;
   --surface-card:#1a282b; --surface-inset:#131d1f;
   --surface-core-start:#142929; --surface-core-end:#1b3838;
-  --surface-tint:rgba(13,148,136,.16); --surface-badge-secondary:rgba(253,186,116,.12); --surface-before:#15262f;
+  --surface-tint:#16302e; --surface-badge-secondary:#2b2419; --surface-before:#15262f;
   --border-card:#263a3d; --border-subtle:#2c4144; --border-core:#2f6660; --border-badge-gold:#4a3a26;
   --accent-primary:#0f766e; --accent-primary-soft:#5eead4;
   --accent-secondary:#fdba74; --accent-tertiary:#7dd3fc; --accent-tertiary-soft:#bae6fd;
@@ -44,48 +23,45 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--canvas-viewport)}
-body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);
-  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased;word-break:normal}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--selection)}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
-code{font-family:"JetBrains Mono","Fira Code",monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+code{font-family:"JetBrains Mono","Fira Code",D2Coding,monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
 strong{color:var(--text-primary);font-weight:700}
 .slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
-  border-radius:18px;border:1px solid var(--border-card);padding:32px 56px 28px;display:flex;flex-direction:column}
+  padding:32px 56px 28px;display:flex;flex-direction:column}
 .slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
-.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
-             radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
 .slide--hero>*{position:relative}
 .chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
-  line-height:1.35;font-variant-numeric:tabular-nums}
+  line-height:1.4;font-variant-numeric:tabular-nums}
 .chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
 .chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
-.title-block{margin-top:10px}
-.kicker{display:inline-block;align-self:flex-start;width:fit-content;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
-  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core);
-  letter-spacing:.02em;text-transform:uppercase;line-height:1.35}
-.cover-title{margin-top:16px;font-size:44px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
-.cover-title em,.outro em{font-style:normal;color:var(--accent-primary-soft)}
-.outro{font-size:44px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
-h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
-.lead{font-size:17.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.legend{display:flex;gap:14px;align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .own{width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);display:inline-block}
+.legend .team{width:0;height:14px;border-left:1px dashed var(--text-muted);display:inline-block}
+.title-block{margin-top:18px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;
+  background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+h1.display{font-size:52px;font-weight:900;line-height:1.22;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h1.outro{font-size:46px;font-weight:900;line-height:1.24;letter-spacing:-.03em;text-wrap:balance;color:var(--text-hero)}
+h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;letter-spacing:-.02em;text-wrap:balance;color:var(--text-hero)}
+.lead{font-size:18px;line-height:1.65;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
 .slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column}
 .footer{margin-top:20px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-muted);
   font-variant-numeric:tabular-nums}
-.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
-.footer .repo{color:var(--text-secondary)}
-.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:22px 24px;
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;padding:24px 26px;
   display:flex;flex-direction:column;min-height:0}
 .card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);border:1px solid var(--border-core)}
 .card--hl{border:1.5px solid var(--accent-secondary)}
-.card h3{font-size:20px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
-.card h4,.card h3.as-h4{font-size:17px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
-.body{font-size:15.5px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
-.compact{font-size:14.5px;line-height:1.54;color:var(--text-secondary);text-wrap:pretty}
-.card h3+.body,.card h4+.body,.card h3+.compact,.card h4+.compact,.card h3.as-h4+.body,.card h3.as-h4+.compact{margin-top:10px}
-.badge{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:6px;line-height:1.35;white-space:nowrap}
+.card h3{font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary)}
+.card h4,.card .as-h4{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:16.5px;line-height:1.65;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
+.compact{font-size:15.5px;line-height:1.58;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
+.card h3+.body,.card h4+.body,.card .as-h4+.body,.card h3+.compact,.card h4+.compact,.card .as-h4+.compact{margin-top:10px}
+.badge{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:5px 13px;border-radius:6px;line-height:1.25;white-space:nowrap}
 .badge--solid{background:var(--accent-primary);color:var(--text-on-primary)}
 .badge--solid-t{background:var(--accent-tertiary);color:var(--text-on-tertiary)}
 .badge--outline{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
@@ -93,7 +69,7 @@ h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;lette
 .badge--neutral{background:transparent;color:var(--text-muted);border:1px solid var(--border-subtle)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.num{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:none}
 .num--1{background:var(--accent-primary);color:var(--text-on-primary)}
 .num--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
 .num--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
@@ -101,261 +77,429 @@ h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;lette
 .pill{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono","Fira Code",monospace;font-size:13px;font-weight:500;
   letter-spacing:-.01em;padding:6px 13px;border-radius:9999px;background:var(--surface-inset);border:1px solid var(--border-subtle);color:var(--text-secondary)}
 .pill.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pill.dot-gold::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-secondary)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:14.5px;line-height:1.54;color:var(--text-secondary)}
+.inset{background:var(--surface-inset);border-radius:10px;padding:11px 16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .inset strong{color:var(--accent-primary-soft)}
 .media{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;padding:10px;display:flex;flex-direction:column;min-height:0}
 .media .media-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
 .media .media-head span.cap{font-size:13px;font-weight:600;color:var(--text-muted)}
-.media .frame{flex:1;min-height:0;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border-subtle);padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.scr-pair{grid-template-columns:1fr 1fr;grid-template-rows:256px auto;gap:16px 20px}
-.scr-pair .frame img{max-width:100%;max-height:100%;object-fit:contain}
-.facts{display:grid;gap:8px;margin-top:auto;padding-top:14px}
-.facts>div{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline;background:var(--surface-inset);border-radius:10px;padding:10px 14px;font-size:14.5px;line-height:1.48;color:var(--text-secondary)}
-.facts b{font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
-.media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;border-radius:6px}
+.media .frame{flex:1;min-height:0;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media .frame.dark{background:#111}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
 .grid{display:grid;gap:20px;flex:1;min-height:0}
 .stack{display:grid;gap:16px;min-height:0}
 .stack>.card{justify-content:center}
+.split-60{grid-template-columns:1.5fr 1fr}
 .split-55{grid-template-columns:1.2fr 1fr}
+.split-50{grid-template-columns:1fr 1fr}
 .cols-3{grid-template-columns:repeat(3,1fr)}
 .cols-4{grid-template-columns:repeat(4,1fr)}
 .summary{margin-top:16px;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;
-  font-size:15px;line-height:1.55;color:var(--text-secondary)}
+  font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .summary strong{color:var(--accent-secondary)}
 .span-bar{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
 .span-bar::before,.span-bar::after{content:"";flex:1;height:1px;background:var(--border-core)}
-.before{background:var(--surface-before);border-radius:10px;padding:11px 15px;font-size:14.5px;line-height:1.52;color:var(--text-secondary)}
+.before{background:var(--surface-before);border-radius:10px;padding:12px 16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .before b{color:var(--accent-tertiary);font-weight:700;margin-right:6px}
-.result{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:14.5px;line-height:1.52;color:var(--text-secondary)}
+.steps{display:grid;gap:10px;margin-top:14px}
+.steps div{font-size:16.5px;line-height:1.6;color:var(--text-secondary);padding-left:26px;position:relative;text-wrap:pretty}
+.steps div::before{content:attr(data-n);position:absolute;left:0;top:0;color:var(--accent-primary-soft);font-weight:800}
+.result{margin-top:auto;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .result b{color:var(--accent-secondary);margin-right:6px}
+.is-own{border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.is-own>h3::before,.is-own>h4::before,.is-own>.as-h4::before,.is-own>.card-head>h3::before,.is-own>.card-head>.as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:9px;vertical-align:.15em}
+.team-col{display:grid;grid-template-rows:auto;align-content:start;gap:10px}
+.team-row{border:1px dashed var(--border-subtle);border-radius:12px;padding:12px 14px;background:transparent}
+.team-row .t{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600;color:var(--text-secondary)}
+.team-row .d{margin-top:4px;font-size:15.5px;line-height:1.5;color:var(--text-muted)}
+.role-code{height:24px;padding:0 8px;border:1px solid var(--border-subtle);border-radius:6px;font-family:"JetBrains Mono",monospace;
+  font-weight:600;font-size:13px;color:var(--text-muted);display:inline-flex;align-items:center}
+.tree{display:grid;gap:14px;margin-top:16px}
+.tree-node{background:color-mix(in srgb,var(--accent-primary-soft) 7%,transparent);border-radius:10px;padding:9px 14px}
+.tree-node h4,.tree-node .as-h4{font-size:17.5px;font-weight:700;line-height:1.38;color:var(--text-primary)}
+.tree-node p{margin-top:6px;font-size:15.5px;line-height:1.58;color:var(--text-secondary)}
 .spec{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border:1px solid var(--border-core);border-radius:18px;padding:28px}
-.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
-.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:18px}
 .spec .meta dt{font-size:13px;font-weight:700;color:var(--text-muted)}
-.spec .meta dd{margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.spec .meta dd{margin-top:4px;font-size:16.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums}
 .spec hr{border:0;border-top:1px solid var(--border-core);margin:20px 0 16px}
 .spec .brief{display:grid;gap:12px}
-.spec .brief div{font-size:15px;line-height:1.52;color:var(--text-secondary);display:grid;grid-template-columns:96px 1fr;gap:10px}
+.spec .brief div{font-size:15.5px;line-height:1.55;color:var(--text-secondary);display:grid;grid-template-columns:86px 1fr;gap:10px}
 .spec .brief b{color:var(--accent-secondary);font-size:13px;font-weight:700;padding-top:2px}
 .cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:9999px;font-size:15.5px;font-weight:700}
 .cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
-.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
-.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
-.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
-.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
-.code{font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.58;background:var(--code-bg);border:1px solid var(--border-card);
-  border-radius:12px;padding:14px 16px;color:var(--text-secondary);white-space:pre;overflow:hidden}
-.code .k{color:var(--accent-secondary)}
-.code .c{color:var(--text-muted)}
-.code .s{color:var(--text-code)}
-.code .hl{display:inline-block;width:calc(100% + 36px);margin:0 -18px;padding:4px 18px;background:var(--hl-row);
-  box-shadow:inset 2px 0 0 var(--accent-primary-soft)}
-.code-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.code-cap span{font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;padding:0;gap:0;display:block}
   .slide{break-after:page;page-break-after:always}
 }
-main{display:flex;flex-direction:column;align-items:center;gap:28px}
+/* 본문 키커/크롬 정리 및 섹션명 상단 크롬 배치 */
+.chrome .sec b{color:var(--text-secondary);font-weight:700}
+.title-block h2.headline{margin-top:0}
+.sub{margin-top:8px;font-size:16.5px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+/* 엔티티 관계도(HTML) */
+.erd{display:grid;align-items:center;gap:0;min-height:0}
+.ent{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:12px;overflow:hidden;align-self:center}
+.ent.own{border-color:var(--border-core)}
+.ent h5,.ent .as-h5{font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600;padding:9px 14px;background:var(--surface-tint);
+  color:var(--accent-primary-soft);border-bottom:1px solid var(--border-core);display:flex;justify-content:space-between;align-items:center}
+.ent h5 span,.ent .as-h5 span{font-family:Pretendard,sans-serif;font-size:13px;font-weight:600;color:var(--text-muted)}
+.ent ul{list-style:none;padding:6px 0}
+.ent li{display:flex;justify-content:space-between;gap:12px;padding:3px 14px;font-family:"JetBrains Mono",monospace;font-size:15px;line-height:1.5;color:var(--text-secondary)}
+.ent li i{font-style:normal;color:var(--text-muted)}
+.ent li.key{color:var(--text-primary)}
+.ent li.hl{background:var(--hl-row);color:var(--accent-primary-soft)}
+.rel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 6px;font-family:"JetBrains Mono",monospace;
+  font-size:13px;font-weight:600;color:var(--accent-secondary);white-space:nowrap}
+.rel::before{content:"";width:100%;min-width:36px;height:1px;background:var(--border-core)}
+.rel.v{flex-direction:row;padding:6px 0}
+.rel.v::before{width:1px;min-width:0;height:22px}
+.enum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.enum code{padding:3px 9px;border:1px solid var(--border-subtle);border-radius:6px;font-size:13.5px}
+.enum code.on{border-color:var(--border-core);color:var(--accent-primary-soft)}
+.arrow{color:var(--text-muted);font-size:15px}
+/* 코드 블록 */
+.code{font-family:"JetBrains Mono",monospace;font-size:15px;line-height:1.62;background:var(--code-bg);border:1px solid var(--border-card);
+  border-radius:12px;padding:16px 18px;color:var(--text-secondary);white-space:pre;overflow:hidden}
+.code .k{color:var(--accent-secondary)}
+.code .c{color:var(--text-muted)}
+.code .s{color:var(--text-code)}
+.code .hl{display:inline-block;width:calc(100% + 36px);margin:0 -18px;padding:0 18px;background:var(--hl-row);
+  box-shadow:inset 2px 0 0 var(--accent-primary-soft)}
+.code-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.code-cap span{font-size:13px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+/* 흐름 행 */
+.flow{display:grid;gap:10px}
+.flow-row{display:grid;grid-template-columns:150px 22px 1fr;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--surface-inset);
+  border:1px solid var(--border-subtle)}
+.flow-row .if{font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.flow-row .then{font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+/* 아웃트로 */
+.contact{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin-top:28px;font-size:16.5px}
+.contact dt{font-size:13px;font-weight:700;color:var(--text-muted);padding-top:3px}
+.contact dd{color:var(--text-primary);font-variant-numeric:tabular-nums}
+.contact dd a{border-bottom:1px solid var(--border-core);padding-bottom:1px}
+/* 덱별 테마, 표지 헤드라인, 섹션 키커, 마무리 CTA */
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 92% 6%,var(--glow-1),transparent 70%),
+  radial-gradient(560px 400px at 6% 100%,var(--glow-2),transparent 70%)}
+.title-block{margin-top:10px}
+.kicker{letter-spacing:.02em;text-transform:uppercase;line-height:1.25}
+.title-block .kicker+h2.headline{margin-top:8px}
+.footer .pg{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--text-secondary)}
+.footer .repo{color:var(--text-secondary)}
+.cover-title{margin-top:16px;font-size:46px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--text-hero);text-wrap:balance}
+.cover-title em,h1.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.spec-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spec-head b{font-size:17.5px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
+.spec .meta>div{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;padding:10px 14px}
+.spec .meta{gap:10px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cta--ghost{background:var(--surface-card)}
+body{word-break:keep-all}
+.kicker{align-self:flex-start;width:fit-content}
+.cover-title{font-size:52px}
+.cover-sub{margin-top:10px;font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary);text-wrap:balance}
+.chrome-r{display:flex;gap:22px;align-items:center}
+.badge--own{background:transparent;color:var(--accent-primary-soft);border:1px solid var(--border-core);padding:3px 10px}
+.mstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.mstrip>div{background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:9px 14px}
+.mstrip dt{font-size:13px;font-weight:700;color:var(--text-muted)}
+.mstrip dd{margin-top:3px;font-size:15.5px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.arch{display:flex;align-items:stretch;min-height:0}
+.anode{background:var(--surface-card);border:1px solid var(--border-card);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.anode.own{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.anode.team{background:transparent;border:1px dashed var(--border-subtle)}
+.anode h4,.anode .as-h4{font-size:17.5px;font-weight:700;line-height:1.38;color:var(--text-primary);margin-bottom:3px}
+.anode.own h4::before,.anode.own .as-h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-primary-soft);margin-right:8px;vertical-align:.15em}
+.anode.team h4,.anode.team .as-h4{font-size:16px;font-weight:600;color:var(--text-secondary)}
+.anode p{font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+.anode.team p{color:var(--text-muted)}
+.anode p.dim{font-size:13px;font-weight:700;color:var(--text-muted);margin-top:3px}
+.dl2{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15.5px;line-height:1.5}
+.dl2 dt{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--text-code)}
+.dl2 dd{color:var(--text-secondary)}
+.aarrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;flex:none;gap:2px;
+  font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--text-muted)}
+.aarrow::after{content:"\2192";font-family:Pretendard,sans-serif;font-size:20px;line-height:1;color:var(--accent-primary-soft)}
+.agroup{border:1px dashed var(--border-subtle);border-radius:16px;padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.agroup>.cap{font-size:13px;font-weight:700;color:var(--text-muted)}
+.agroup>.arch{flex:1}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+.tbl th{text-align:left;font-size:13px;font-weight:700;color:var(--text-muted);padding:0 10px 8px;border-bottom:1px solid var(--border-subtle)}
+.tbl td{padding:9px 10px;color:var(--text-secondary);border-bottom:1px solid var(--border-card);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl.fill td{padding:14px 10px;font-size:16.5px}
+.tbl td.k{color:var(--text-primary);font-weight:700}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:center;margin-top:24px}
+.outro-grid .cta-row{flex-wrap:wrap}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact .sep{margin:0 10px;color:var(--text-muted)}
+.outro-contact a{margin-left:8px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:15px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.outro-spec .brief span{font-size:15.5px}
+.ts{display:flex;flex-direction:column;gap:14px}
+.card>.ts{flex:1;justify-content:space-evenly}
+.ts>div{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start}
+.ts b{font-size:14px;font-weight:700;line-height:1.25;padding:5px 0;text-align:center;border-radius:6px;border:1px solid var(--border-subtle);color:var(--text-muted);margin-top:2px}
+.ts b.p{color:var(--accent-tertiary-soft);border-color:color-mix(in srgb,var(--accent-tertiary) 45%,transparent);background:var(--surface-before)}
+.ts b.s{color:var(--accent-primary-soft);border-color:var(--border-core);background:var(--surface-tint)}
+.ts b.r{color:var(--accent-secondary);border-color:var(--border-badge-gold);background:var(--surface-badge-secondary)}
+.ts p{font-size:16.5px;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.ts p+p{margin-top:6px}
+.fnodes{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:stretch;margin-top:14px}
+.fnode{background:var(--surface-inset);border:1px solid var(--border-subtle);border-radius:12px;padding:10px 12px;text-align:center}
+.fnode.core{border-color:var(--border-core);background:var(--surface-tint)}
+.fnode b{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--text-muted)}
+.fnode span{display:block;margin-top:2px;font-size:16.5px;font-weight:700;color:var(--text-primary)}
+.fnode em{display:block;font-style:normal;font-size:15.5px;color:var(--text-secondary)}
+.farrow{display:flex;align-items:center;justify-content:center;color:var(--accent-primary-soft);font-size:18px}
+.plist{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.card>.plist,.team-card>.plist{flex:1;justify-content:space-evenly}
+.plist li b{display:block;font-size:16px;font-weight:700;line-height:1.4;color:var(--text-primary)}
+.plist li span{display:block;font-size:16px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty}
+.plist li.muted b{color:var(--text-secondary);font-weight:600}
+.plist li.muted span{color:var(--text-muted)}
+.bl{list-style:none;display:grid;gap:6px}
+.bl li{position:relative;padding-left:16px;font-size:15.5px;line-height:1.58;color:var(--text-secondary);text-wrap:pretty}
+.bl li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.bl.muted li{color:var(--text-muted)}
+.bl.muted li::before{background:var(--text-muted)}
+.h-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.h-row .meta-s{font-size:13px;font-weight:600;color:var(--text-muted)}
+.lnks{display:flex;flex-wrap:wrap;gap:8px}
+.lnk{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9999px;font-size:13px;font-weight:700;
+  border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
+.lnk--p{background:var(--accent-primary);color:var(--text-on-primary);border-color:var(--accent-primary)}
+.media figcaption{padding:10px 6px 2px;font-size:15.5px;line-height:1.5;color:var(--text-secondary)}
+.team-card{border:1px dashed var(--border-subtle);border-radius:18px;padding:18px 22px;background:transparent;display:flex;flex-direction:column;min-height:0}
+.team-card .foot{margin-top:auto;padding-top:10px;font-size:15.5px;line-height:1.5;color:var(--text-muted)}
+.card.tight{padding:18px 22px}
+.card-head .badge{flex:none}
+.agroup .cap code,.tbl th code,.code-cap code{font-size:13px}
+.tree.fill{flex:1;grid-template-rows:repeat(4,1fr)}
+.tree.fill .tree-node{display:flex;flex-direction:column;justify-content:center}
 
-.case h2{font-size:38px;letter-spacing:-1.4px;line-height:1.25;margin:15px 0 12px}
-.case .eyebrow{margin-top:42px;font-weight:700;color:var(--accent-primary-soft);letter-spacing:2px;font-size:15px}
-.case .desc{font-size:21px;color:var(--text-secondary);line-height:1.55;word-break:keep-all}
-.case .case-content{flex:1;display:flex;flex-direction:column;justify-content:center}
-.case .row{display:grid;grid-template-columns:66px 315px 1fr;align-items:center;border-top:1px solid var(--border-subtle);padding:18px 0;gap:8px}
-.case .row b{color:var(--accent-primary-soft);font-size:20px}
-.case strong{font-size:23px;letter-spacing:-.6px}
-.case .row span{font-size:19px;line-height:1.48;word-break:keep-all;color:var(--text-secondary)}
-.case .note{background:var(--surface-tint);border-left:4px solid var(--accent-primary-soft);padding:16px 24px;font-size:19px;line-height:1.5;word-break:keep-all}
-.case .stats{display:flex;gap:24px;margin:22px 0}
-.case .stat{flex:1;background:var(--surface-card);padding:30px;border-radius:18px;font-size:19px;line-height:1.5;color:var(--text-secondary);word-break:keep-all}
-.case .stat b{display:block;font-size:45px;line-height:1.3;color:var(--accent-primary-soft);margin:12px 0}
-.case .stat:first-child b{color:var(--accent-secondary)}
-.case .stat small{font-size:16px;font-weight:700}
 
-.case{word-break:keep-all}.case .row{padding:15px 0}.case .eyebrow{margin-top:32px}.case .case-content{gap:0}.case a{color:inherit}
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex:1;min-height:0}
+.pstep{background:var(--surface-card);border:1px solid var(--border-card);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pstep.ai{background:transparent;border:1px dashed var(--border-subtle)}
+.pstep.me{background:linear-gradient(155deg,var(--surface-core-start),var(--surface-core-end));border-color:color-mix(in srgb,var(--accent-primary-soft) 55%,transparent)}
+.pstep .n{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--text-muted)}
+.pstep h4,.pstep .as-h4{font-size:18px;font-weight:800;line-height:1.35;color:var(--text-primary)}
+.pstep p{font-size:15.5px;line-height:1.58;color:var(--text-secondary);text-wrap:pretty}
+.pstep .ev{font-size:13px;font-weight:600;color:var(--text-muted);border-top:1px solid var(--border-card);padding-top:8px}
+.pstep .ev code{font-size:13px}
+.who{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:9999px}
+.who.me{color:var(--accent-primary-soft);border:1px solid var(--border-core);background:var(--surface-tint)}
+.who.ai{color:var(--accent-secondary);border:1px solid var(--border-badge-gold);background:var(--surface-badge-secondary)}
+.tline{display:grid;grid-template-columns:repeat(7,1fr);gap:0;background:var(--surface-card);border:1px solid var(--border-card);border-radius:14px;padding:12px 10px}
+.tline>div{text-align:center;position:relative;padding:0 4px}
+.tline>div+div::before{content:"\2192";position:absolute;left:-7px;top:0;font-size:15px;color:var(--accent-primary-soft)}
+.tline b{display:block;font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600;color:var(--text-primary)}
+.tline span{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--text-secondary)}
+.tl-cap{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--text-muted)}
+.dec{display:flex;flex-direction:column;gap:10px}
+.dec .row2{display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:16.5px;line-height:1.58}
+.dec .row2 b{font-size:14px;font-weight:700;color:var(--text-muted);padding-top:2px}
+.dec .row2.to b{color:var(--accent-primary-soft)}
+.dec .row2 span{color:var(--text-secondary)}
+.dec .row2.to span{color:var(--text-primary);font-weight:600}
+.dec .eff{font-size:16px;line-height:1.55;color:var(--text-secondary);border-top:1px solid var(--border-card);padding-top:10px}
+.dec .eff strong{color:var(--accent-secondary)}
+.meta-s code{font-size:13px}
+.nw{white-space:nowrap}
+.arch .aarrow{width:46px}
+.pstep ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.pstep li{position:relative;padding-left:13px;font-size:15.5px;line-height:1.45;color:var(--text-primary);font-weight:600}
+.pstep li::before{content:"";position:absolute;left:1px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--accent-primary-soft)}
+.pstep.ai li::before{background:var(--accent-secondary)}
+.rulebox{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:10px;font-size:16px;line-height:1.55}
+.rulebox dt{font-weight:700;color:var(--accent-primary-soft)}
+.rulebox dd{color:var(--text-secondary)}
 
-@media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
+.times{font-size:19px;font-weight:700;display:flex;justify-content:space-evenly;align-items:center;width:100%;color:#143534;background:#e5f6f3;padding:16px 0}.times b{font-size:16px}
+.states{justify-content:space-between}
+.states .steps{display:flex;align-items:center;justify-content:space-between;background:var(--surface-tint);padding:20px;border-radius:12px;font-size:19px;font-weight:700}
+.states span,.states th{color:var(--accent-primary-soft)}
+.states table{width:100%;border-collapse:collapse;text-align:left;font-size:17px;color:var(--text-secondary)}
+.states td,.states th{padding:9px 6px;border-bottom:1px solid var(--border-card)}
+.media img[src$="review_queue.png"]{object-fit:cover;object-position:right bottom;transform:scale(1.32);transform-origin:right bottom}
+.media img[src$="publish_queue.png"]{object-fit:contain;height:auto}
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+.cta--primary{background:#0f766e;color:#ffffff}
+/* /impeccable-outro-polish */
 </style>
 </head>
 <body>
-<main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 03 / 08 · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div>
-<div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
+<div class="chrome"><div>Portfolio · AI-Assisted Full-Stack Development · Solo</div><div class="brand"><i></i>Threads Tool</div></div>
+<div style="flex:1;display:grid;grid-template-columns:55fr 45fr;gap:40px;align-items:center;margin-top:12px">
  <div>
-  <span class="kicker">AI Prototype · Productization · Dec 2026 – Present</span>
-  <h1 class="cover-title">From product specs to an active<br><em>Threads Post Automation</em> tool</h1>
-  <p class="lead" style="margin-top:18px">A local web app connecting source gathering, AI drafting, approval review, and scheduled publishing. Locked product specs and architecture rules upfront before prototyping with Claude Code, now in active real-world refinement.</p>
-  <div class="pills" style="margin-top:24px"><span class="pill dot">Python</span><span class="pill dot">FastAPI</span><span class="pill dot">SQLAlchemy</span><span class="pill dot">Alembic</span><span class="pill dot">SQLite</span><span class="pill dot">Claude Code</span></div>
+  <h1 class="cover-title"><em>Threads</em> Post<br>Automation Tool</h1>
+  <p class="cover-sub">Scheduled Publishing Web App Designed &amp; Verified with an AI Agent</p>
+  <p class="lead" style="margin-top:16px">Designed to connect topic collection, AI draft review, and scheduled publishing in one place. Defined re-approval and auto-halt rules, then verified Claude Code&apos;s implementation through tests and real screens.</p>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Python</span><span class="pill dot">FastAPI</span><span class="pill dot">SQLAlchemy · Alembic</span><span class="pill dot">React · TypeScript</span><span class="pill dot">APScheduler</span><span class="pill dot">Claude Code</span></div>
  </div>
  <div class="spec">
-  <div class="spec-head"><b>Spec · Verification · Minae Hong</b><span class="badge badge--gold">Built w/ Claude Code</span></div>
-  <dl class="meta">
-   <div><dt>Period</dt><dd>Dec 2026 – Present</dd></div>
-   <div><dt>Team Size</dt><dd>Solo (1 Person)</dd></div>
-   <div><dt>Commits</dt><dd>25 (Dec 9, 2026)</dd></div>
-   <div><dt>Backend Tests</dt><dd>262 Passing</dd></div>
-  </dl>
+  <div class="spec-head"><b>Full-Stack · Minae Hong</b><span class="badge badge--gold">Solo Project</span></div>
+  <dl class="meta"><div><dt>Period</dt><dd>2026.12 ~ Ongoing</dd></div><div><dt>Role</dt><dd>Planning &amp; verification</dd></div><div><dt>Coding</dt><dd>Claude Code</dd></div><div><dt>Tests</dt><dd>262 backend tests passed</dd></div></dl>
   <hr>
-  <div class="brief">
-   <div><b>Product Spec</b><span>Goals, domain hierarchy, and feature inventory docs</span></div>
-   <div><b>Design Rules</b><span>Resolved spec conflicts and scope before implementation</span></div>
-   <div><b>Current</b><span>Dogfooding on live workflows to refine UX and edge cases</span></div>
-  </div>
+  <div class="brief"><div><b>Requirements</b><span>Separated reusable generation recipes from run logs</span></div><div><b>Build</b><span>Claude Code wrote FastAPI backend &amp; React UI</span></div><div><b>Check</b><span>Found LLM connection status check bug in hands-on use</span></div></div>
  </div>
 </div>
-<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="repo">Local Web App · Dec 2026</div></div></section>
-<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">WORKFLOW</div><h2>AI drafts the post. The user decides what goes live.</h2><div class="desc">I designed a review step that feeds the reason for each edit into the next draft.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Gather material</strong><span>Use the Naver Search API to find sources and extract text from URLs.</span></div><div class="row"><b>02</b><strong>Draft</strong><span>Pass the source material and saved writing preferences to Claude CLI.</span></div><div class="row"><b>03</b><strong>Review and edit</strong><span>The user edits the draft and records the reason to guide the next draft.</span></div><div class="row"><b>04</b><strong>Approve and schedule</strong><span>Only approved posts enter the queue for scheduled requests to the Threads Graph API.</span></div></div></div><div class="note">A generated draft stays out of the publishing queue until the user approves it.</div><div class="footer"><div>MEOHIN · WORKFLOW</div><div class="pg">02 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Overview</span><h2 class="headline">Progressing across four stages from planning to production refinement</h2></div><div class="slide-body">
-<div class="span-bar">Owned Product Specs · Design Rules · Verification (Prototype Coded by Claude Code)</div>
-<div class="grid cols-4">
- <div class="card card--core card--hl"><div class="num num--1">01</div><h3 class="as-h4" style="margin-top:14px">Planning</h3><p class="body" style="font-size:15px;line-height:1.58">Authored goals, tech specs, logical hierarchy (Company, Product, Account, Recipe), and feature lists.</p><div class="inset" style="margin-top:auto">Output: <strong>Goals · Spec · Recipe Model</strong></div></div>
- <div class="card"><div class="num num--2">02</div><h3 class="as-h4" style="margin-top:14px">Design Docs</h3><p class="body" style="font-size:15px;line-height:1.58">Generated 5 AI-assisted docs (System/Software Architecture, Function Tree, IA, TDD Strategy) from specs.</p><div class="inset" style="margin-top:auto">Output: <strong>Architecture · Pre-Build Fixes</strong></div></div>
- <div class="card"><div class="num num--3">03</div><h3 class="as-h4" style="margin-top:14px">Build</h3><p class="body" style="font-size:15px;line-height:1.58">Claude Code built the FastAPI &amp; React prototype, reviewed against <code>ponytail</code>, <code>impeccable</code>, and <code>DESIGN.md</code>.</p><div class="pills" style="margin-top:auto;padding-top:10px"><span class="pill dot">ponytail</span><span class="pill dot">impeccable</span><span class="pill dot">DESIGN.md</span></div></div>
- <div class="card"><div class="num num--4">04</div><h3 class="as-h4" style="margin-top:14px">Verify &amp; Refine (Active)</h3><p class="body" style="font-size:15px;line-height:1.58">Verified passing backend tests and core flows; refining UX continuously through real daily usage.</p><div class="inset" style="margin-top:auto">Proof: <strong>262 pytest · Live UX Loop</strong></div></div>
-</div>
-<div class="summary">Pipeline: <strong>Gather Sources</strong> → <strong>Draft via Recipes</strong> → <strong>Review &amp; Approve</strong> → <strong>Scheduled Publish</strong></div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">03 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Architecture</span><h2 class="headline">Enforced clean boundaries across 9 domain layers and external adapters</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:50fr 50fr">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">System Context</span><span class="cap">Backend Process Architecture</span></div>
-  <div class="frame"><img src="assets/sys_context.png" alt="Backend diagram: FastAPI layer, 9 domains, Job Worker & Scheduler, SQLite, Keychain"></div></div>
- <div class="stack" style="grid-template-rows:repeat(3,1fr)">
-  <div class="card card--core"><h3 class="as-h4">Isolated Domain Layers</h3><p class="compact">Verified with <code>import-linter</code> rules so core domain packages never import <code>fastapi</code> or <code>sqlalchemy</code>.</p></div>
-  <div class="card"><h3 class="as-h4">Ports &amp; Adapters</h3><p class="compact">Isolated Naver Search, extraction (trafilatura with Playwright fallback), Claude CLI, and Threads Graph API behind adapters.</p></div>
-  <div class="card"><h3 class="as-h4">Local Storage &amp; Secrets</h3><p class="compact">Persists state with SQLite, SQLAlchemy, and Alembic migrations while storing Threads tokens in the OS keychain.</p></div>
- </div>
-</div></div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">04 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">FastAPI &amp; Data</span><h2 class="headline">FastAPI routers, typed domain exceptions, and 21 SQLAlchemy tables</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:55fr 45fr">
- <div class="card" style="padding:20px 22px">
-  <div class="code-cap"><span class="badge badge--outline">app/api/router.py · errors.py</span><span>Code Verified · Claude Code Build</span></div>
-  <div class="code" style="flex:1"><span class="c"># app/api/router.py — 11 domain &amp; job routers</span>
-<span class="hl"><span class="k">api_router</span> = APIRouter(prefix=<span class="s">"/api/v1"</span>)</span>
-<span class="k">for</span> module <span class="k">in</span> (dashboard, workspace, account,
-    agent, style, sourcing, generation,
-    content, publishing, settings, jobs):
-    api_router.include_router(module.router)
+<div class="footer"><div>Minae Hong · hong-minae@naver.com · github.com/meohin</div><div class="repo">meohin.github.io</div></div></section>
 
-<span class="c"># app/api/errors.py — domain exceptions to HTTP status</span>
-_STATUS = {
-<span class="hl">    NotFoundError: <span class="s">404</span>, ConflictError: <span class="s">409</span>,</span>
-    InvalidStateError: <span class="s">409</span>, ValidationError: <span class="s">422</span>,
-<span class="hl">    UpstreamError: <span class="s">502</span>,</span>
-}</div>
-  <p class="compact" style="margin-top:12px">Global handlers normalize <code>DomainError</code> and <code>RequestValidationError</code> into structured JSON payloads.</p>
+<section class="slide"><div class="chrome"><div class="sec">Threads Post Automation Tool · Solo Project</div><div class="chrome-r"><div class="brand"><i></i>Threads Tool</div></div></div>
+<div class="title-block"><span class="kicker">Overview</span><h2 class="headline">A local web app to review AI drafts and schedule Threads posts</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr auto;gap:16px;flex:1;min-height:0">
+ <div class="grid" style="grid-template-columns:1fr 1fr;flex:none">
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">Goal</span><h3 class="as-h4" style="margin-top:10px">Reduce repetitive drafting while keeping human approval before publish.</h3><p class="compact" style="margin-top:6px">Save keywords and tone settings to rerun drafts consistently; only user-approved posts enter the schedule.</p></div>
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">User Flow</span><div class="fnodes"><div class="fnode"><b>01</b><span>Collect</span><em>Keyword search</em></div><div class="farrow">&#8594;</div><div class="fnode core"><b>02</b><span>Draft</span><em>Recipe · Claude CLI</em></div><div class="farrow">&#8594;</div><div class="fnode"><b>03</b><span>Approve · Post</span><em>Queue schedule</em></div></div></div>
  </div>
- <div class="stack" style="grid-template-rows:repeat(3,1fr)">
-  <div class="card card--core"><h3 class="as-h4">FastAPI Lifespan &amp; Routers</h3><p class="compact">Manages <code>Container</code> startup/shutdown via <code>create_app()</code> <code>lifespan</code> and routes 11 modules under <code>/api/v1</code>.</p></div>
-  <div class="card"><h3 class="as-h4">SQLAlchemy · 21 Tables</h3><p class="compact">Models 21 tables including <code>recipes</code>, <code>generation_runs</code>, <code>contents</code>, <code>publish_jobs</code>, and <code>auto_publish_state</code> (migration <code>be238daac4f4</code>).</p></div>
-  <div class="card"><h3 class="as-h4">Adapters &amp; Test Isolation</h3><p class="compact">Isolated external calls like <code>ThreadsGraphClient</code> (<code>httpx</code>, 30s timeout) and ran 262 tests under <code>--allow-hosts=127.0.0.1</code>.</p></div>
- </div>
-</div></div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">05 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Planning Decisions</span><h2 class="headline">Resolved spec contradictions and over-scoping before coding</h2></div><div class="slide-body">
+ <div class="grid cols-3"><div class="card tight is-own"><div class="card-head"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--1" style="width:34px;height:34px;font-size:13px">01</div><h3 class="as-h4">Collect · Draft</h3></div><span class="badge badge--own">Pipeline</span></div><ul class="plist"><li><b>Keyword Sourcing</b><span>Naver Search API plus URL body extraction</span></li><li><b>Reusable Recipes</b><span>Save topic/style weights and batch size</span></li><li><b>AI Drafting</b><span>Generate via Claude CLI with persona rules</span></li></ul></div><div class="card tight is-own"><div class="card-head"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--2" style="width:34px;height:34px;font-size:13px">02</div><h3 class="as-h4">Review · Approve</h3></div><span class="badge badge--own">Gate</span></div><ul class="plist"><li><b>500-Char Limit</b><span>Counted by visible graphemes</span></li><li><b>Edit-Reason Feedback</b><span>Last 5 reasons (up to 20) fed into next prompt</span></li><li><b>Approval Gate</b><span>Only <code>APPROVED</code> posts enter the publish queue</span></li></ul></div><div class="card tight is-own"><div class="card-head"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--3" style="width:34px;height:34px;font-size:13px">03</div><h3 class="as-h4">Schedule · Post</h3></div><span class="badge badge--own">Retry · Stop</span></div><ul class="plist"><li><b>Tag / FIFO Queue</b><span>Publishes 1 post per slot by tag or approval order</span></li><li><b>Retry &amp; Auto-Halt</b><span>3 retries per post; pauses after 3 consecutive failures</span></li></ul></div></div>
+ <div class="summary" style="margin-top:0"><strong>Audience</strong> Single local Threads account operator &nbsp;·&nbsp; <strong>Path</strong> Requirements → AI design docs → Claude Code build → tests &amp; hands-on check</div>
+</div>
+</div><div class="footer"><div>Minae Hong Portfolio · Threads Tool</div><div class="pg">02 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads Post Automation Tool · Solo Project</div><div class="chrome-r"><div class="brand"><i></i>Threads Tool</div></div></div>
+<div class="title-block"><span class="kicker">Process</span><h2 class="headline">Split responsibilities with AI agents from spec to verification</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:1fr auto;gap:16px;flex:1;min-height:0">
+<div class="proc"><div class="pstep me"><span class="who me">Minae</span><span class="n">01</span><h3 class="as-h4">Requirements</h3><p>Drafted goals, tech specs, logical structure, and feature list.</p><ul style="flex:1;justify-content:center"><li>Workspace → product → account/recipe</li><li>Collect, draft, publish flow</li></ul><div class="ev"><code>00_기획.md</code></div></div><div class="pstep ai"><span class="who ai">AI Tool</span><span class="n">02</span><h3 class="as-h4">Design Docs</h3><p>Generated 5 architecture and planning docs from the spec.</p><ul style="flex:1;justify-content:center"><li>System &amp; SW architecture</li><li>WBS &amp; IA</li><li>TDD strategy</li></ul><div class="ev"><code>docs/planning/output/</code></div></div><div class="pstep me"><span class="who me">Minae</span><span class="n">03</span><h3 class="as-h4">Scope Lock</h3><p>Reviewed AI questions and locked MVP rules and boundaries.</p><ul style="flex:1;justify-content:center"><li>14 detail decisions</li><li>5 MVP scope trims</li></ul><div class="ev"><code>00_기획.보강.md</code></div></div><div class="pstep ai"><span class="who ai">Claude Code</span><span class="n">04</span><h3 class="as-h4">Build</h3><p>Implemented code from instructions and decision docs.</p><ul style="flex:1;justify-content:center"><li>Domain → use cases</li><li>SQLite → adapters</li><li>API → React UI</li></ul><div class="ev">FastAPI · React</div></div><div class="pstep me"><span class="who me">Minae</span><span class="n">05</span><h3 class="as-h4">Verify</h3><p>Checked automated tests, core flows, and real-use edge cases.</p><ul style="flex:1;justify-content:center"><li>262 <code>pytest</code> passed</li><li>Lint, mypy, import rules</li><li>Hands-on UX log</li></ul><div class="ev">Verified 2026.12.10</div></div></div>
+<div class="card tight"><h3 class="as-h4">Verification Example · LLM Connection Check</h3><p class="compact">Found that saving a command template marked LLM setup complete before any test call ran. Checked the dashboard rule and planned response-based verification.</p></div>
+</div>
+</div><div class="footer"><div>Minae Hong Portfolio · Threads Tool</div><div class="pg">03 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads Post Automation Tool · Solo Project</div><div class="chrome-r"><div class="brand"><i></i>Threads Tool</div></div></div>
+<div class="title-block"><span class="kicker">Requirements</span><h2 class="headline">Refined scope and runtime rules alongside AI review</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr;gap:16px;flex:1;min-height:0">
+<div class="card tight card--core"><div class="h-row"><h3 class="as-h4">How Specs Were Reviewed with AI</h3><span class="meta-s"><code>00_기획.md</code> · Working Goal</span></div>
+ <dl class="rulebox"><dt>Conflicts</dt><dd>Asked the AI to surface any conflicting rules before implementing them.</dd><dt>Gaps</dt><dd>Reviewed proposed defaults for missing edge cases and recorded final decisions in the addendum doc.</dd></dl></div>
 <div class="grid cols-3">
- <div class="card card--core card--hl"><div class="card-head"><h3>Reusable Recipes</h3><span class="badge badge--solid">Model Fix</span></div>
-  <p class="body" style="margin-top:12px">Abstracted gathering and drafting settings into reusable Recipes, isolating each execution into run logs.</p>
-  <div class="before" style="margin-top:14px"><b>Initial</b>Created 1 new config per single scrape run</div>
-  <div class="before" style="margin-top:8px"><b>Decision</b>Reused 1 Recipe repeatedly with separate run history</div>
-  <div class="inset" style="margin-top:auto">Impact: <strong>Consistent conditions &amp; per-run traceability</strong></div></div>
- <div class="card"><h3>Focused MVP Adapters</h3>
-  <p class="body">Narrowed initial external integrations to 1 LLM and 1 search source while preserving port abstractions.</p>
-  <div class="before" style="margin-top:14px"><b>Initial</b>3 LLM CLIs + 2 search APIs wired at once</div>
-  <div class="before" style="margin-top:8px"><b>Decision</b>Shipped Claude CLI + Naver Search API first</div>
-  <div class="inset" style="margin-top:auto">Impact: <strong>Pluggable adapters ready for later swaps</strong></div></div>
- <div class="card"><h3>Feedback-Loop Prompts</h3>
-  <p class="body">Fed operator edit reasons captured during review automatically into subsequent generation runs.</p>
-  <div class="before" style="margin-top:14px"><b>Initial</b>One-off manual edits discarded after save</div>
-  <div class="before" style="margin-top:8px"><b>Decision</b>Inject last 5 edit reasons (up to 20 total) into prompts</div>
-  <div class="inset" style="margin-top:auto">Impact: <strong>Summarizes into 1 compact memo past 20 edits</strong></div></div>
-</div>
-<div class="summary">Pre-implementation decisions were locked in an addendum spec that overrides the initial draft.</div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">06 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Domain Rules</span><h2 class="headline">Protected content states and safety limits with automated tests</h2></div><div class="slide-body">
-<div class="grid split-55">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">State Machine</span><span class="cap">AI Software Architecture Doc</span></div>
-  <div class="frame"><img src="assets/sw_state.png" alt="Content 6 states: GENERATED, APPROVED, PUBLISHING, PUBLISHED, FAILED, DISCARDED"></div></div>
+<div class="card tight"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--1" style="width:34px;height:34px;font-size:13px">01</div><h3 class="as-h4">Separate Recipe &amp; Run</h3></div>
+<div class="dec" style="flex:1;margin-top:10px;justify-content:space-evenly"><div class="row2"><b>Initial</b><span>Combined collection jobs and generation config as one recipe</span></div><div class="row2 to"><b>Decision</b><span>Saved reusable config in Recipe; split executions into <code>GenerationRun</code></span></div><div class="row2"><b>Why</b><span>Avoid re-entering identical settings on repeat runs</span></div><p class="eff"><strong>Effect</strong> Reusable configs with per-run history</p></div></div>
+<div class="card tight"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--2" style="width:34px;height:34px;font-size:13px">02</div><h3 class="as-h4">Trim MVP Support</h3></div>
+<div class="dec" style="flex:1;margin-top:10px;justify-content:space-evenly"><div class="row2"><b>Initial</b><span>3 LLM CLIs and multi-OS support simultaneously</span></div><div class="row2 to"><b>Decision</b><span>Start with Claude CLI, Naver Search API, and Windows behind adapters</span></div><div class="row2"><b>Why</b><span>Shrink the verification matrix for v1</span></div><p class="eff"><strong>Effect</strong> Focused v1 while keeping swap-ready ports</p></div></div>
+<div class="card tight"><div class="row" style="gap:12px;flex-wrap:nowrap"><div class="num num--3" style="width:34px;height:34px;font-size:13px">03</div><h3 class="as-h4">Bound Edit-Reason Context</h3></div>
+<div class="dec" style="flex:1;margin-top:10px;justify-content:space-evenly"><div class="row2"><b>Initial</b><span>Pass edit reasons into future generations</span></div><div class="row2 to"><b>Decision</b><span>Default to 5 reasons, configurable 0~20 per recipe</span></div><div class="row2"><b>Why</b><span>Keep prompt size bounded as history grows</span></div><p class="eff"><strong>Handling</strong> Summarize beyond 20 into 1 note</p></div></div>
+</div></div>
+</div><div class="footer"><div>Minae Hong Portfolio · Threads Tool</div><div class="pg">04 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads Post Automation Tool · Solo Project</div><div class="chrome-r"><div class="brand"><i></i>Threads Tool</div></div></div>
+<div class="title-block"><span class="kicker">Architecture</span><h2 class="headline">Isolated external adapters allow independent testing of publish rules</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr auto;gap:16px;flex:1;min-height:0">
+<dl class="mstrip"><div><dt>Type</dt><dd>Solo Project</dd></div><div><dt>Period</dt><dd>2026.12 ~ Ongoing</dd></div><div><dt>Team</dt><dd>1</dd></div><div><dt>Role</dt><dd>Spec, decisions, QA</dd></div><div><dt>Coding</dt><dd>Claude Code</dd></div></dl>
+<div class="card tight" style="justify-content:center"><div class="arch" style="flex:1">
+ <div class="anode" style="width:170px"><h3 class="as-h4">React SPA</h3><p>Vite · TypeScript</p><p>9 feature folders</p><p class="dim">Korean i18n copy</p></div>
+ <div class="aarrow">REST</div>
+ <div class="agroup"><div class="cap">Local FastAPI Process · Serves built SPA</div><div class="arch">
+  <div class="anode" style="flex:1"><h3 class="as-h4">API Layer</h3><p><code>/api/v1</code></p><p>11 routers</p><p>Errors → HTTP status</p></div>
+  <div class="aarrow"></div>
+  <div class="anode own" style="flex:1.15"><h3 class="as-h4">9 Domains</h3><p>domain · application</p><p>State &amp; publish rules</p></div>
+  <div class="aarrow"></div>
+  <div class="anode" style="flex:1"><h3 class="as-h4">Infra</h3><p>21 SQLite tables</p><p>Alembic</p><p>APScheduler</p></div>
+ </div></div>
+ <div class="aarrow">Ports</div>
+ <div class="anode" style="width:190px"><h3 class="as-h4">External Adapters</h3><p>Naver Search API</p><p>trafilatura · Playwright</p><p>Claude CLI</p><p>Threads Graph API</p></div>
+</div></div>
+<div class="grid split-50" style="flex:none">
+ <div class="card tight"><h3 class="as-h4">Layer Contract Checks</h3><p class="compact">3 <code>import-linter</code> contracts block <code>fastapi</code>, <code>sqlalchemy</code>, and <code>httpx</code> imports inside domains and prevent direct cross-domain coupling.</p></div>
+ <div class="card tight"><h3 class="as-h4">Rule Tests Without Live APIs</h3><p class="compact">Tests swap in configurable fake adapters, reproducing consecutive-failure halts without publishing live posts.</p></div>
+</div></div>
+</div><div class="footer"><div>Minae Hong Portfolio · Threads Tool</div><div class="pg">05 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads Post Automation Tool · Solo Project</div><div class="chrome-r"><div class="brand"><i></i>Threads Tool</div></div></div>
+<div class="title-block"><span class="kicker">Domain Rules</span><h2 class="headline">Editing an approved post holds publishing until re-approved</h2></div>
+<div class="slide-body">
+<div class="grid" style="grid-template-columns:58fr 42fr">
+ <div class="card states"><h3 class="as-h4">Draft to Publish Lifecycle</h3>
+ <div class="steps">Review <span>→</span> Approved <span>→</span> Publishing <span>→</span> Published</div>
+ <h3 class="as-h4">Exception Handling</h3>
+ <table><thead><tr><th>Case</th><th>Outcome</th></tr></thead><tbody>
+ <tr><td>Edit approved body</td><td>Revokes approval, returns to review</td></tr>
+ <tr><td>Exceeds 500 chars</td><td>Blocks approval</td></tr>
+ <tr><td>Retries exhausted</td><td>Marked as failed</td></tr>
+ <tr><td>Re-approve failed post</td><td>Appended to queue tail</td></tr>
+ <tr><td>Publish succeeds</td><td>Resets consecutive failure count</td></tr>
+ </tbody></table></div>
  <div class="stack" style="grid-template-rows:repeat(3,1fr)">
-  <div class="card card--core"><h3 class="as-h4">6 States &amp; Approval Gate</h3><p class="compact">Only manually approved <code>APPROVED</code> items enter the publish queue; editing an approved draft reverts it to <code>GENERATED</code>.</p></div>
-  <div class="card"><h3 class="as-h4">Circuit Breaker on 3 Failures</h3><p class="compact">Retries up to 3 times per post; after 3 consecutive failed posts, auto-publish halts until explicitly re-enabled by the user.</p></div>
-  <div class="card"><h3 class="as-h4">500-Grapheme Limit</h3><p class="compact">Validates length by rendered Unicode grapheme clusters and strips hashtags/links upon storage.</p></div>
+  <div class="card tight card--core" style="justify-content:center"><h3 class="as-h4">Re-approval After Edit</h3><p class="body" style="margin-top:6px">Only <code>APPROVED</code> posts enter the queue; edits reset status to <code>GENERATED</code>.</p></div>
+  <div class="card tight" style="justify-content:center"><h3 class="as-h4">Auto-Halt After 3 Failures</h3><p class="body" style="margin-top:6px">Retries up to 3 times per post and disables auto-publish after 3 consecutive failed posts until manually resumed.</p></div>
+  <div class="card tight" style="justify-content:center"><h3 class="as-h4">Grapheme Limit &amp; Cleanup</h3><p class="body" style="margin-top:6px">Counts visible graphemes and strips hashtags and links on save.</p></div>
  </div>
 </div>
-<div class="summary">Tests: <code>test_three_consecutive_failures_disable_auto_publish</code>, <code>test_body_over_500_graphemes_cannot_be_approved</code></div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">07 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Work Plan</span><h2 class="headline">Advancing through four milestone-gated productization phases</h2></div><div class="slide-body">
-<div class="span-bar">Managed by completion gates rather than arbitrary calendar deadlines</div>
-<div class="grid cols-4">
-<div class="card card--core card--hl"><div class="card-head"><div class="num num--1">A</div><span class="badge badge--solid">Active</span></div><h3 class="as-h4" style="margin-top:14px">Dogfood &amp; Log</h3><p class="compact" style="margin-top:8px">Exercise every main screen as a first-time user and triage friction into P1/P2/P3 without hot-fixing mid-pass.</p><div class="result"><b>Exit Gate</b>Issues triaged</div></div>
-<div class="card"><div class="card-head"><div class="num num--2">B</div><span class="badge badge--outline">Iterative</span></div><h3 class="as-h4" style="margin-top:14px">TDD Fix Loop</h3><p class="compact" style="margin-top:8px">Write failing reproduction tests from P1 downward, let the agent implement, verify manually, and merge cleanly.</p><div class="result"><b>Exit Gate</b>Release gate pass</div></div>
-<div class="card"><div class="card-head"><div class="num num--3">C</div><span class="badge badge--gold">Post-Launch</span></div><h3 class="as-h4" style="margin-top:14px">Live Publish</h3><p class="compact" style="margin-top:8px">Connect production tokens, publish approved schedules, and snapshot engagement daily at fixed intervals.</p><div class="result"><b>Exit Gate</b>Multi-day snapshots</div></div>
-<div class="card"><div class="card-head"><div class="num num--4">D</div><span class="badge badge--neutral">Continuous</span></div><h3 class="as-h4" style="margin-top:14px">Public Write-Ups</h3><p class="compact" style="margin-top:8px">Publish before/after UX logs and response studies after scrubbing tokens, keys, and local paths.</p><div class="result"><b>Exit Gate</b>Stage posts live</div></div>
-</div>
-<div class="summary"><strong>Release Gate</strong>: 0 P1 bugs · End-to-end flow without blocks · Green CI &amp; merged branch · Usable without documentation</div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">08 / 13</div></div></section>
-<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">VERIFICATION</div><h2>When should setup count as complete?</h2><div class="desc">The setup screen tells users whether they can start generating drafts.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Observation</strong><span>Saving a command template was enough to mark setup as complete.</span></div><div class="row"><b>02</b><strong>Cause</strong><span>The check looked for a saved command before testing the connection.</span></div><div class="row"><b>03</b><strong>Proposed change</strong><span>Show completion only after a successful connection test.</span></div><div class="row"><b>04</b><strong>Test plan</strong><span>Compare the status after saving a template, a failed connection and a valid response.</span></div></div></div><div class="note">Proposed on December 14, 2026. The test results on the next slide predate this change.</div><div class="footer"><div>MEOHIN · VERIFICATION</div><div class="pg">09 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Verification &amp; Next</span><h2 class="headline">Tested prototype verification paired with codebase deep-dive study</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:42fr 58fr">
- <div class="stack" style="grid-template-rows:1.2fr 1fr 1.1fr;gap:12px">
-  <div class="card card--core" style="padding:18px 22px"><div class="row"><span class="badge badge--solid">Verified</span><span class="badge badge--outline">Scope</span></div>
-   <p class="compact" style="margin-top:10px">262 backend <code>pytest</code> tests pass (Dec 10, 2026; excluding 3 live external tests), paired with <code>ruff</code>, <code>mypy strict</code>, and <code>import-linter</code>.</p></div>
-  <div class="card" style="padding:18px 22px"><div class="row"><span class="badge badge--gold">Pending</span><span class="badge badge--neutral">Live Metrics</span></div>
-   <p class="compact" style="margin-top:10px">Live Threads reach and publishing statistics will be recorded only after production usage completes.</p></div>
-  <div class="card" style="padding:18px 22px"><div class="row"><span class="badge badge--gold">Documentation</span><span class="badge badge--neutral">Blog</span></div>
-   <p class="compact" style="margin-top:10px">Documenting every phase—UX observations, study notes, and metrics—in parallel on the technical blog.</p></div>
+</div><div class="footer"><div>Minae Hong Portfolio · Threads Tool</div><div class="pg">06 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads Post Automation Tool · Solo Project</div><div class="chrome-r"><div class="brand"><i></i>Threads Tool</div></div></div>
+<div class="title-block"><span class="kicker">Verification</span><h2 class="headline">Saving a command marked setup complete before any connection test</h2></div>
+<div class="slide-body">
+<div class="grid" style="grid-template-columns:47fr 53fr">
+ <div class="stack" style="grid-template-rows:1fr auto">
+  <div class="card tight"><div class="h-row"><h3 class="as-h4">Checks for AI-Written Code</h3><span class="meta-s"><code>scripts/test.ps1</code></span></div>
+   <table class="tbl fill" style="margin-top:8px"><tbody>
+   <tr><td class="k" style="padding-left:0;width:30%">Tests</td><td>262 <code>pytest</code> passed (2026.12.10, 3 live calls excluded)</td></tr>
+   <tr><td class="k" style="padding-left:0">Static Checks</td><td><code>ruff</code>, <code>mypy</code> strict, <code>import-linter</code></td></tr>
+   <tr><td class="k" style="padding-left:0">External Calls</td><td>Fake ports &amp; contract tests; live calls isolated under <code class="nw">-m live</code></td></tr>
+   <tr><td class="k" style="padding-left:0">Merge Gate</td><td>Feature branches merge to main after test script passes</td></tr>
+   </tbody></table></div>
+  <div class="card tight"><div class="h-row"><span class="badge badge--outline">Next Work</span><span class="meta-s">Planned Scope</span></div>
+   <ul class="bl" style="margin-top:8px"><li>Root cause is confirmed; status-check fix and regression tests are queued next.</li><li>Live publishing outcomes will be reviewed separately once operational data accrues.</li></ul></div>
  </div>
- <div class="stack" style="grid-template-rows:1fr 1fr 1.35fr 1fr;gap:12px">
- <div class="card" style="padding:14px 20px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--1">01</div><div><h3 class="as-h4">Live UX Observation &amp; Fixes</h3><p class="compact" style="margin-top:3px">Prioritize real workflow pain points and ship visual before/after UI improvements.</p></div></div></div>
- <div class="card" style="padding:14px 20px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">Living Decision Log</h3><p class="compact" style="margin-top:3px">Feed discovered edge cases back into design docs alongside test-first fixes.</p></div></div></div>
- <div class="card card--core card--hl" style="padding:16px 22px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><div class="row" style="gap:10px"><h3 class="as-h4">Architecture Code Audit</h3><span class="badge badge--solid">Priority</span></div><p class="compact" style="margin-top:4px">Audit all agent-written modules line-by-line against architecture docs so every component and invariant is thoroughly owned and verified.</p></div></div></div>
- <div class="card" style="padding:14px 20px"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--4">04</div><div><h3 class="as-h4">Adapter Expansion</h3><p class="compact" style="margin-top:3px">Evaluate Codex CLI and direct API-based LLM adapters post-MVP.</p></div></div></div>
+ <div class="card tight card--core"><div class="card-head" style="margin-bottom:12px"><h3 class="as-h4">Hands-on Check · Dashboard LLM Status</h3><span class="badge badge--gold">2026.12.14</span></div><div class="ts"><div><b class="p">Expected</b><div><p>The dashboard &ldquo;Verify LLM Connection&rdquo; item should complete only after a real Claude CLI response succeeds.</p></div></div><div><b class="">Cause</b><div><p><code>/onboarding</code> checked only whether a command string existed, ignoring test-call results.<br><code>bool(llm.command_template)</code></p></div></div><div><b class="s">Fix</b><div><p>Mark complete only after a successful connection response, distinguishing states needing re-verification.</p></div></div><div><b class="r">Plan</b><div><p>Compare UI display across saved-only, failed-call, and verified-response states.</p></div></div></div></div>
 </div>
-</div></div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">10 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Product Screens 1</span><h2 class="headline">Configuring source gathering and generation recipes in the UI</h2></div><div class="slide-body">
-<div class="grid scr-pair">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">Materials Feed</span><span class="cap">Naver Blog Sources · Dec 14, 2026</span></div>
-  <div class="frame"><img src="assets/screens/collect_materials.png" alt="Materials feed showing 5 collected Naver articles"></div></div>
- <div class="media"><div class="media-head"><span class="badge badge--neutral">Recipe Weights</span><span class="cap">Source 60 · Style Reference 40</span></div>
-  <div class="frame"><img src="assets/screens/recipe_weights.png" alt="Recipe weight configuration summing to 100"></div></div>
- <div class="card card--core"><h3 class="as-h4">Keyword Source Gathering</h3><p class="compact" style="margin-top:6px">Accumulates fetched articles by keyword for selection in draft recipes.</p>
-  <div class="facts"><div><b>Pipeline</b><span>Naver Search API → text extraction (trafilatura + Playwright fallback)</span></div><div><b>Fields</b><span>Title, snippet, source URL, keyword, timestamp, usage flag</span></div></div></div>
- <div class="card"><h3 class="as-h4">Recipe Weight Controls</h3><p class="compact" style="margin-top:6px">Controls blending ratios and batch counts consistently across repeated runs.</p>
-  <div class="facts"><div><b>Inputs</b><span>Material (what), Style Reference (tone), Product Info (optional)</span></div><div><b>Run Unit</b><span>Weights sum to 100; each run logs a <code>GenerationRun</code></span></div></div></div>
+</div><div class="footer"><div>Minae Hong Portfolio · Threads Tool</div><div class="pg">07 / 09</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Threads Post Automation Tool · Solo Project</div><div class="chrome-r"><div class="brand"><i></i>Threads Tool</div></div></div>
+<div class="title-block"><span class="kicker">Product Screens</span><h2 class="headline">Approve drafts in the review queue and inspect publishing order</h2></div>
+<div class="slide-body">
+<div class="grid" style="grid-template-columns:56fr 44fr">
+ <figure class="media"><div class="media-head"><span class="badge badge--neutral">Review &amp; Approve</span><span class="cap">Edit body · 355/500 chars</span></div>
+  <div class="frame"><img src="assets/review_queue.png" alt="Review queue screen"></div>
+  <figcaption>Edit drafts while watching the 500-char limit, then approve or discard.</figcaption></figure>
+ <figure class="media"><div class="media-head"><span class="badge badge--neutral">Publish Queue</span><span class="cap">5 scheduled posts</span></div>
+  <div class="frame" style="flex-direction:column;justify-content:space-evenly;padding:8px 14px"><img src="assets/publish_queue.png" alt="Publish queue screen"><div class="times"><b>Scheduled</b>16:30 → 17:00 → 17:30 → 18:00 → 18:30</div></div>
+  <figcaption>Example showing 5 approved posts assigned at 30-minute intervals.</figcaption></figure>
 </div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">11 / 13</div></div></section>
-<section class="slide"><div class="chrome"><div>Threads Post Automation Tool · Solo Project</div><div class="brand"><i></i>AI Thread Posting</div></div><div class="title-block"><span class="kicker">Product Screens 2</span><h2 class="headline">Only approved drafts advance to the scheduled publish queue</h2></div><div class="slide-body">
-<div class="grid" style="grid-template-columns:54fr 46fr">
- <div class="media"><div class="media-head"><span class="badge badge--neutral">Review &amp; Approve</span><span class="cap">9 Pending · 355/500 chars</span></div>
-  <div class="frame"><img src="assets/screens/review_queue.png" alt="Review queue editor with character counter and Approve/Discard actions"></div></div>
- <div class="media"><div class="media-head"><span class="badge badge--neutral">Publish Queue</span><span class="cap">5 Scheduled Slots</span></div>
-  <div class="frame"><img src="assets/screens/publish_queue.png" alt="Publish queue showing 30-minute interval release schedule"></div></div>
-</div>
-<div class="summary">Edit inline with live <strong>500-grapheme</strong> feedback; scheduler publishes 1 approved post <strong>every 30 minutes (09:00–21:00 daily)</strong>.</div>
-</div><div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div class="pg">12 / 13</div></div></section>
+</div><div class="footer"><div>Minae Hong Portfolio · Threads Tool</div><div class="pg">08 / 09</div></div></section>
+
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 03 / 08 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>AI Thread Posting</div></div>
+<div class="chrome"><div>Thank you · MEOHIN</div><div class="brand"><i></i>Threads Tool</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">Prototyping rapidly with AI,<br><em>hardening through specs and tests</em></h2>
- <p class="lead" style="margin-top:18px;max-width:860px">Read my Claude Code engineering notes or get in touch via the links below.</p>
- <div class="cta-row"><a class="cta cta--primary" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=90&amp;parentCategoryNo=88">Claude Code Blog ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
- <div class="deck-nav">
-  <a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Summary Portfolio</span><em>Backend · Delivery · AI</em></a>
-  <a href="../01_SSOUL/en.html"><b>01</b><span>SSOUL</span><em>Team API · Cursor · S3 Fix</em></a>
-  <a href="../02_TimeTrainer/en.html"><b>02</b><span>TimeTrainer</span><em>1:N Schema · SQL · AWS</em></a>
-  <a class="cur" href="../03_Threads_자동화도구/en.html"><b>03</b><span>Threads Tool</span><em>Specs · AI Build · Tests</em></a>
+ <h1 class="outro" style="margin-top:0;font-size:28px">Draft-to-schedule web tool for Threads<br><em>Refined requirements with an AI agent<br>and verified through tests and hands-on use</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">Separated reusable generation configs from run logs and trimmed v1 external integrations.<br>While testing Claude Code&apos;s output, spotted that LLM setup showed complete before running a connection check—tracing it to a command-presence-only check in the API.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=90&amp;parentCategoryNo=88" target="_blank" rel="noopener">Claude Code Notes ↗</a></div>
+  <p class="outro-contact">Contact <a href="mailto:hong-minae@naver.com" style="margin-left:0">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>Verified Outcomes</b></div>
+  <div class="brief"><div><b>Requirements</b><span>Split reusable recipes from execution history</span></div><div><b>Build</b><span>FastAPI backend &amp; React UI written by Claude Code</span></div><div><b>Checks</b><span>262 <code>pytest</code> passed, lint &amp; layer contracts</span></div><div><b>Hands-on QA</b><span>Isolated dashboard LLM-ready status bug</span></div></div>
+ </div>
  </div>
 </div>
-<div class="footer"><div>MEOHIN Portfolio · Threads Tool</div><div><a href="./index.html" style="border-bottom:1px solid var(--border-core)">한국어 버전</a></div></div></section>
-</main>
+<div class="footer"><div>Minae Hong Portfolio · Threads Tool</div><div><a href="../00_종합_포트폴리오/en.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Summary Deck ↗</a> · <a href="../../en/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Web Resume ↗</a></div></div></section>
 </body>
 </html>

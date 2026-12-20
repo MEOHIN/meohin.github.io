@@ -144,12 +144,6 @@ h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;lette
 .cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
 .cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
-.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
-.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
-.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
 .code{font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.58;background:var(--code-bg);border:1px solid var(--border-card);
   border-radius:12px;padding:14px 16px;color:var(--text-secondary);white-space:pre;overflow:hidden}
 .code .k{color:var(--accent-secondary)}
@@ -181,32 +175,103 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
 .case .stat:first-child b{color:var(--accent-secondary)}
 .case .stat small{font-size:16px;font-weight:700}
 
-.case{word-break:keep-all}.case .row{padding:15px 0}.case .eyebrow{margin-top:32px}.case .case-content{gap:0}.case a{color:inherit}
+.case{word-break:keep-all}.case .row{padding:15px 0}.case h2{margin-top:26px}.case .case-content{gap:0}.case a{color:inherit}
 .case{word-break:normal}.case .row span{word-break:normal}.case .stat{word-break:normal}.cover-title{font-size:43px}.case h2{font-size:34px}@media print{body>main{display:block;gap:0}.slide:last-child{break-after:auto;page-break-after:auto}}
+.cover-sub{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:var(--text-primary);margin-top:12px;word-break:keep-all}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:center;margin-top:24px}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:18px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.outro-spec .brief span{font-size:14.5px}
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+/* /impeccable-outro-polish */
+/* overview-slide */
+.card.tight{padding:18px 20px}
+.summary{margin-top:0;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;font-size:15.5px;color:var(--text-secondary)}
+.summary strong{color:var(--accent-secondary)}
+.fnodes{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:stretch;margin-top:12px}
+.fnode{background:var(--surface-inset);border:1px solid var(--border-subtle);border-radius:12px;padding:10px 10px;text-align:center}
+.fnode.core{border-color:var(--border-core);background:var(--surface-tint)}
+.fnode b{display:block;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.fnode span{display:block;margin-top:2px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.fnode em{display:block;font-style:normal;font-size:13.5px;color:var(--text-secondary);margin-top:2px}
+.farrow{display:flex;align-items:center;justify-content:center;color:var(--accent-primary-soft);font-size:17px}
+.plist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.card>.plist,.team-card>.plist{flex:1;justify-content:space-evenly}
+.plist li b{display:block;font-size:15.5px;font-weight:700;line-height:1.35;color:var(--text-primary)}
+.plist li span{display:block;font-size:14.5px;line-height:1.45;color:var(--text-secondary);text-wrap:pretty}
+.plist li.muted b{color:var(--text-secondary);font-weight:600}
+.plist li.muted span{color:var(--text-muted)}
+.ov-title{font-size:17px;font-weight:700;color:var(--text-primary);margin-top:8px;line-height:1.35}
+.ov-desc{font-size:14.5px;line-height:1.5;color:var(--text-secondary);margin-top:6px;text-wrap:pretty}
+.team-card{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}
+.chrome-r{display:flex;align-items:center;gap:16px}
+.badge--own{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+/* /overview-slide */
 </style></head><body><main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 08 / 08 · Work experience</div><div class="brand"><i></i>Inventory Management</div></div>
+<div class="chrome"><div>Portfolio · Work Experience</div><div class="brand"><i></i>Inventory Management</div></div>
 <div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
  <div>
   <span class="kicker">Manufacturing · Inventory and logistics</span>
-<h1 class="cover-title">Inventory tracking and<br><em>automated stock totals</em></h1>
+<h1 class="cover-title"><em>Inventory Management</em></h1>
+  <p class="cover-sub">198-SKU Manufacturing Audit &amp; Automated Google Sheets Stock Totals</p>
 <p class="lead" style="margin-top:18px">I built a spreadsheet that totals stock by item and condition. Staff record incoming and outgoing quantities and track goods sent to suppliers.</p>
 <div class="pills" style="margin-top:24px"><span class="pill dot">Google Sheets</span><span class="pill dot">Excel</span><span class="pill dot">SUMIF</span><span class="pill dot">Pivot Table</span></div></div>
 <div class="spec"><div class="spec-head"><b>Inventory operations · MEOHIN</b><span class="badge badge--gold">Work experience</span></div>
 <dl class="meta"><div><dt>Company</dt><dd>Jang-i Co., Ltd.</dd></div><div><dt>Period</dt><dd>2026.01 ~ 2026.04</dd></div><div><dt>Items tracked</dt><dd>198</dd></div><div><dt>Workbook</dt><dd>5 sheets</dd></div></dl><hr>
 <div class="brief"><div><b>Audit</b><span>Checked quantities and production stages.</span></div><div><b>Design</b><span>Separated reference data from stock movements.</span></div><div><b>Result</b><span>Reduced discrepancies and replaced a paid tool.</span></div></div></div></div>
-<div class="footer"><div>MEOHIN Portfolio · Inventory</div><div class="repo">Inventory Management</div></div></section>
-<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">INVENTORY AUDIT</div><h2>An inventory audit identified 198 items</h2><div class="desc">The initial estimate was about 50 items. I checked the stock on hand and defined which differences needed separate records.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Product identity</strong><span>I assigned product codes based on the product line, design and specifications.</span></div><div class="row"><b>02</b><strong>Production stage</strong><span>I mapped each stage to the supplier and the work they performed.</span></div><div class="row"><b>03</b><strong>Condition</strong><span>I counted standard and B-grade units separately for each item.</span></div></div></div><div class="note">The estimate and the audit count refer to distinct items, not units in stock.</div><div class="footer"><div>MEOHIN · INVENTORY AUDIT</div><div class="pg">02 / 07</div></div></section>
-<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">DATA MODEL</div><h2>Reference data and stock movements live on separate sheets</h2><div class="desc">The Google Sheets workbook keeps product and supplier details separate from quantities that change daily.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Products</strong><span>Stores codes, categories, product lines, designs and process types.</span></div><div class="row"><b>02</b><strong>Suppliers</strong><span>Stores basic details for each supplier.</span></div><div class="row"><b>03</b><strong>Process stages</strong><span>Links each production step to its supplier and task.</span></div><div class="row"><b>04</b><strong>Stock movements</strong><span>Records receipts, dispatches and quantity adjustments.</span></div><div class="row"><b>05</b><strong>Summary</strong><span>Totals standard and B-grade units by item and shows combined stock.</span></div></div></div><div class="note">Reconstructed from work records. Product names and supplier details are omitted.</div><div class="footer"><div>MEOHIN · DATA MODEL</div><div class="pg">03 / 07</div></div></section>
-<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">RECONCILIATION</div><h2>How many units are still with the supplier?</h2><div class="desc">I built a separate reconciliation sheet for goods sent out for processing. These figures illustrate the calculation.</div><div class="case-content"><div class="stats"><div class="stat"><small>Sent to supplier A</small><b>120 units</b>Two shipments of the same item total 80 + 40 units.</div><div class="stat"><small>Returned by A</small><b>95 units</b>Two deliveries bring back 60 + 35 units.</div><div class="stat"><small>Outstanding</small><b>25 units</b>Subtract returns from dispatches to find the quantity to check.</div></div></div><div class="note">Match both the supplier and the item before comparing quantities.</div><div class="footer"><div>MEOHIN · RECONCILIATION</div><div class="pg">04 / 07</div></div></section>
-<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">DAILY OPERATIONS</div><h2>Staff enter movements. Formulas calculate stock.</h2><div class="desc">The workflow is partly automated. Staff record incoming and outgoing quantities, and the workbook updates the totals.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Collect counts</strong><span>Warehouse, production and logistics staff reported stock counts regularly.</span></div><div class="row"><b>02</b><strong>Sum by item</strong><span>SUMIF aggregates quantities by item, separating standard and B-grade units.</span></div><div class="row"><b>03</b><strong>Review totals</strong><span>Pivot tables let staff inspect the stock figures they need.</span></div><div class="row"><b>04</b><strong>Document the process</strong><span>I documented where to enter data, how totals work and how to maintain formula cells.</span></div></div></div><div class="note">The summary shows both grades without requiring staff to reconcile every transaction by hand.</div><div class="footer"><div>MEOHIN · DAILY OPERATIONS</div><div class="pg">05 / 07</div></div></section>
-<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio</div><div class="brand"><i></i>MEOHIN</div></div><div class="eyebrow">RESULTS</div><h2>Smaller discrepancies and a documented process</h2><div class="desc">I changed how items were classified, how the workbook calculated totals and how staff checked quantities.</div><div class="case-content"><div class="stats"><div class="stat"><small>Items audited</small><b>198</b>I organized items by specification and production stage.</div><div class="stat"><small>Count discrepancy</small><b>Under 10 units</b>Discrepancies had reached thousands of units.</div><div class="stat"><small>Software fee</small><b>₩0</b>The workbook replaced the paid inventory service.</div></div></div><div class="note">I documented data entry, ordering, receipts and dispatches so new staff could follow the same procedures.</div><div class="footer"><div>MEOHIN · RESULTS</div><div class="pg">06 / 07</div></div></section>
-<section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 08 / 08</div><div class="brand"><i></i>Inventory Management</div></div>
-<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">Improving inventory records<br><em>by studying daily work</em></h2>
+<div class="footer"><div>MEOHIN Portfolio · Inventory</div><div class="repo">Google Sheets · Manufacturing Ops</div></div></section>
 
-<div class="cta-row"><a class="cta cta--primary" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
- <div class="deck-nav"><a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Overview</span><em>All projects ↗</em></a><a href="../03_Threads_자동화도구/en.html"><b>03</b><span>Threads</span><em>Drafts and approval ↗</em></a><a href="../02_TimeTrainer/en.html"><b>02</b><span>TimeTrainer</span><em>Time tracking ↗</em></a><a href="../../en/index.html"><b>WEB</b><span>Resume</span><em>Work experience ↗</em></a></div></div><div class="footer"><div>MEOHIN · Inventory Management</div><div>07 / 07</div></div></section>
+<section class="slide"><div class="chrome"><div class="sec">Inventory Management · Work Experience</div><div class="chrome-r"><div class="brand"><i></i>Inventory Management</div></div></div>
+<div class="title-block"><h2 class="headline">Structured manufacturing SKUs and stock movements to automate inventory totals</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr auto;gap:16px;flex:1;min-height:0">
+ <div class="grid" style="grid-template-columns:1fr 1fr;flex:none">
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">Context & Goal</span><h3 class="ov-title">Fixed stock discrepancies from manual tracking and missing SKUs.</h3><p class="ov-desc">Audited assumed ~50 items to 198 actual SKUs and separated master reference data from stock movement logs to replace a paid tool.</p></div>
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">Workflow</span><div class="fnodes"><div class="fnode"><b>01</b><span>Full Audit</span><em>198 SKUs</em></div><div class="farrow">&#8594;</div><div class="fnode core"><b>02</b><span>Schema Split</span><em>Masters & logs</em></div><div class="farrow">&#8594;</div><div class="fnode"><b>03</b><span>Auto Totals</span><em>Errors down · SOPs</em></div></div></div>
+ </div>
+ <div class="grid cols-3"><div class="card tight is-own"><div class="card-head"><h3 style="font-size:16.5px;font-weight:700;color:var(--text-primary)">Master Data Setup</h3><span class="badge badge--own">Owned</span></div><ul class="plist"><li><b>SKU Audit</b><span>Expanded ~50 assumed items to 198 tracked SKUs</span></li><li><b>3 Master Sheets</b><span>Separated product, vendor, and process references</span></li></ul></div><div class="card tight is-own"><div class="card-head"><h3 style="font-size:16.5px;font-weight:700;color:var(--text-primary)">Auto Totals & Checks</h3><span class="badge badge--own">Owned</span></div><ul class="plist"><li><b>Formula Totals</b><span>Google Sheets SUMIF and pivot table stock rollup</span></li><li><b>Vendor Tracking</b><span>Unreturned-stock comparison and unit-cost sheets</span></li></ul></div><div class="card tight is-own"><div class="card-head"><h3 style="font-size:16.5px;font-weight:700;color:var(--text-primary)">Operations & SOPs</h3><span class="badge badge--own">Owned</span></div><ul class="plist"><li><b>Sync Routine</b><span>Regular count checks across warehouse, production, logistics</span></li><li><b>SOP Manuals</b><span>Ordering, stock, and CS guides still used internally</span></li></ul></div></div>
+ <div class="summary"><strong>Company</strong> Jang-i Co., Ltd. (Jan–Apr 2026) &nbsp;·&nbsp; <strong>Outcome</strong> Replaced paid tool ($0 cost), discrepancies from 4 digits to under 10</div>
+</div>
+</div><div class="footer"><div>Minae Hong Portfolio · Inventory Management</div><div class="pg">02 / 08</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio · INVENTORY AUDIT</div><div class="brand"><i></i>MEOHIN</div></div><h2>An inventory audit identified 198 items</h2><div class="desc">The initial estimate was about 50 items. I checked the stock on hand and defined which differences needed separate records.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Product identity</strong><span>I assigned product codes based on the product line, design and specifications.</span></div><div class="row"><b>02</b><strong>Production stage</strong><span>I mapped each stage to the supplier and the work they performed.</span></div><div class="row"><b>03</b><strong>Condition</strong><span>I counted standard and B-grade units separately for each item.</span></div></div></div><div class="note">The estimate and the audit count refer to distinct items, not units in stock.</div><div class="footer"><div>MEOHIN · INVENTORY AUDIT</div><div class="pg">03 / 08</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio · DATA MODEL</div><div class="brand"><i></i>MEOHIN</div></div><h2>Reference data and stock movements live on separate sheets</h2><div class="desc">The Google Sheets workbook keeps product and supplier details separate from quantities that change daily.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Products</strong><span>Stores codes, categories, product lines, designs and process types.</span></div><div class="row"><b>02</b><strong>Suppliers</strong><span>Stores basic details for each supplier.</span></div><div class="row"><b>03</b><strong>Process stages</strong><span>Links each production step to its supplier and task.</span></div><div class="row"><b>04</b><strong>Stock movements</strong><span>Records receipts, dispatches and quantity adjustments.</span></div><div class="row"><b>05</b><strong>Summary</strong><span>Totals standard and B-grade units by item and shows combined stock.</span></div></div></div><div class="note">Reconstructed from work records. Product names and supplier details are omitted.</div><div class="footer"><div>MEOHIN · DATA MODEL</div><div class="pg">04 / 08</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio · RECONCILIATION</div><div class="brand"><i></i>MEOHIN</div></div><h2>How many units are still with the supplier?</h2><div class="desc">I built a separate reconciliation sheet for goods sent out for processing. These figures illustrate the calculation.</div><div class="case-content"><div class="stats"><div class="stat"><small>Sent to supplier A</small><b>120 units</b>Two shipments of the same item total 80 + 40 units.</div><div class="stat"><small>Returned by A</small><b>95 units</b>Two deliveries bring back 60 + 35 units.</div><div class="stat"><small>Outstanding</small><b>25 units</b>Subtract returns from dispatches to find the quantity to check.</div></div></div><div class="note">Match both the supplier and the item before comparing quantities.</div><div class="footer"><div>MEOHIN · RECONCILIATION</div><div class="pg">05 / 08</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio · DAILY OPERATIONS</div><div class="brand"><i></i>MEOHIN</div></div><h2>Staff enter movements. Formulas calculate stock.</h2><div class="desc">The workflow is partly automated. Staff record incoming and outgoing quantities, and the workbook updates the totals.</div><div class="case-content"><div class="steps"><div class="row"><b>01</b><strong>Collect counts</strong><span>Warehouse, production and logistics staff reported stock counts regularly.</span></div><div class="row"><b>02</b><strong>Sum by item</strong><span>SUMIF aggregates quantities by item, separating standard and B-grade units.</span></div><div class="row"><b>03</b><strong>Review totals</strong><span>Pivot tables let staff inspect the stock figures they need.</span></div><div class="row"><b>04</b><strong>Document the process</strong><span>I documented where to enter data, how totals work and how to maintain formula cells.</span></div></div></div><div class="note">The summary shows both grades without requiring staff to reconcile every transaction by hand.</div><div class="footer"><div>MEOHIN · DAILY OPERATIONS</div><div class="pg">06 / 08</div></div></section>
+<section class="slide case"><div class="chrome"><div>MEOHIN Portfolio · RESULTS</div><div class="brand"><i></i>MEOHIN</div></div><h2>Smaller discrepancies and a documented process</h2><div class="desc">I changed how items were classified, how the workbook calculated totals and how staff checked quantities.</div><div class="case-content"><div class="stats"><div class="stat"><small>Items audited</small><b>198</b>I organized items by specification and production stage.</div><div class="stat"><small>Count discrepancy</small><b>Under 10 units</b>Discrepancies had reached thousands of units.</div><div class="stat"><small>Software fee</small><b>₩0</b>The workbook replaced the paid inventory service.</div></div></div><div class="note">I documented data entry, ordering, receipts and dispatches so new staff could follow the same procedures.</div><div class="footer"><div>MEOHIN · RESULTS</div><div class="pg">07 / 08</div></div></section>
+<section class="slide slide--hero">
+<div class="chrome"><div>Thank you · MEOHIN</div><div class="brand"><i></i>Inventory Management</div></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+ <h1 class="outro" style="margin-top:0;font-size:28px">Identifying and improving inefficiencies on a manufacturing floor<br><em>Documented from full SKU audit and master-data separation to auto totals and SOPs</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">Audited stock items from ~50 assumed to 198 actual SKUs. Split product, vendor, and process masters from transaction logs across 5 sheets with SUMIF and pivot totals, and delivered vendor reconciliation sheets plus SOP manuals still used internally.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="../../en/index.html">View Web Resume ↗</a></div>
+  <p class="outro-contact">Contact <a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>Verified Outcomes</b></div>
+  <div class="brief"><div><b>Audit</b><span>~50 assumed → 198 actual SKUs organized</span></div><div><b>Design</b><span>5-sheet master/ledger split with auto totals</span></div><div><b>Impact</b><span>4-digit error → under 10, software cost $0</span></div><div><b>SOPs</b><span>Ordering, stock, and CS manuals maintained</span></div></div>
+ </div>
+ </div>
+</div>
+<div class="footer"><div>Minae Hong Portfolio · Inventory Management</div><div><a href="../00_종합_포트폴리오/en.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Summary Deck ↗</a> · <a href="../../en/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Web Resume ↗</a></div></div></section>
 </main></body></html>

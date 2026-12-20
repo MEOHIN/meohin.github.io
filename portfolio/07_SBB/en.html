@@ -133,29 +133,49 @@ h2.headline{margin-top:8px;font-size:30px;font-weight:800;line-height:1.26;lette
 .cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
 .cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
-.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
-.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
-.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:13.5px;color:var(--text-secondary)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;padding:0;gap:0;display:block}
   .slide{break-after:page;page-break-after:always}
 }
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
+.cover-sub{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:var(--text-primary);margin-top:12px;word-break:keep-all}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:center;margin-top:24px}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:18px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.outro-spec .brief span{font-size:14.5px}
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+/* /impeccable-outro-polish */
 </style>
 </head>
 <body>
 <main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 07 / 08 · Study Project</div><div class="brand"><i></i>SBB (SpringBootBoard)</div></div>
+<div class="chrome"><div>Portfolio · Study Project</div><div class="brand"><i></i>SBB (SpringBootBoard)</div></div>
 <div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
  <div>
   <span class="kicker">Spring Boot Intro · Aug – Nov 2022</span>
-  <h1 class="cover-title">From Q&amp;A board fundamentals to HTTPS deploy:<br><em>Spring Boot starting point</em> SBB</h1>
-  <p class="lead" style="margin-top:18px">An introductory Spring Boot study project covering JPA CRUD, Spring Security auth, separated H2/PostgreSQL configs, and AWS Lightsail + Nginx + SSL deployment.</p>
+  <h1 class="cover-title"><em>SBB</em></h1>
+  <p class="cover-sub">Spring Boot Study Board with H2/PostgreSQL Split &amp; Lightsail HTTPS Deploy</p>
+  <p class="lead" style="margin-top:18px">The study project where I first learned Spring Boot—completing the SBB board with JPA CRUD, Spring Security, H2/PostgreSQL separation, and AWS Lightsail + Nginx + SSL deployment.</p>
   <div class="pills" style="margin-top:22px"><span class="pill dot">Java</span><span class="pill dot">Spring Boot</span><span class="pill dot">JPA</span><span class="pill dot">Spring Security</span><span class="pill dot">H2 · PostgreSQL</span><span class="pill dot">AWS Lightsail</span></div>
  </div>
  <div class="spec">
@@ -174,10 +194,10 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   </div>
  </div>
 </div>
-<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="repo">github.com/MEOHIN/springboot-board</div></div></section>
+<div class="footer"><div>MEOHIN Portfolio · Java/Spring Boot Web Dev · Product Engineering Oriented</div><div class="repo">github.com/MEOHIN/springboot-board</div></div></section>
 
-<section class="slide"><div class="chrome"><div>SBB · Study Project</div><div class="brand"><i></i>SBB</div></div><div class="title-block"><span class="kicker">Project Overview</span><h2 class="headline">Completed a full study cycle from Spring basics to DB profiles and SSL deploy</h2></div><div class="slide-body">
-<div class="span-bar">Aug – Nov 2022 · Foundation for TimeTrainer</div>
+<section class="slide"><div class="chrome"><div>SBB · Study Project</div><div class="brand"><i></i>SBB</div></div><div class="title-block"><span class="kicker">Project Overview</span><h2 class="headline">Learned Spring Boot by completing the board and deploying on AWS Lightsail</h2></div><div class="slide-body">
+<div class="span-bar">Aug – Nov 2022 · First Spring Boot study project · Foundation for TimeTrainer</div>
 <div class="grid cols-4">
  <div class="card card--core card--hl"><div class="card-head"><h3 class="as-h4">Board Domain</h3><span class="badge badge--solid">01</span></div>
   <p class="body" style="margin-top:10px">Built Q&amp;A CRUD, search, and pagination across MVC layers.</p><div class="inset" style="margin-top:auto">Features: <strong>Q&amp;A · Search · Paging</strong></div></div>
@@ -231,20 +251,22 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
 </div></div><div class="footer"><div>MEOHIN Portfolio · SBB</div><div class="pg">05 / 06</div></div></section>
 
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 07 / 08 · Java/Spring Boot &amp; AI-Driven Product Engineer</div><div class="brand"><i></i>SBB (SpringBootBoard)</div></div>
+<div class="chrome"><div>Thank you · MEOHIN</div><div class="brand"><i></i>SBB (SpringBootBoard)</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">From Spring Boot intro to HTTPS deploy:<br><em>establishing backend fundamentals</em> in SBB</h2>
- <p class="lead" style="margin-top:18px;max-width:860px">Explore the source code, 128 study blog posts, and connected portfolios below.</p>
- <div class="cta-row"><a class="cta cta--primary" href="https://github.com/MEOHIN/springboot-board">GitHub Repo ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=26&amp;parentCategoryNo=26">128 Blog Posts ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
- <div class="deck-nav">
-  <a href="../00_종합_포트폴리오/en.html"><b>00</b><span>Summary Portfolio</span><em>Backend · Delivery · AI</em></a>
-  <a href="../02_TimeTrainer/en.html"><b>02</b><span>TimeTrainer</span><em>1:N Schema · SQL · AWS</em></a>
-  <a href="../06_MEBOARD/en.html"><b>06</b><span>MEBOARD</span><em>19-Day CRUD · JPA</em></a>
-  <a class="cur" href="../07_SBB/en.html"><b>07</b><span>SBB</span><em>Spring Intro · H2/PG</em></a>
+ <h1 class="outro" style="margin-top:0;font-size:28px">A study project for learning Spring Boot through a Q&amp;A board<br><em>A starting point spanning feature development through AWS Lightsail deployment</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">Implemented post/comment CRUD, search, paging, Spring Security authorization, and BCrypt password hashing. Separated dev DB (H2) from prod DB (PostgreSQL), deployed behind Nginx with SSL on AWS Lightsail, and documented 128 study logs.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="https://github.com/MEOHIN/springboot-board" target="_blank" rel="noopener">GitHub Repo ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/PostList.naver?blogId=meohin&amp;from=postList&amp;categoryNo=26&amp;parentCategoryNo=26" target="_blank" rel="noopener">128 Dev Posts ↗</a></div>
+  <p class="outro-contact">Contact <a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>Verified Outcomes</b></div>
+  <div class="brief"><div><b>Core</b><span>Post/comment CRUD, search, paging &amp; BCrypt</span></div><div><b>DB Split</b><span>H2 for development, PostgreSQL for production</span></div><div><b>Deploy</b><span>AWS Lightsail, Nginx reverse proxy &amp; SSL</span></div><div><b>Logs</b><span>2022.08 ~ 11 · 128 documented study posts</span></div></div>
+ </div>
  </div>
 </div>
-<div class="footer"><div>MEOHIN Portfolio · SBB</div><div><a href="./index.html" style="border-bottom:1px solid var(--border-core)">한국어 버전</a></div></div></section>
+<div class="footer"><div>Minae Hong Portfolio · SBB</div><div><a href="../00_종합_포트폴리오/en.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Summary Deck ↗</a> · <a href="../../en/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Web Resume ↗</a></div></div></section>
 </main>
 </body>
 </html>

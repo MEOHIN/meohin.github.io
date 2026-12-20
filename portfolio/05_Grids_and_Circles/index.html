@@ -144,30 +144,75 @@ h2.headline{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;lette
 .cta--primary{background:var(--accent-primary);color:var(--text-on-primary)}
 .cta--ghost{border:1px solid var(--border-core);color:var(--accent-primary-soft);background:var(--surface-card)}
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.deck-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.deck-nav a{display:block;border:1px solid var(--border-subtle);border-radius:12px;padding:12px 14px}
-.deck-nav a.cur{border-color:var(--border-core);background:var(--surface-tint)}
-.deck-nav b{display:block;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.deck-nav span{display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
-.deck-nav em{display:block;margin-top:2px;font-style:normal;font-size:14px;color:var(--text-secondary)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;padding:0;gap:0;display:block}
   .slide{break-after:page;page-break-after:always}
 }
 main{display:flex;flex-direction:column;align-items:center;gap:28px}
+.cover-sub{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:var(--text-primary);margin-top:12px;word-break:keep-all}
+.outro-grid{display:grid;grid-template-columns:58fr 42fr;gap:40px;align-items:center;margin-top:24px}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:18px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14px}
+.outro-spec .brief{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.outro-spec .brief span{font-size:14.5px}
+/* impeccable-outro-polish */
+::selection{background:color-mix(in srgb,var(--accent-primary-soft,var(--accent-primary)) 30%,transparent);color:var(--text-hero,#ffffff)}
+a:focus-visible{outline:2px solid var(--accent-primary-soft,var(--accent-primary));outline-offset:3px;border-radius:6px}
+.cta{transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.footer a,.outro-contact a{text-underline-offset:4px}
+.outro-grid{display:grid;grid-template-columns:56fr 44fr;gap:40px;align-items:start;margin-top:26px}
+.outro-grid .lead{margin-top:2px;line-height:1.62}
+.outro-grid .cta-row{flex-wrap:wrap;margin-top:22px}
+.outro-contact{margin-top:16px;font-size:15px;color:var(--text-secondary)}
+.outro-contact a{margin-left:6px;color:var(--text-primary);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.outro-spec .spec-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.outro-spec .brief{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.outro-spec .brief > div{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);align-items:baseline}
+.outro-spec .brief > div:first-child{border-top:none}
+.outro-spec .brief span{font-size:14.5px;line-height:1.45}
+h1.outro{font-weight:800;letter-spacing:-.025em;line-height:1.32;max-width:980px;text-wrap:balance}
+.outro-spec .brief b{color:#fda4af}
+/* /impeccable-outro-polish */
+/* overview-slide */
+.card.tight{padding:18px 20px}
+.summary{margin-top:0;background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;padding:12px 18px;font-size:15.5px;color:var(--text-secondary)}
+.summary strong{color:var(--accent-secondary)}
+.fnodes{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:stretch;margin-top:12px}
+.fnode{background:var(--surface-inset);border:1px solid var(--border-subtle);border-radius:12px;padding:10px 10px;text-align:center}
+.fnode.core{border-color:var(--border-core);background:var(--surface-tint)}
+.fnode b{display:block;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.fnode span{display:block;margin-top:2px;font-size:15.5px;font-weight:700;color:var(--text-primary)}
+.fnode em{display:block;font-style:normal;font-size:13.5px;color:var(--text-secondary);margin-top:2px}
+.farrow{display:flex;align-items:center;justify-content:center;color:var(--accent-primary-soft);font-size:17px}
+.plist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.card>.plist,.team-card>.plist{flex:1;justify-content:space-evenly}
+.plist li b{display:block;font-size:15.5px;font-weight:700;line-height:1.35;color:var(--text-primary)}
+.plist li span{display:block;font-size:14.5px;line-height:1.45;color:var(--text-secondary);text-wrap:pretty}
+.plist li.muted b{color:var(--text-secondary);font-weight:600}
+.plist li.muted span{color:var(--text-muted)}
+.ov-title{font-size:17px;font-weight:700;color:var(--text-primary);margin-top:8px;line-height:1.35}
+.ov-desc{font-size:14.5px;line-height:1.5;color:var(--text-secondary);margin-top:6px;text-wrap:pretty}
+.team-card{background:var(--surface-card);border:1px solid var(--border-subtle);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column}
+.chrome-r{display:flex;align-items:center;gap:16px}
+.badge--own{background:var(--surface-tint);color:var(--accent-primary-soft);border:1px solid var(--border-core)}
+.fnode.core b{color:#c7d2fe}.fnode.core em{color:#e0e7ff}
+/* /overview-slide */
 </style>
 </head>
 <body>
 <main>
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 05 / 08 · 5명 팀 프로젝트</div><div class="brand"><i></i>Grids &amp; Circles</div></div>
+<div class="chrome"><div>Portfolio · 5명 팀 프로젝트</div><div class="brand"><i></i>Grids &amp; Circles</div></div>
 <div style="flex:1;display:grid;grid-template-columns:57fr 43fr;gap:40px;align-items:center;margin-top:12px">
  <div>
   <span class="kicker">데브코스 1차 프로젝트 · 2025.07.15 ~ 07.22</span>
-  <h1 class="cover-title">Claude 활용 UI 연동과 백엔드 수정을 병행한<br><em>카페 주문 관리</em> Grids &amp; Circles</h1>
+  <h1 class="cover-title"><em>Grids &amp; Circles</em></h1>
+  <p class="cover-sub">Claude 활용 Next.js 화면 연동과 이미지 업로드 백엔드 수정</p>
   <p class="lead" style="margin-top:18px">고객 장바구니 주문과 관리자 메뉴·주문·매출 통계를 제공하는 서비스입니다. Claude로 Next.js 프론트엔드를 구현하고, 이미지 업로드용 Spring Boot 백엔드를 일부 수정했습니다.</p>
-  <div class="pills" style="margin-top:22px"><span class="pill dot">Next.js 15.3</span><span class="pill dot">TypeScript</span><span class="pill dot">Tailwind CSS</span><span class="pill dot">Claude</span><span class="pill dot">Spring Boot (일부)</span></div>
+  <div class="pills" style="margin-top:22px"><span class="pill dot">Next.js</span><span class="pill dot">TypeScript</span><span class="pill dot">Tailwind CSS</span><span class="pill dot">Claude</span><span class="pill dot">Spring Boot (일부)</span></div>
  </div>
  <div class="spec">
   <div class="spec-head"><b>Frontend · BE 일부 · 홍민애</b><span class="badge badge--outline">5명 팀 프로젝트</span></div>
@@ -185,7 +230,20 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   </div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="repo">github.com/prgrms-be-devcourse/NBE6-8-1-Team2</div></div></section>
+<div class="footer"><div>홍민애 포트폴리오 · Java/Spring Boot 웹 개발 · Product Engineering 지향</div><div class="repo">github.com/prgrms-be-devcourse/NBE6-8-1-Team2</div></div></section>
+
+<section class="slide"><div class="chrome"><div class="sec">Grids &amp; Circles · 5명 팀 프로젝트</div><div class="chrome-r"><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div><div class="brand"><i></i>Grids &amp; Circles</div></div></div>
+<div class="title-block"><h2 class="headline">Grids &amp; Circles는 카페 메뉴·주문과 일일 매출을 관리하는 서비스입니다</h2></div>
+<div class="slide-body">
+<div style="display:grid;grid-template-rows:auto 1fr auto;gap:16px;flex:1;min-height:0">
+ <div class="grid" style="grid-template-columns:1fr 1fr;flex:none">
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">진행 배경</span><h3 class="ov-title">주어진 요구사항을 기간 안에 구현하기 위해 프론트엔드와 백엔드를 함께 맡았습니다.</h3><p class="ov-desc">백엔드 과정이었지만 프론트엔드 담당이 필요해 풀스택 지향 관점으로 화면 구현을 맡았고, 일정 완수를 위해 팀원을 도우며 이미지 업로드 백엔드 수정까지 병행했습니다.</p></div>
+  <div class="card tight"><span class="badge badge--neutral" style="align-self:flex-start">사용 흐름</span><div class="fnodes"><div class="fnode"><b>01</b><span>메뉴 탐색</span><em>장바구니 담기</em></div><div class="farrow">&#8594;</div><div class="fnode core"><b>02</b><span>주문·결제</span><em>API 연동</em></div><div class="farrow">&#8594;</div><div class="fnode"><b>03</b><span>매출 집계</span><em>관리자 대시보드</em></div></div></div>
+ </div>
+ <div class="grid cols-3"><div class="team-card"><div class="card-head"><h3 style="font-size:16.5px;font-weight:600;color:var(--text-secondary)">백엔드 기반 · 배치</h3><span class="badge badge--neutral">팀원 담당</span></div><ul class="plist"><li class="muted"><b>인증·명세</b><span>Spring Security·JWT 인증 및 Swagger 명세 구성</span></li><li class="muted"><b>일일 매출 배치</b><span><code>@Scheduled</code> 14시 기준 매출 집계 작업</span></li></ul></div><div class="card tight is-own"><div class="card-head"><h3 style="font-size:16.5px;font-weight:700;color:var(--text-primary)">프론트엔드 화면 연동</h3><span class="badge badge--own">담당</span></div><ul class="plist"><li><b>고객 주문 화면</b><span>Claude 활용 Next.js·TypeScript 장바구니·주문 UI</span></li><li><b>관리자 화면</b><span>메뉴·주문 내역·매출 통계 화면 구성</span></li><li><b>REST API 연동</b><span>팀 명세(Swagger) 기준 요청·응답 연결</span></li></ul></div><div class="card tight is-own"><div class="card-head"><h3 style="font-size:16.5px;font-weight:700;color:var(--text-primary)">이미지 업로드 BE 수정</h3><span class="badge badge--own">담당</span></div><ul class="plist"><li><b>컨트롤러 수정</b><span>메뉴 이미지 업로드용 Spring Boot 컨트롤러 조정</span></li><li><b>설정·필드 보완</b><span>업로드 설정 및 이미지 필드 처리 일부 수정</span></li></ul></div></div>
+ <div class="summary"><strong>대상</strong> 카페 고객 및 매장 관리자 &nbsp;·&nbsp; <strong>과정</strong> 5명 팀 프로젝트(2025.07.15 ~ 07.22), AI 활용 화면 연동과 업로드 경계 수정</div>
+</div>
+</div><div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div class="pg">02 / 07</div></div></section>
 
 <section class="slide"><div class="chrome"><div>Grids &amp; Circles · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Ownership</span><h2 class="headline">프론트엔드 메뉴·주문·매출 화면과 이미지 업로드 백엔드를 맡았습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:60fr 40fr">
@@ -201,9 +259,9 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   <div class="team-row"><div class="t"><span class="role-code">SEC</span>인증과 권한</div><div class="d">Spring Security·JWT(Header Access / HttpOnly Cookie Refresh)</div></div>
   <div class="team-row"><div class="t"><span class="role-code">DOC</span>API 명세</div><div class="d">SpringDoc OpenAPI(사용자·관리자 API 문서화)</div></div>
   <div class="team-row"><div class="t"><span class="role-code">JOB</span>일일 주문 집계</div><div class="d"><code>@Scheduled</code> 기반 14시 일일 주문 처리 작업</div></div>
-  <div class="team-row"><div class="t"><span class="role-code">DB</span>도메인 백엔드</div><div class="d">Java 21, Spring Boot 3.5.3, JPA, MySQL</div></div>
+  <div class="team-row"><div class="t"><span class="role-code">DB</span>도메인 백엔드</div><div class="d">Java, Spring Boot.3, JPA, MySQL</div></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div class="pg">02 / 06</div></div></section>
+</div></div><div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div class="pg">03 / 07</div></div></section>
 
 <section class="slide"><div class="chrome"><div>Grids &amp; Circles · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">API &amp; Integration</span><h2 class="headline">사용자·관리자 API 명세를 기준으로 화면과 요청 흐름을 맞췄습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:1fr 1fr">
@@ -213,7 +271,7 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   <div class="frame"><img src="assets/api_admin.png" alt="관리자 API 명세: 메뉴 CRUD, 이미지, 매출 조회"></div></div>
 </div>
 <div class="summary">OpenAPI 명세에 맞춰 <strong>Authorization 헤더와 HttpOnly 쿠키 기반 인증 흐름</strong>을 프론트엔드 요청 클라이언트에 반영했습니다.</div>
-</div><div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div class="pg">03 / 06</div></div></section>
+</div><div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div class="pg">04 / 07</div></div></section>
 
 <section class="slide"><div class="chrome"><div>Grids &amp; Circles · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Implementation</span><h2 class="headline">AI 도구로 화면을 구현하고 업로드 경계의 백엔드 수정을 맞췄습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:50fr 50fr;gap:20px">
@@ -221,13 +279,13 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
   <div class="frame"><img src="assets/order_history_ui.png" alt="Grids &amp; Circles Next.js 내 주문 내역 화면"></div></div>
  <div class="stack" style="grid-template-rows:repeat(3,auto);gap:10px;align-content:space-between">
   <div class="card card--core is-own" style="padding:14px 16px"><div class="card-head"><h3 class="as-h4">Claude 기반 UI 구현</h3><span class="badge badge--outline">담당</span></div>
-   <p class="compact" style="margin-top:6px;font-size:14px;line-height:1.5">Next.js 15.3.5 App Router와 TypeScript로 고객 장바구니·주문 화면과 관리자 메뉴·매출 화면을 구현하고, Framer Motion과 React Toastify로 상태 피드백을 구성했습니다.</p></div>
+   <p class="compact" style="margin-top:6px;font-size:14px;line-height:1.5">Next.js.5 App Router와 TypeScript로 고객 장바구니·주문 화면과 관리자 메뉴·매출 화면을 구현하고, Framer Motion과 React Toastify로 상태 피드백을 구성했습니다.</p></div>
   <div class="card is-own" style="padding:14px 16px"><div class="card-head"><h3 class="as-h4">이미지 업로드 BE 수정</h3><span class="badge badge--outline">담당</span></div>
    <p class="compact" style="margin-top:6px;font-size:14px;line-height:1.5">관리자 메뉴 등록 화면에서 이미지 파일이 정상 전송·저장되도록 백엔드 컨트롤러, Multipart 설정, 이미지 필드 처리를 수정했습니다(<code>1630eb7</code>, <code>043cd1b</code>).</p></div>
   <div class="card" style="padding:14px 16px"><div class="card-head"><h3 class="as-h4">팀 백엔드 구성과의 경계</h3><span class="badge badge--neutral">팀원 담당</span></div>
    <p class="compact" style="margin-top:6px;font-size:14px;line-height:1.5">USER·ADMIN 접근 제어와 JWT 토큰 발급, OpenAPI 문서화, 14시 <code>@Scheduled</code> 일일 작업(02:00~14:00 매출 집계)은 팀 백엔드 구현입니다.</p></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div class="pg">04 / 06</div></div></section>
+</div></div><div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div class="pg">05 / 07</div></div></section>
 
 <section class="slide"><div class="chrome"><div>Grids &amp; Circles · 5명 팀 프로젝트</div><div class="legend"><span><i class="own"></i>담당 범위</span><span><i class="team"></i>팀원 담당</span></div></div><div class="title-block"><span class="kicker">Retrospective &amp; Next</span><h2 class="headline">AI 활용 속도 위에서 코드 검토·검증 역량을 확장했습니다</h2></div><div class="slide-body">
 <div class="grid" style="grid-template-columns:48fr 52fr">
@@ -239,26 +297,28 @@ main{display:flex;flex-direction:column;align-items:center;gap:28px}
  </div>
  <div class="stack" style="grid-template-rows:repeat(3,1fr)">
   <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--1">01</div><div><h3 class="as-h4">코드 검토 기준 강화</h3><p class="compact" style="margin-top:4px">AI로 생성한 React 코드의 상태 흐름과 API 에러 처리를 검토해 설명 가능하게 정리했습니다.</p></div></div></div>
-  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">백엔드 주도 프로젝트로 확장</h3><p class="compact" style="margin-top:4px">이후 BOOKBOOK·SSOUL에서는 Spring Boot 백엔드 도메인 API와 상태 정합성, 테스트 작성을 주도했습니다.</p></div></div></div>
+  <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--2">02</div><div><h3 class="as-h4">백엔드 API 협업 프로젝트로 확장</h3><p class="compact" style="margin-top:4px">이후 BOOKBOOK·SSOUL에서는 Spring Boot 백엔드 도메인 API와 상태 정합성, 테스트 작성을 담당했습니다.</p></div></div></div>
   <div class="card"><div class="row" style="gap:14px;flex-wrap:nowrap"><div class="num num--3">03</div><div><h3 class="as-h4">AI 워크플로우 내재화</h3><p class="compact" style="margin-top:4px">2026년 12월 Threads 자동화 도구에서는 설계 기준 확정과 테스트 검증을 앞세운 AI 협업 방식으로 발전시켰습니다.</p></div></div></div>
  </div>
-</div></div><div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div class="pg">05 / 06</div></div></section>
+</div></div><div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div class="pg">06 / 07</div></div></section>
 
 <section class="slide slide--hero">
-<div class="chrome"><div>Portfolio 05 / 08 · Java/Spring Boot &amp; AI 기반 Product Engineer</div><div class="brand"><i></i>Grids &amp; Circles</div></div>
+<div class="chrome"><div>Thank you · MEOHIN</div><div class="brand"><i></i>Grids &amp; Circles</div></div>
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
- <span class="kicker">Thank you</span>
- <h2 class="outro" style="margin-top:16px">프론트-백엔드 연동 경계를 잇고,<br><em>AI 활용 개발의 출발점</em>이 된 프로젝트</h2>
- <p class="lead" style="margin-top:18px;max-width:860px">팀 저장소와 연관된 프로젝트 상세 덱을 아래 링크에서 확인할 수 있습니다.</p>
- <div class="cta-row"><a class="cta cta--primary" href="https://github.com/prgrms-be-devcourse/NBE6-8-1-Team2">GitHub 저장소 ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/meohin">기술 블로그 ↗</a><a class="cta cta--ghost" href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></div>
- <div class="deck-nav">
-  <a href="../00_종합_포트폴리오/index.html"><b>00</b><span>종합 포트폴리오</span><em>백엔드 · 제품 실행 · AI 요약</em></a>
-  <a href="../03_Threads_자동화도구/index.html"><b>03</b><span>Threads 자동화 도구</span><em>기획 · AI 초안 · 검증 · 제품화</em></a>
-  <a href="../04_BOOKBOOK/index.html"><b>04</b><span>BOOKBOOK</span><em>기획 주도 · 반납 정합성 · Kotlin</em></a>
-  <a class="cur" href="../05_Grids_and_Circles/index.html"><b>05</b><span>Grids &amp; Circles</span><em>Claude FE · 이미지 업로드 BE</em></a>
+ <h1 class="outro" style="margin-top:0;font-size:31px">카페 메뉴와 주문 관리 서비스<br><em>AI 도구로 프론트엔드 화면을 구현하고 백엔드 수정까지 병행해<br>주어진 요구사항을 기간 안에 완성한 프로젝트입니다.</em></h1>
+ <div class="outro-grid">
+ <div>
+  <p class="lead">Claude를 활용해 Next.js와 TypeScript로 메뉴, 주문, 매출 화면 UI를 구현하고 백엔드 API 명세에 맞춰 연동했습니다. 메뉴 이미지 업로드에 필요한 Spring Boot 컨트롤러, 설정, 이미지 필드 처리를 함께 수정하며 API 경계를 맞췄습니다.</p>
+  <div class="cta-row"><a class="cta cta--primary" href="https://github.com/prgrms-be-devcourse/NBE6-8-1-Team2" target="_blank" rel="noopener">GitHub 저장소 ↗</a><a class="cta cta--ghost" href="https://blog.naver.com/meohin" target="_blank" rel="noopener">기술 블로그 ↗</a></div>
+  <p class="outro-contact">연락처 <a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></p>
+ </div>
+ <div class="spec outro-spec">
+  <div class="spec-head"><b>이 프로젝트에서 확인한 것</b></div>
+  <div class="brief"><div><b>UI 연동</b><span>Claude 활용 Next.js·TypeScript 메뉴·주문·매출 화면</span></div><div><b>BE 수정</b><span>이미지 업로드용 Spring Boot 컨트롤러·설정 수정</span></div><div><b>API 계약</b><span>팀 명세(Swagger) 기준으로 요청·응답 연결</span></div><div><b>기간 · 팀</b><span>2025.07.15 ~ 07.22 · 5명 팀 프로젝트</span></div></div>
+ </div>
  </div>
 </div>
-<div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div></div></div></section>
+<div class="footer"><div>홍민애 포트폴리오 · Grids &amp; Circles</div><div><a href="../00_종합_포트폴리오/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">종합 포트폴리오 ↗</a> · <a href="../../index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">웹 이력서 ↗</a></div></div></section>
 </main>
 </body>
 </html>
