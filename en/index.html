@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="MEOHIN (Minae Hong) — Java/Spring Boot Web Developer focused on Product Engineering. Experience, Threads automation, SSOUL, TimeTrainer, SQLD & portfolio.">
+<meta name="description" content="MEOHIN (Minae Hong) — Java/Spring Boot Web Developer focused on Product Engineering. Experience, Voice Worklog, Threads automation, SSOUL, TimeTrainer, SQLD & portfolio.">
 <meta name="robots" content="index, follow">
 <title>MEOHIN | Java/Spring Boot Web Developer · Product Engineering Oriented</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -94,7 +94,7 @@
       "name": "MEOHIN | Java/Spring Boot Web Developer · Product Engineering Oriented",
       "isPartOf": { "@id": "https://meohin.github.io/#website" },
       "mainEntity": { "@id": "https://meohin.github.io/#person" },
-      "dateModified": "2026-12-20"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "ItemList",
@@ -547,7 +547,7 @@ strong{color:var(--ink);font-weight:700}
 
       <div class="r-summary">
         <p>Web developer building skills to keep pace with a changing engineering environment through continuous learning and projects. Starting from product planning and vendor coordination, I expanded into Java/Spring Boot backend development, deployment, and debugging, and now approach software from a product engineering perspective that connects planning, implementation, verification, and deployment in the AI era.</p>
-        <p>Recently passed SQLD and preparing for the Engineer Information Processing exam early next year. After organizing specifications and approval rules upfront, I prototyped a Threads post automation tool with Claude Code (262 passing backend tests) and am refining UX from hands-on use.</p>
+        <p>Recently passed SQLD and preparing for the Engineer Information Processing exam early next year. After organizing specifications and approval rules upfront, I prototyped a Threads post automation tool with Claude Code (262 passing backend tests) and am refining UX from hands-on use. I also completed the MVP of Voice Worklog, which fills a daily work log from speech.</p>
       </div>
 
       <dl class="kpi-strip">
@@ -628,6 +628,25 @@ strong{color:var(--ink);font-weight:700}
       </div>
 
       <div class="entry-list">
+        <article class="entry">
+          <div class="entry-period">2026.12<span class="sub-meta">Personal Project · MVP Complete</span></div>
+          <div>
+            <div class="entry-head">
+              <h3>Voice Worklog — Web App That Fills a Daily Work Log from Speech</h3>
+            </div>
+            <div class="entry-role">Product Spec · Design · Verification (Implementation via Claude Code)</div>
+            <div class="entry-links">
+              <a class="inline-link inline-link--neutral" href="https://github.com/MEOHIN/voice-worklog" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="inline-link inline-link--neutral" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">Demo (89s, Korean) ↗</a>
+            </div>
+            <ul class="bullets">
+              <li>Completed an MVP that transcribes recordings (OpenAI STT), sorts them into work-log sections (Claude API), and supports editing, carry-over, search, and PDF export (Python/FastAPI, SQLite, Next.js/TypeScript)</li>
+              <li>Added server-side checks that the evidence quoted by the model actually appears in the transcript, with a status per item; isolated STT, LLM, and PDF behind ports and adapters so the app runs and tests without API keys</li>
+              <li>Documented the design with 12 ADRs; GitHub Actions runs tests (65 backend <code>pytest</code> cases), lint, type checks, and builds on every push, and only passing commits deploy to a personal server, with rollback of version and DB on failure</li>
+            </ul>
+          </div>
+        </article>
+
         <article class="entry">
           <div class="entry-period">2026.12 ~ Present<span class="sub-meta">Personal Project</span></div>
           <div>
@@ -766,16 +785,16 @@ strong{color:var(--ink);font-weight:700}
           <tr>
             <th>Testing &amp; QA</th>
             <td><code>@WebMvcTest</code>, <code>pytest</code>, Exception-Chain Tracing, QA Test Case Design</td>
-            <td>SSOUL 4 controller tests; Threads Automation 262 isolated <code>pytest</code> cases; ReadingPercent 80-screen QA; Emart Mall 83-TC QA report</td>
+            <td>SSOUL 4 controller tests; Threads Automation 262 isolated <code>pytest</code> cases; Voice Worklog 65 <code>pytest</code> cases; ReadingPercent 80-screen QA; Emart Mall 83-TC QA report</td>
           </tr>
           <tr>
             <th>AI &amp; Automation</th>
             <td>Claude Code, Codex CLI, Python, FastAPI, SQLAlchemy, Alembic, Selenium</td>
-            <td>Threads Automation spec &amp; Claude Code prototype verification; Grids &amp; Circles Next.js FE; BOOKBOOK Kotlin migration; MyBrains 4 web crawlers</td>
+            <td>Threads Automation spec &amp; Claude Code prototype verification; Voice Worklog STT/LLM integration &amp; evidence checks; Grids &amp; Circles Next.js FE; BOOKBOOK Kotlin migration; MyBrains 4 web crawlers</td>
           </tr>
           <tr>
             <th>Frontend · Infra · Ops</th>
-            <td>Next.js, TypeScript, Thymeleaf, HTML5/CSS3, AWS Lightsail, AWS S3, Nginx, Git/GitHub/GitLab, Figma, WBS</td>
+            <td>Next.js, TypeScript, Thymeleaf, HTML5/CSS3, AWS Lightsail, AWS S3, Nginx, Git/GitHub/GitLab, GitHub Actions, Figma, WBS</td>
             <td>TimeTrainer &amp; SBB Lightsail/Nginx/SSL deployment; SSOUL S3 config debugging; 2-vendor WBS delivery; Jang-i Google Sheets inventory system</td>
           </tr>
         </tbody>

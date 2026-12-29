@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Java/Spring Boot 백엔드 개발자 MEOHIN(홍민애)의 이력서 및 기술 경력 요약. 경력(마이브레인즈, (주)장이), 프로젝트(Threads 게시물 자동화 도구, SSOUL, BOOKBOOK, TimeTrainer), SQLD, 기술 스택 및 포트폴리오를 제공합니다.">
+<meta name="description" content="Java/Spring Boot 백엔드 개발자 MEOHIN(홍민애)의 이력서 및 기술 경력 요약. 경력(마이브레인즈, (주)장이), 프로젝트(음성 업무일지, Threads 게시물 자동화 도구, SSOUL, BOOKBOOK, TimeTrainer), SQLD, 기술 스택 및 포트폴리오를 제공합니다.">
 <meta name="robots" content="index, follow">
 <title>MEOHIN | Java/Spring Boot 웹 개발자 · Product Engineering 지향</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -94,7 +94,7 @@
       "name": "MEOHIN | Java/Spring Boot 웹 개발자 · Product Engineering 지향",
       "isPartOf": { "@id": "https://meohin.github.io/#website" },
       "mainEntity": { "@id": "https://meohin.github.io/#person" },
-      "dateModified": "2026-12-20"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "ItemList",
@@ -547,7 +547,7 @@ strong{color:var(--ink);font-weight:700}
 
       <div class="r-summary">
         <p>변화하는 개발 환경이 요구하는 역량을 갖추기 위해 학습과 프로젝트를 이어 온 개발자입니다. 서비스 기획과 외주 출시 협업에서 출발해 Java와 Spring Boot 기반 백엔드 구현, 배포, 오류 추적으로 영역을 넓혔으며, AI가 코드를 작성하는 시대에 구현을 넘어 기획과 검증, 배포까지 함께 살피는 프로덕트 엔지니어 관점으로 준비하고 있습니다.</p>
-        <p>최근에는 SQLD에 합격하고 내년 초 정보처리기사 취득을 준비하고 있으며, 기획과 승인 조건을 정리한 뒤 코딩 에이전트(Claude Code)로 구현한 Threads 게시물 자동화 도구에서 백엔드 테스트 262개 통과를 확인하고 실사용하며 개선점을 찾고 있습니다.</p>
+        <p>최근에는 SQLD에 합격하고 내년 초 정보처리기사 취득을 준비하고 있으며, 기획과 승인 조건을 정리한 뒤 코딩 에이전트(Claude Code)로 구현한 Threads 게시물 자동화 도구에서 백엔드 테스트 262개 통과를 확인하고 실사용하며 개선점을 찾고 있습니다. 말로 기록하면 업무일지 양식을 채워 주는 음성 업무일지도 MVP까지 완성했습니다.</p>
       </div>
 
       <dl class="kpi-strip">
@@ -628,6 +628,25 @@ strong{color:var(--ink);font-weight:700}
       </div>
 
       <div class="entry-list">
+        <article class="entry">
+          <div class="entry-period">2026.12<span class="sub-meta">개인 프로젝트 · MVP 완성</span></div>
+          <div>
+            <div class="entry-head">
+              <h3>음성 업무일지 — 말로 기록하면 업무일지 양식을 채워 주는 웹 앱</h3>
+            </div>
+            <div class="entry-role">기획 · 설계 · 검증 (구현 Claude Code)</div>
+            <div class="entry-links">
+              <a class="inline-link inline-link--neutral" href="https://github.com/MEOHIN/voice-worklog" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="inline-link inline-link--neutral" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">데모 영상 (89초) ↗</a>
+            </div>
+            <ul class="bullets">
+              <li>녹음을 받아 적고(OpenAI STT) 업무일지 칸별로 분류해(Claude API) 수정·이월·검색·PDF 저장까지 잇는 웹 앱 MVP 완성(Python·FastAPI, SQLite, Next.js·TypeScript)</li>
+              <li>모델이 제시한 근거 문장이 받아 적은 글에 실제로 있는지 서버 코드로 대조해 항목별 상태 표시, STT·LLM·PDF를 Port/Adapter로 분리해 API 키 없이 실행·테스트 가능</li>
+              <li>설계 문서와 ADR 12개 정리, 푸시마다 GitHub Actions로 테스트(백엔드 <code>pytest</code> 65개)·린트·타입·빌드 검사 후 통과한 커밋만 개인 서버에 자동 반영, 실패 시 이전 버전과 DB로 복구</li>
+            </ul>
+          </div>
+        </article>
+
         <article class="entry">
           <div class="entry-period">2026.12 ~ 진행 중<span class="sub-meta">개인 프로젝트</span></div>
           <div>
@@ -766,16 +785,16 @@ strong{color:var(--ink);font-weight:700}
           <tr>
             <th>Testing &amp; QA</th>
             <td><code>@WebMvcTest</code>, <code>pytest</code>, 예외 체인 추적, QA 테스트 케이스 설계</td>
-            <td>SSOUL 컨트롤러 테스트 4건, Threads 자동화 도구 <code>pytest</code> 262개 격리 검증, 리딩퍼센트 80개 화면 검수, 이마트몰 앱·웹 83개 TC 보고서</td>
+            <td>SSOUL 컨트롤러 테스트 4건, Threads 자동화 도구 <code>pytest</code> 262개 격리 검증, 음성 업무일지 <code>pytest</code> 65개, 리딩퍼센트 80개 화면 검수, 이마트몰 앱·웹 83개 TC 보고서</td>
           </tr>
           <tr>
             <th>AI &amp; Automation</th>
             <td>Claude Code, Codex CLI, Python, FastAPI, SQLAlchemy, Alembic, Selenium</td>
-            <td>Threads 자동화 도구 기획·설계 기준 확정 및 Claude Code 초안 검증, Grids &amp; Circles FE 구현, BOOKBOOK Kotlin 전환, 마이브레인즈 크롤러 4건</td>
+            <td>Threads 자동화 도구 기획·설계 기준 확정 및 Claude Code 초안 검증, 음성 업무일지 STT·LLM 연동과 근거 검증, Grids &amp; Circles FE 구현, BOOKBOOK Kotlin 전환, 마이브레인즈 크롤러 4건</td>
           </tr>
           <tr>
             <th>Frontend · Infra · Ops</th>
-            <td>Next.js, TypeScript, Thymeleaf, HTML5/CSS3, AWS Lightsail, AWS S3, Nginx, Git/GitHub/GitLab, Figma, WBS</td>
+            <td>Next.js, TypeScript, Thymeleaf, HTML5/CSS3, AWS Lightsail, AWS S3, Nginx, Git/GitHub/GitLab, GitHub Actions, Figma, WBS</td>
             <td>TimeTrainer·sbb Lightsail·Nginx·SSL 배포, SSOUL S3 연동 오류 복구, 외주 2곳 WBS·문서화 관리, (주)장이 Google Sheets 재고 체계화</td>
           </tr>
         </tbody>
