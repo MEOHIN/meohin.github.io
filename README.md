@@ -22,6 +22,7 @@ Java/Spring Boot 웹 개발자 · Product Engineering 지향 **MEOHIN(홍민애)
 | 06 | MEBOARD (6장) | `portfolio/06_MEBOARD/` |
 | 07 | SBB / SpringBootBoard (6장) | `portfolio/07_SBB/` |
 | 08 | 제조 현장 재고 관리 개선 (8장) | `portfolio/08_Inventory/` |
+| 09 | VOICE-WORKLOG / 음성 업무일지 (9장) | `portfolio/09_voice-worklog/` |
 
 ## 저장소 구조
 
@@ -29,7 +30,7 @@ Java/Spring Boot 웹 개발자 · Product Engineering 지향 **MEOHIN(홍민애)
 .
 ├── index.html          # 국문 이력서 메인 페이지
 ├── en/index.html       # 영문 이력서 페이지
-├── portfolio/          # 프로젝트별 국문·영문 포트폴리오 덱 (00 ~ 08)
+├── portfolio/          # 프로젝트별 국문·영문 포트폴리오 덱 (00 ~ 09)
 ├── assets/             # Open Graph 이미지 등 공용 정적 자원
 ├── 404.html            # 404 안내 페이지
 ├── favicon.ico         # 파비콘 (ICO)
