@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="lavender-champagne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>VOICE-WORKLOG 음성 업무일지 포트폴리오 — STT·LLM·원문 대조 | MEOHIN</title>
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/09_voice-worklog/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/09_voice-worklog/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/09_voice-worklog/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="lavender-champagne"] {
+  --canvas-viewport:#0b0c10; --canvas-hero:#121318; --canvas-slide:#16181d;
+  --surface-card:#1f2229; --surface-inset:#16181d;
+  --surface-core-start:#1f1c30; --surface-core-end:#29253e;
+  --surface-tint:#251e38; --surface-badge-secondary:#2b261d; --surface-before:#2a191e;
+  --border-card:#2c2f35; --border-subtle:#303339; --border-core:#4c3a7d; --border-badge-gold:#52472d;
+  --accent-primary:#744ce6; --accent-primary-soft:#c4b5fd;
+  --accent-secondary:#f3e5ab; --accent-tertiary:#d6333f; --accent-tertiary-soft:#fca5a5;
+  --text-hero:#ffffff; --text-primary:#f5f6f8; --text-secondary:#b8c0ce; --text-muted:#949db0;
+  --text-code:#d4ccf7; --text-on-primary:#ffffff; --text-on-soft:#171226;
+  --text-on-secondary:#241e10; --text-on-tertiary:#ffffff;
+  --media-bg:#121318; --code-bg:#121318; --hl-row:rgba(196,181,253,.10); --selection:rgba(116,76,230,.35);
+  --glow-1:rgba(116,76,230,.22); --glow-2:rgba(214,51,63,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",D2Coding,monospace;font-size:.92em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 88% 12%,var(--glow-1),transparent 65%),
+             radial-gradient(560px 400px at 12% 92%,var(--glow-2),transparent 65%)}
+.slide--hero>*{position:relative}
+
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.25;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
+.chrome--foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--border-card)}
+
+.head{margin-top:14px}
+.kicker{display:inline-flex;align-items:center;padding:5px 13px;border-radius:6px;
+  font-size:13px;font-weight:700;line-height:1.25;letter-spacing:.02em;
+  background:var(--surface-tint);border:1px solid var(--border-core);color:var(--accent-primary-soft)}
+.h1{margin-top:8px;font-size:32px;font-weight:800;line-height:1.26;letter-spacing:-.02em;
+  color:var(--text-primary);text-wrap:balance}
+
+.slide-body{margin-top:22px;flex:1;min-height:0;display:flex;flex-direction:column;gap:16px}
+
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;
+  padding:24px 26px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);
+  border:1px solid var(--border-core)}
+.card--gold{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);
+  border:1.5px solid var(--accent-secondary)}
+.card-title{font-size:21px;font-weight:800;line-height:1.34;letter-spacing:-.015em;color:var(--text-primary);text-wrap:balance}
+.card-sub{font-size:17.5px;font-weight:700;line-height:1.38;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:16.5px;font-weight:400;line-height:1.65;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty;word-break:keep-all}
+.body-sm{font-size:15.5px;font-weight:400;line-height:1.58;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty;word-break:keep-all}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.badge{display:inline-flex;align-items:center;padding:5px 13px;border-radius:6px;
+  font-size:13px;font-weight:700;line-height:1.25;white-space:nowrap}
+.badge--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--tertiary{background:var(--accent-tertiary);color:var(--text-on-tertiary)}
+.badge--outline-pri{background:var(--surface-tint);border:1px solid var(--border-core);color:var(--accent-primary-soft)}
+.badge--outline-sec{background:var(--surface-badge-secondary);border:1px solid var(--border-badge-gold);color:var(--accent-secondary)}
+.badge--outline-neu{background:transparent;border:1px solid var(--border-subtle);color:var(--text-muted)}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.tech-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:9999px;
+  background:var(--surface-inset);border:1px solid var(--border-subtle);
+  font-family:"JetBrains Mono","Fira Code",D2Coding,monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;color:var(--text-secondary)}
+.tech-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-primary-soft);flex-shrink:0}
+.tech-pill .dot--sec{background:var(--accent-secondary)}
+
+/* Cover */
+.cover-grid{flex:1;min-height:0;display:grid;grid-template-columns:54fr 46fr;gap:36px;align-items:center;margin-top:16px}
+.cover-title{margin-top:14px;font-size:52px;font-weight:900;line-height:1.22;letter-spacing:-.03em;
+  color:var(--text-hero);text-wrap:balance}
+.cover-title span{color:var(--accent-primary-soft)}
+.cover-lead{margin-top:18px;font-size:18px;font-weight:400;line-height:1.65;letter-spacing:.005em;
+  color:var(--text-secondary);text-wrap:pretty;word-break:keep-all}
+.cover-pills{margin-top:24px}
+.cover-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+
+.spec{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);
+  border:1px solid var(--border-core);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:20px}
+.spec-top{display:flex;justify-content:space-between;align-items:center}
+.spec-role{font-size:13px;font-weight:700;color:var(--accent-secondary)}
+.spec-name{font-size:18px;font-weight:800;color:var(--text-hero)}
+.spec-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0;
+  border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);
+  font-variant-numeric:tabular-nums}
+.spec-k{font-size:13px;font-weight:600;color:var(--text-muted)}
+.spec-v{margin-top:4px;font-size:16px;font-weight:700;color:var(--text-primary)}
+.spec-list{display:flex;flex-direction:column;gap:14px}
+.spec-item{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start}
+.spec-tag{font-size:13px;font-weight:700;color:var(--accent-primary-soft);padding-top:2px;white-space:nowrap}
+.spec-desc{font-size:15.5px;line-height:1.52;color:var(--text-secondary);word-break:keep-all}
+
+/* Project Intro (Slide 2) */
+.intro-layout{flex:1;min-height:0;display:grid;grid-template-rows:1.15fr 1fr auto;gap:16px}
+.intro-top{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0}
+.intro-top .card{padding:22px 26px;justify-content:center;gap:10px}
+.intro-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;min-height:0}
+.intro-col{padding:18px 20px;justify-content:space-between;gap:8px}
+.intro-col .col-tag{font-size:13px;font-weight:700;color:var(--accent-primary-soft)}
+.intro-col .col-desc{font-size:15.5px;line-height:1.54;color:var(--text-secondary);word-break:keep-all}
+.intro-col .col-rule{font-size:13px;font-weight:600;color:var(--text-muted)}
+
+/* Workflow */
+.span-bar{display:flex;align-items:center;gap:12px}
+.span-line{flex:1;height:1px;background:var(--border-core)}
+.span-label{font-size:13px;font-weight:700;color:var(--accent-primary-soft);white-space:nowrap}
+.grid-4{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step-card{padding:24px 22px;justify-content:space-between}
+.step-num{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--accent-primary-soft)}
+.step-body{font-size:16.5px;line-height:1.65;color:var(--text-secondary);text-wrap:pretty;word-break:keep-all}
+.inset-bar{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;
+  padding:11px 14px;font-size:15.5px;line-height:1.45;color:var(--text-secondary);word-break:keep-all}
+.summary-strip{background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;
+  padding:14px 20px;font-size:15.5px;line-height:1.52;color:var(--text-secondary);display:flex;align-items:center;gap:12px}
+.summary-strip strong{color:var(--accent-secondary);white-space:nowrap}
+
+/* UI Showcase (Slide 4) */
+.grid-showcase{flex:1;min-height:0;display:grid;grid-template-columns:54fr 46fr;gap:20px}
+.showcase-frame{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.showcase-img-wrap{flex:1;min-height:0;border-radius:10px;overflow:hidden;background:#f4f6f9;
+  display:flex;align-items:center;justify-content:center}
+.showcase-img-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.showcase-side{display:grid;grid-template-rows:auto 1fr;gap:14px;min-height:0}
+.video-card{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);
+  border:1px solid var(--border-core);border-radius:18px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none}
+.video-card:hover{border-color:var(--accent-primary-soft)}
+.video-thumb-wrap{height:212px;width:100%;border-radius:10px;overflow:hidden;background:#f4f6f9;position:relative}
+.video-thumb-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.video-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.video-cap{font-size:15.5px;line-height:1.42;color:var(--text-secondary);word-break:keep-all}
+.showcase-points{padding:16px 20px;justify-content:center;gap:12px}
+.showcase-point{display:flex;flex-direction:column;gap:4px}
+.showcase-point strong{font-size:16.5px;color:var(--text-primary)}
+.showcase-point p{font-size:15.5px;line-height:1.45;color:var(--text-secondary);word-break:keep-all}
+
+/* Architecture Split */
+.grid-arch{flex:1;min-height:0;display:grid;grid-template-columns:59fr 41fr;gap:20px}
+.media-frame{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;
+  padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.media-head{display:flex;justify-content:space-between;align-items:center}
+.svg-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.svg-wrap svg{width:100%;height:100%;max-height:420px}
+.stack-3{display:grid;grid-template-rows:repeat(3,1fr);gap:14px;min-height:0}
+.stack-3 .card{padding:14px 22px;justify-content:center;gap:6px}
+
+/* Feature Trio */
+.grid-3{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat-card{justify-content:space-between;padding:24px 24px}
+.feat-top{display:flex;flex-direction:column;gap:12px;flex:1}
+.feat-list{display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;flex:1}
+.feat-list p{font-size:16px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty;word-break:keep-all}
+
+/* Troubleshooting */
+.grid-2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ts-card{justify-content:space-between;padding:24px 26px}
+.ts-card .card-title{font-size:21px}
+.before-band{background:var(--surface-before);border-radius:10px;padding:12px 16px;
+  font-size:15.5px;line-height:1.56;color:var(--text-secondary);word-break:keep-all}
+.before-band strong{color:var(--accent-tertiary-soft)}
+.ts-steps{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;padding:6px 0}
+.ts-step{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:16px;line-height:1.58;color:var(--text-secondary);word-break:keep-all}
+.ts-step .n{font-weight:800;color:var(--accent-primary-soft)}
+.result-band{padding-top:14px;border-top:1px solid var(--border-subtle);font-size:15.5px;line-height:1.52;color:var(--text-secondary);word-break:keep-all}
+.result-band strong{color:var(--accent-secondary)}
+
+/* Retrospective */
+.grid-retro{flex:1;min-height:0;display:grid;grid-template-columns:48fr 52fr;gap:20px}
+.stack-asym{display:grid;grid-template-rows:1.28fr 1fr;gap:16px;min-height:0}
+.retro-list{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-evenly}
+.retro-list p{font-size:16px;line-height:1.58;color:var(--text-secondary);word-break:keep-all}
+.roadmap{display:grid;grid-template-rows:auto repeat(3,1fr);gap:12px;min-height:0}
+.roadmap-head{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.rm-card{flex-direction:row;align-items:center;gap:16px;padding:18px 20px}
+.num-circle{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.num-circle--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num-circle--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num-circle--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.rm-text{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.rm-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* Outro (2-column style) */
+.outro{font-size:32px;font-weight:900;line-height:1.34;letter-spacing:-.02em;color:var(--text-hero);text-wrap:balance}
+.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro-grid{margin-top:30px;display:grid;grid-template-columns:56fr 44fr;gap:36px;align-items:start}
+.outro-lead{font-size:17.5px;line-height:1.7;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty;word-break:keep-all}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9999px;
+  font-size:15.5px;font-weight:700;line-height:1.2;border:1px solid var(--border-subtle);color:var(--text-primary);
+  background:var(--surface-card)}
+.cta--primary{background:var(--accent-primary);border-color:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{background:transparent;border-color:var(--border-subtle);color:var(--text-secondary)}
+.outro-contact{margin-top:22px;font-size:15px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.outro-contact a{color:var(--text-secondary)}
+.outro-contact .sep{margin:0 10px;color:var(--border-subtle)}
+.outro-spec{padding:26px 28px;gap:18px}
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html,body{background:var(--canvas-slide);padding:0;gap:0;display:block}
+  .slide{page-break-after:always;break-after:page;margin:0}
+  .slide:last-of-type{page-break-after:auto}
+  #agentation-vanilla-host, .agentation-toolbar, [data-agentation] { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<section class="slide slide--hero">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · 개인 프로젝트</span>
+    <span class="brand"><i></i>홍민애 포트폴리오</span>
+  </div>
+  <div class="cover-grid">
+    <div>
+      <span class="kicker">PERSONAL PROJECT · 2026.12 (MVP 완료)</span>
+      <h1 class="cover-title"><span>VOICE-WORKLOG</span><br>음성으로 기록하고<br>분류하는 업무일지</h1>
+      <p class="cover-lead">음성인식(STT)과 LLM으로 하루 업무를 4칸 일지에 자동 분류하고, 원문 대조 검증과 자동 이월, PDF 출력, 자동 배포까지 연결한 웹 앱입니다.</p>
+      <div class="pill-row cover-pills">
+        <span class="tech-pill"><i class="dot"></i>Python / FastAPI</span>
+        <span class="tech-pill"><i class="dot"></i>Next.js / TypeScript</span>
+        <span class="tech-pill"><i class="dot dot--sec"></i>OpenAI STT</span>
+        <span class="tech-pill"><i class="dot dot--sec"></i>Claude API</span>
+        <span class="tech-pill"><i class="dot"></i>Playwright / CI</span>
+      </div>
+      <div class="cover-cta">
+        <a class="cta cta--primary" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">데모 영상 ↗</a>
+        <a class="cta cta--ghost" href="https://github.com/MEOHIN/voice-worklog" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="spec">
+      <div class="spec-top">
+        <span class="spec-role">기획 · 설계 · 검증</span>
+        <span class="spec-name">홍민애</span>
+      </div>
+      <div class="spec-meta">
+        <div>
+          <div class="spec-k">개발 기간</div>
+          <div class="spec-v">2026.12.18 ~ 12.29</div>
+        </div>
+        <div>
+          <div class="spec-k">저장소 이력</div>
+          <div class="spec-v">1차 MVP 완료</div>
+        </div>
+      </div>
+      <div class="spec-list">
+        <div class="spec-item">
+          <span class="spec-tag">AI 파이프라인</span>
+          <span class="spec-desc">녹음 → <code>gpt-transcribe</code> STT → JSON 스키마 분류</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-tag">신뢰성 검증</span>
+          <span class="spec-desc">전사 원문 대조, 근거 기반 이월 병합, 끊긴 녹음 복구</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-tag">검증 · 배포</span>
+          <span class="spec-desc"><code>pytest</code> CI 자동 검증 · 백업 및 롤백 배포</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>홍민애 포트폴리오 · VOICE-WORKLOG</span>
+    <span>github.com/MEOHIN/voice-worklog</span>
+  </div>
+</section>
+
+<!-- Slide 2: Project Intro -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Project Intro</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">PROJECT INTRO</span>
+    <h2 class="h1">VOICE-WORKLOG는 음성으로 기록한 업무 내용을 분류하는 웹 앱입니다</h2>
+  </div>
+  <div class="slide-body">
+    <div class="intro-layout">
+      <div class="intro-top">
+        <div class="card card--core">
+          <span class="badge badge--outline-pri" style="align-self:flex-start">기획 배경</span>
+          <h3 class="card-title">매일 쓰는 4칸 일지의 기록 부담을 줄이는 도구</h3>
+          <p class="body-sm">업무일지를 매일 쓰는 습관을 만들기 위해 말로 기록하고 실사용하며 개선하는 도구로 기획했습니다. 추후에는 보조금 보고서와 일지 작성 부담이 큰 복지기관 강사와 복지사를 확장 대상으로 두었습니다.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge--outline-sec" style="align-self:flex-start">핵심 설계 방향</span>
+          <h3 class="card-title">JSON 양식 분리와 원문 기반 검증</h3>
+          <p class="body-sm">코드 수정 없이 JSON 설정만으로 양식을 추가하고, 외부 STT·LLM·PDF는 인터페이스로 분리했습니다. 분류 결과는 전사 원문과 대조해 미발화 내용을 걸러냅니다.</p>
+        </div>
+      </div>
+      <div class="intro-cols">
+        <div class="card intro-col">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="col-tag">분류 섹션 1</span>
+            <h3 class="card-sub">오늘 할 일</h3>
+            <p class="col-desc">당일 처리할 업무 계획을 기록하고, 직전 일지의 계획을 이어받습니다.</p>
+          </div>
+          <span class="col-rule">← 직전 ‘내일 할 일’ 자동 이월</span>
+        </div>
+        <div class="card intro-col">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="col-tag">분류 섹션 2</span>
+            <h3 class="card-sub">진행 중</h3>
+            <p class="col-desc">여러 날 이어지는 업무를 관리하고, 완료 시점에 완료 시각을 기록합니다.</p>
+          </div>
+          <span class="col-rule">← 미완료 항목 자동 이월</span>
+        </div>
+        <div class="card intro-col card--core">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="col-tag">분류 섹션 3</span>
+            <h3 class="card-sub">오늘 한 일</h3>
+            <p class="col-desc">마친 업무와 결과를 말로 남겨 인용 문장 근거 배지와 함께 정리합니다.</p>
+          </div>
+          <span class="col-rule">원문 대조 · 근거 배지 표시</span>
+        </div>
+        <div class="card intro-col">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="col-tag">분류 섹션 4</span>
+            <h3 class="card-sub">내일 할 일</h3>
+            <p class="col-desc">다음 날 이어갈 계획을 남기면 수동 마감 없이 다음 일지를 열 때 넘어갑니다.</p>
+          </div>
+          <span class="col-rule">→ 다음 날 ‘오늘 할 일’ 이월</span>
+        </div>
+      </div>
+      <div class="summary-strip">
+        <strong>대상</strong>
+        <span>매일 업무일지를 기록하는 사용자(확장: 복지기관 강사·복지사)</span>
+        <strong style="margin-left:10px">과정</strong>
+        <span>기획·설계 → Claude 구현 → 시연 영상 · 개발 기록 공개</span>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>홍민애 포트폴리오 · VOICE-WORKLOG</span>
+    <span>2 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 3: Workflow -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Workflow</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">WORKFLOW</span>
+    <h2 class="h1">녹음부터 PDF 출력까지, 기록 부담을 줄이는 4단계 흐름</h2>
+  </div>
+  <div class="slide-body">
+    <div class="span-bar">
+      <span class="span-line"></span>
+      <span class="span-label">기획 · 설계 · 검증 전 단계 담당 (설계 문서와 코드 구현에 Claude 활용)</span>
+      <span class="span-line"></span>
+    </div>
+    <div class="grid-4">
+      <div class="card step-card">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="step-num">01</span>
+          <h3 class="card-title">음성 녹음·STT</h3>
+          <p class="step-body">자유 녹음으로 업로드하면 즉시 202 응답을 주고, 비동기로 한국어 STT를 실행합니다.</p>
+        </div>
+        <div class="inset-bar"><code>MediaRecorder</code> + 용어 힌트</div>
+      </div>
+      <div class="card step-card card--core">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="step-num">02</span>
+          <h3 class="card-title">LLM 구조화 분류</h3>
+          <p class="step-body">양식 JSON 스키마로 4칸에 분류하며, 당일 이월 항목을 함께 보내 중복을 줄입니다.</p>
+        </div>
+        <div class="inset-bar">JSON 스키마 · 이월 병합</div>
+      </div>
+      <div class="card step-card card--gold">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="step-num">03</span>
+          <h3 class="card-title">전사 원문 대조</h3>
+          <p class="step-body">LLM 인용 문장을 정규화해 원문과 대조하고, 검증 결과와 근거 위치를 표시합니다.</p>
+        </div>
+        <div class="inset-bar" style="font-size:15px"><code>VERIFIED·FUZZY·NOT_FOUND</code></div>
+      </div>
+      <div class="card step-card">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="step-num">04</span>
+          <h3 class="card-title">자동 이월·검색·PDF</h3>
+          <p class="step-body">수동 마감 없이 다음 날 항목을 자동 이월하고, 키워드 검색과 A4 PDF 출력을 지원합니다.</p>
+        </div>
+        <div class="inset-bar">SQL 이월 · Playwright PDF</div>
+      </div>
+    </div>
+    <div class="summary-strip">
+      <strong>핵심 목적</strong>
+      <span>음성 입력으로 기록 부담을 낮추고, 원문 대조와 자동 이월, 검색과 PDF 출력까지 하나의 흐름으로 연결했습니다.</span>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>홍민애 포트폴리오 · VOICE-WORKLOG</span>
+    <span>3 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 4: UI Showcase & Demo Video -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · UI &amp; Demo</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">UI SHOWCASE</span>
+    <h2 class="h1">실제 앱 화면과 동작 데모</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-showcase">
+      <div class="showcase-frame">
+        <div class="media-head">
+          <span class="badge badge--outline-pri">실제 웹 앱 화면</span>
+          <span class="body-sm" style="color:var(--text-muted)">4칸 보드 · 자동 분류 · 근거 배지</span>
+        </div>
+        <div class="showcase-img-wrap">
+          <img src="./assets/ui_today_board.png" alt="VOICE-WORKLOG 오늘 업무일지 4칸 보드 화면 — 녹음 버튼, 자동 분류된 항목, 인용 문장 근거 배지, PDF 받기 버튼">
+        </div>
+      </div>
+      <div class="showcase-side">
+        <a class="video-card" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener" aria-label="VOICE-WORKLOG 데모 영상 YouTube에서 보기">
+          <div class="video-thumb-wrap">
+            <img src="./assets/demo_thumbnail.jpg" alt="VOICE-WORKLOG 데모 영상 썸네일 — 모바일 녹음 화면">
+          </div>
+          <div class="video-meta">
+            <span class="badge badge--primary">데모 영상 ↗</span>
+            <span class="body-sm" style="color:var(--accent-secondary);font-weight:700">YouTube</span>
+          </div>
+          <p class="video-cap">실제 OpenAI·Claude API 연동 및 녹음 시연</p>
+        </a>
+        <div class="card showcase-points">
+          <div class="showcase-point">
+            <strong>한 화면 4칸 보드와 자동 저장</strong>
+            <p>자동 분류된 항목을 드래그로 옮기고 A4 PDF로 출력합니다.</p>
+          </div>
+          <div class="showcase-point">
+            <strong>인용 문장과 근거 배지 표시</strong>
+            <p>항목마다 원문 인용과 <code>근거 ✓</code> 배지를 확인합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>홍민애 포트폴리오 · VOICE-WORKLOG (샘플 화면은 Fake 어댑터 실행 기준)</span>
+    <span>4 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 5: Architecture -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · System Architecture</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">ARCHITECTURE</span>
+    <h2 class="h1">외부 AI·PDF 서비스를 유연하게 연동하는 Port/Adapter 구조</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-arch">
+      <div class="media-frame">
+        <div class="media-head">
+          <span class="badge badge--outline-pri">시스템 구성 · DDD 5개 컨텍스트</span>
+          <span class="body-sm" style="color:var(--text-muted)">Next.js ↔ FastAPI ↔ SQLite</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 680 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VOICE-WORKLOG 시스템 아키텍처 다이어그램">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c4b5fd"/>
+              </marker>
+            </defs>
+            <!-- Client -->
+            <rect x="20" y="28" width="160" height="156" rx="14" fill="#1f2229" stroke="#4c3a7d" stroke-width="1.5"/>
+            <text x="100" y="56" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">CLIENT (WEB / MOBILE)</text>
+            <text x="100" y="88" text-anchor="middle" fill="#f5f6f8" font-size="16" font-weight="800" font-family="Pretendard, sans-serif">Next.js</text>
+            <text x="100" y="114" text-anchor="middle" fill="#b8c0ce" font-size="13" font-family="Pretendard, sans-serif">MediaRecorder · 드래그</text>
+            <text x="100" y="135" text-anchor="middle" fill="#b8c0ce" font-size="13" font-family="Pretendard, sans-serif">1초 폴링 · 목록·검색</text>
+            <text x="100" y="160" text-anchor="middle" fill="#949db0" font-size="12" font-family="JetBrains Mono, monospace">openapi-typescript</text>
+
+            <!-- Tailscale & Deploy -->
+            <rect x="20" y="208" width="160" height="86" rx="12" fill="#16181d" stroke="#303339" stroke-dasharray="4 4"/>
+            <text x="100" y="236" text-anchor="middle" fill="#f3e5ab" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">Tailscale · 자동 배포</text>
+            <text x="100" y="259" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="Pretendard, sans-serif">계정 헤더 403 검증</text>
+            <text x="100" y="278" text-anchor="middle" fill="#949db0" font-size="11.5" font-family="JetBrains Mono, monospace">CI 통과 → 자동 배포</text>
+
+            <!-- FastAPI Core -->
+            <rect x="224" y="24" width="234" height="270" rx="16" fill="#1f1c30" stroke="#744ce6" stroke-width="1.5"/>
+            <text x="341" y="52" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">FASTAPI BACKEND (DDD)</text>
+
+            <rect x="242" y="68" width="198" height="44" rx="9" fill="#16181d" stroke="#303339"/>
+            <text x="341" y="95" text-anchor="middle" fill="#f5f6f8" font-size="13.5" font-weight="700" font-family="Pretendard, sans-serif">Presentation (202 · REST)</text>
+
+            <rect x="242" y="122" width="198" height="44" rx="9" fill="#16181d" stroke="#303339"/>
+            <text x="341" y="149" text-anchor="middle" fill="#f5f6f8" font-size="13.5" font-weight="700" font-family="Pretendard, sans-serif">Application (Tasks · 복구)</text>
+
+            <rect x="242" y="176" width="198" height="48" rx="9" fill="#29253e" stroke="#f3e5ab" stroke-width="1.2"/>
+            <text x="341" y="205" text-anchor="middle" fill="#f3e5ab" font-size="13.5" font-weight="700" font-family="Pretendard, sans-serif">Domain (대조 · 이월 · 병합)</text>
+
+            <rect x="242" y="234" width="198" height="44" rx="9" fill="#16181d" stroke="#303339"/>
+            <text x="341" y="261" text-anchor="middle" fill="#b8c0ce" font-size="13" font-weight="600" font-family="Pretendard, sans-serif">Infrastructure (Port / Adapter)</text>
+
+            <!-- Adapters Right -->
+            <rect x="502" y="24" width="158" height="60" rx="12" fill="#1f2229" stroke="#303339"/>
+            <text x="581" y="49" text-anchor="middle" fill="#f3e5ab" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">STT Adapter</text>
+            <text x="581" y="71" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="JetBrains Mono, monospace">OpenAI / Fake</text>
+
+            <rect x="502" y="94" width="158" height="60" rx="12" fill="#1f2229" stroke="#303339"/>
+            <text x="581" y="119" text-anchor="middle" fill="#f3e5ab" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">Classifier Adapter</text>
+            <text x="581" y="141" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="JetBrains Mono, monospace">Claude / Fake</text>
+
+            <rect x="502" y="164" width="158" height="60" rx="12" fill="#1f2229" stroke="#303339"/>
+            <text x="581" y="189" text-anchor="middle" fill="#f3e5ab" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">PDF Adapter</text>
+            <text x="581" y="211" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="JetBrains Mono, monospace">Playwright (A4)</text>
+
+            <rect x="502" y="234" width="158" height="60" rx="12" fill="#1f2229" stroke="#4c3a7d"/>
+            <text x="581" y="259" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">SQLite · JSON</text>
+            <text x="581" y="281" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="Pretendard, sans-serif">일지 · 양식 · llm_calls</text>
+
+            <!-- Bottom note bar -->
+            <rect x="20" y="318" width="640" height="52" rx="10" fill="#1f2229" stroke="#2c2f35"/>
+            <text x="340" y="349" text-anchor="middle" fill="#b8c0ce" font-size="13" font-weight="600" font-family="Pretendard, sans-serif">5개 컨텍스트: journal · template · transcription · export · shared  |  테스트는 Fake 어댑터 사용</text>
+
+            <!-- Arrows -->
+            <line x1="180" y1="96" x2="222" y2="96" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="100" y1="208" x2="100" y2="186" stroke="#949db0" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="458" y1="54" x2="500" y2="54" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="458" y1="124" x2="500" y2="124" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="458" y1="194" x2="500" y2="194" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="458" y1="264" x2="500" y2="264" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="stack-3">
+        <div class="card card--core">
+          <span class="badge badge--outline-pri" style="align-self:flex-start">CORE</span>
+          <h3 class="card-sub">JSON 설정으로 분리한 업무일지 양식</h3>
+          <p class="body-sm">4칸 구성, 힌트, 이월 규칙, STT 용어를 JSON 설정 파일로 분리해 양식을 쉽게 추가합니다.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge--outline-sec" style="align-self:flex-start">PORT / ADAPTER</span>
+          <h3 class="card-sub">외부 AI·PDF 어댑터 교체</h3>
+          <p class="body-sm">설정만으로 <code>Fake</code>와 OpenAI·Claude를 바꾸고, PDF는 <code>export</code> 컨텍스트의 Playwright로 분리했습니다.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge--outline-neu" style="align-self:flex-start">OBSERVABILITY</span>
+          <h3 class="card-sub">요청 추적과 LLM 호출 로그</h3>
+          <p class="body-sm"><code>llm_calls</code>에 토큰과 지연을 기록하고, <code>X-Request-ID</code>를 전파하며 발화 내용과 검색어는 남기지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>홍민애 포트폴리오 · VOICE-WORKLOG</span>
+    <span>5 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 6: Feature Trio -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Core Features</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">FEATURES</span>
+    <h2 class="h1">프롬프트에만 의존하지 않는 3가지 핵심 구현</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-3">
+      <div class="card feat-card card--core">
+        <div class="feat-top">
+          <span class="badge badge--primary" style="align-self:flex-start">Feature 01</span>
+          <h3 class="card-title">비동기 STT · 스키마 분류 · 빈 녹음 안내</h3>
+          <div class="feat-list">
+            <p>음성 업로드 즉시 202 응답을 반환하고 백그라운드 처리와 1초 폴링으로 다음 녹음을 막지 않았습니다.</p>
+            <p>양식 JSON 스키마로 출력 형식을 강제하고, 1초 미만, 무음, 비업무 판정 시 이유별 안내와 <strong>오늘 할 일에 넣기</strong>를 제공합니다.</p>
+          </div>
+        </div>
+        <div class="inset-bar">긴 AI 대기 차단 · 출력 오류와 빈 녹음 대응</div>
+      </div>
+      <div class="card feat-card">
+        <div class="feat-top">
+          <span class="badge badge--outline-sec" style="align-self:flex-start">Feature 02</span>
+          <h3 class="card-title">전사 원문 대조 · 이월 중복 병합</h3>
+          <div class="feat-list">
+            <p>인용 문장을 NFC 정규화 후 원문과 대조해 <code>VERIFIED</code>, <code>FUZZY</code>(90 기준), <code>NOT_FOUND</code>로 판정하고 근거 위치를 강조합니다.</p>
+            <p>분류 시 당일 이월 항목을 함께 전달해 같은 일을 다시 말하면 기존 항목에 합치되, 근거 미확인과 완료 항목은 제외합니다.</p>
+          </div>
+        </div>
+        <div class="inset-bar">프롬프트 지시 보완 · 중복 항목 방지</div>
+      </div>
+      <div class="card feat-card">
+        <div class="feat-top">
+          <span class="badge badge--outline-pri" style="align-self:flex-start">Feature 03</span>
+          <h3 class="card-title">자동 이월 · 검색 · PDF · 자동 배포</h3>
+          <div class="feat-list">
+            <p>수동 마감을 없애고 다음 날 일지를 열 때 직전 미완료 항목을 SQL로 자동 이월하며, 드래그 앤 드롭으로 순서와 칸을 옮깁니다.</p>
+            <p>키워드 검색과 Playwright A4 PDF 출력을 지원하고, CI 통과 커밋만 DB 백업 후 교체하는 스크립트로 자동 배포합니다.</p>
+          </div>
+        </div>
+        <div class="inset-bar">일상 기록 연결 · 안전한 자동 반영</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>홍민애 포트폴리오 · VOICE-WORKLOG</span>
+    <span>6 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 7: Troubleshooting -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Engineering Decisions</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">TROUBLESHOOTING</span>
+    <h2 class="h1">LLM 미발화 방지, 이월 중복·끊긴 녹음 복구 해결</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="card ts-card">
+        <div class="card-head">
+          <h3 class="card-title">미발화 내용 생성과 이월 중복, 수정 유실 문제</h3>
+          <span class="badge badge--tertiary">설계 01</span>
+        </div>
+        <div class="before-band"><strong>Before</strong> 프롬프트 지시만으로는 없는 항목이 생성될 수 있고, 이월된 일을 다시 말하면 중복 생성되거나 재분류 시 수동 수정이 덮어씌워집니다.</div>
+        <div class="ts-steps">
+          <div class="ts-step"><span class="n">①</span><span>JSON 스키마로 인용 문장을 필수로 받고, 서버에서 정규화 후 <code>rapidfuzz</code>(문장 유사도 90% 기준)로 원문 존재 여부를 판정했습니다.</span></div>
+          <div class="ts-step"><span class="n">②</span><span>당일 이월 항목을 함께 전달하고, 근거가 확인된 경우에만 기존 항목에 병합했습니다.</span></div>
+          <div class="ts-step"><span class="n">③</span><span>재분류 시 수동 수정 항목을 분리 보존하고 미수정 AI 항목만 다시 생성했습니다.</span></div>
+        </div>
+        <div class="result-band"><strong>결과:</strong> 코드로 원문 존재 여부와 병합 조건을 검증하며, 의미 일치 검증은 이후 검토 범위로 명시했습니다.</div>
+      </div>
+      <div class="card ts-card">
+        <div class="card-head">
+          <h3 class="card-title">끊긴 녹음 멈춤과 테스트 API 의존, 배포 중단</h3>
+          <span class="badge badge--outline-pri">설계 02</span>
+        </div>
+        <div class="before-band"><strong>Before</strong> 처리 중 서버가 종료되면 녹음이 진행 중 상태에 멈추고, 500 응답의 CORS 누락과 수동 배포 부담, 유료 API 테스트 의존이 있었습니다.</div>
+        <div class="ts-steps">
+          <div class="ts-step"><span class="n">①</span><span>서버 기동 시 처리 중이던 녹음을 실패 상태로 전환해 재시도하게 하고, CORS 안쪽 예외 미들웨어를 두었습니다.</span></div>
+          <div class="ts-step"><span class="n">②</span><span><code>Fake</code> 어댑터 기반 GitHub Actions CI에서 <code>ruff</code>, <code>pytest</code>, OpenAPI 타입 동기화, 프론트 빌드를 자동 검사했습니다.</span></div>
+          <div class="ts-step"><span class="n">③</span><span>배포 스크립트가 처리 중 녹음이 없을 때 DB 백업 후 교체하고, 응답 실패 시 이전 버전과 DB로 롤백합니다.</span></div>
+        </div>
+        <div class="result-band"><strong>결과:</strong> 외부 API를 호출하지 않는 <code>pytest</code> 자동 테스트·CI와 롤백 가능한 배포를 갖췄습니다.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>홍민애 포트폴리오 · VOICE-WORKLOG</span>
+    <span>7 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 8: Retrospective -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Status &amp; Roadmap</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">RETROSPECTIVE</span>
+    <h2 class="h1">1차 MVP 완료 범위와 2·3단계 확장 과제</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-retro">
+      <div class="stack-asym">
+        <div class="card card--core">
+          <div class="card-head">
+            <h3 class="card-title">구현 완료</h3>
+            <span class="badge badge--primary">MVP 완료</span>
+          </div>
+          <div class="retro-list">
+            <p>녹음, OpenAI STT, Claude 스키마 분류, 원문 대조, 전사 수정과 재분류, 자동 이월, 이월 항목 병합까지 연결했습니다.</p>
+            <p>일지 목록과 키워드 검색, Playwright A4 PDF 출력, Tailscale 모바일 접속, 시연 영상과 개발 기록 공개를 마쳤습니다.</p>
+            <p><code>structlog</code> 추적 로그, 끊긴 녹음 복구, GitHub Actions CI, 백업과 롤백 기반 자동 배포를 구성했습니다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">보완 방향</h3>
+            <span class="badge badge--outline-neu">확장 범위</span>
+          </div>
+          <div class="retro-list">
+            <p>현재 원문 대조는 인용 문장의 존재 여부만 확인하며, 의미 일치 검증까지 확장하면 정확도를 더 높일 수 있습니다.</p>
+            <p>현재 비업무 발화는 일지에 넣지 않고 날짜별로만 묶지만, 별도 보관과 업무 종류별 분류로 확장하면 회고와 집계에 활용할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-head">
+          <span class="card-sub">추후 개선 및 응용 방안</span>
+          <span class="badge badge--outline-sec">진행 예정</span>
+        </div>
+        <div class="card rm-card">
+          <div class="num-circle num-circle--1">01</div>
+          <div class="rm-text">
+            <div class="rm-head">
+              <h3 class="card-sub">업무 종류별 분류 · 기관 양식 확장</h3>
+              <span class="badge badge--outline-pri">2단계 예정</span>
+            </div>
+            <p class="body-sm">날짜 중심 조회를 업무 종류별 분류와 집계로 확장하고, PDF 양식 자동 추출과 복지기관 양식을 추가할 예정입니다.</p>
+          </div>
+        </div>
+        <div class="card rm-card">
+          <div class="num-circle num-circle--2">02</div>
+          <div class="rm-text">
+            <div class="rm-head">
+              <h3 class="card-sub">비업무 별도 보관 · 스트리밍 STT</h3>
+              <span class="badge badge--outline-neu">2단계 검토</span>
+            </div>
+            <p class="body-sm">일지에서 제외한 비업무 발화를 별도 보관함에 분리 저장하고, 실시간 스트리밍 STT와 Citations 비교를 검토할 계획입니다.</p>
+          </div>
+        </div>
+        <div class="card rm-card">
+          <div class="num-circle num-circle--3">03</div>
+          <div class="rm-text">
+            <div class="rm-head">
+              <h3 class="card-sub">음성 감정 태깅 · 리포트</h3>
+              <span class="badge badge--outline-neu">3단계 검토</span>
+            </div>
+            <p class="body-sm">별도 보관한 비업무 발화와 음성을 바탕으로 감정 태깅, 업무 종류별 통계 시각화, 리포트와 활동 추천을 검토할 계획입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>홍민애 포트폴리오 · VOICE-WORKLOG</span>
+    <span>8 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 9: Outro -->
+<section class="slide slide--hero">
+  <div class="chrome">
+    <span>Thank you · VOICE-WORKLOG</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <h2 class="outro" style="margin-top:0">VOICE-WORKLOG<br><em>음성 기록부터 PDF 출력까지 실제 서비스로 구현하고<br>AI 응답의 오류를 검증 규칙으로 보완한 프로젝트입니다.</em></h2>
+    <div class="outro-grid">
+      <div>
+        <p class="outro-lead">매일 쓰는 업무일지의 기록 부담을 줄이기 위해 음성인식(STT), LLM API, 문서 PDF 처리 흐름을 연결해 만든 웹 서비스입니다.<br><br>업무일지 양식을 설정 파일로 분리하고, AI가 말하지 않은 내용을 생성하지 않도록 원문 대조 검증과 이월 중복 병합 규칙을 두어 1차 MVP를 마쳤습니다.</p>
+        <div class="cta-row">
+          <a class="cta cta--primary" href="https://github.com/MEOHIN/voice-worklog" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="cta" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">데모 영상 ↗</a>
+          <a class="cta" href="https://blog.naver.com/PostList.naver?blogId=meohin&categoryNo=93&from=postList" target="_blank" rel="noopener">개발 기록 블로그 ↗</a>
+          <a class="cta cta--ghost" href="../../index.html">웹 이력서 ↗</a>
+        </div>
+        <p class="outro-contact">연락처 <a href="tel:010-2920-0115">010-2920-0115</a><span class="sep">·</span><a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></p>
+      </div>
+      <div class="spec outro-spec">
+        <div class="spec-top">
+          <span class="spec-name" style="font-size:17px">이 프로젝트에서 확인한 것</span>
+        </div>
+        <div class="spec-list" style="border-top:1px solid var(--border-subtle);padding-top:16px">
+          <div class="spec-item">
+            <span class="spec-tag">양식 분리</span>
+            <span class="spec-desc">4칸 구성, 분류 힌트, 이월 규칙을 JSON으로 관리</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-tag">신뢰성</span>
+            <span class="spec-desc">전사 원문 대조, 근거 기반 이월 병합, 수정 항목 보존</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-tag">완성도</span>
+            <span class="spec-desc">자동 이월, 키워드 검색, Playwright A4 PDF 출력</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-tag">검증 · 배포</span>
+            <span class="spec-desc"><code>pytest</code> CI 검증 · DB 백업과 롤백 배포</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>홍민애 포트폴리오 · VOICE-WORKLOG</span>
+    <span><a href="../00_종합_포트폴리오/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">종합 포트폴리오 ↗</a> · <a href="../../index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">웹 이력서 ↗</a> · <a href="./en.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">English ↗</a></span>
+  </div>
+</section>
+
+</body>
+</html>

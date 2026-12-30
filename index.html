@@ -109,7 +109,8 @@
         { "@type": "ListItem", "position": 6, "name": "Grids & Circles — 카페 메뉴·주문 관리", "url": "https://meohin.github.io/portfolio/05_Grids_and_Circles/" },
         { "@type": "ListItem", "position": 7, "name": "MEBOARD — 개인 게시판 구현 연습", "url": "https://meohin.github.io/portfolio/06_MEBOARD/" },
         { "@type": "ListItem", "position": 8, "name": "SBB (SpringBootBoard) — Spring Boot 게시판", "url": "https://meohin.github.io/portfolio/07_SBB/" },
-        {"@type": "ListItem", "position": 9, "name": "재고 관리 개선", "url": "https://meohin.github.io/portfolio/08_Inventory/"}
+        { "@type": "ListItem", "position": 9, "name": "재고 관리 개선", "url": "https://meohin.github.io/portfolio/08_Inventory/" },
+        { "@type": "ListItem", "position": 10, "name": "VOICE-WORKLOG — 음성 업무일지", "url": "https://meohin.github.io/portfolio/09_voice-worklog/" }
       ]
     }
   ]
@@ -636,13 +637,15 @@ strong{color:var(--ink);font-weight:700}
             </div>
             <div class="entry-role">기획 · 설계 · 검증 (구현 Claude Code)</div>
             <div class="entry-links">
+              <a class="inline-link" href="./portfolio/09_voice-worklog/index.html">포트폴리오 (9장) ↗</a>
               <a class="inline-link inline-link--neutral" href="https://github.com/MEOHIN/voice-worklog" target="_blank" rel="noopener">GitHub ↗</a>
-              <a class="inline-link inline-link--neutral" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">데모 영상 (89초) ↗</a>
+              <a class="inline-link inline-link--neutral" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">데모 영상 ↗</a>
+              <a class="inline-link inline-link--neutral" href="https://blog.naver.com/PostList.naver?blogId=meohin&categoryNo=93&from=postList" target="_blank" rel="noopener">개발 기록 블로그 ↗</a>
             </div>
             <ul class="bullets">
-              <li>녹음을 받아 적고(OpenAI STT) 업무일지 칸별로 분류해(Claude API) 수정·이월·검색·PDF 저장까지 잇는 웹 앱 MVP 완성(Python·FastAPI, SQLite, Next.js·TypeScript)</li>
+              <li>녹음을 받아 적고(OpenAI STT) 업무일지 칸별로 분류해(Claude API) 수정·자동 이월·검색·Playwright A4 PDF 저장까지 잇는 웹 앱 1차 MVP 완성(Python·FastAPI, SQLite, Next.js·TypeScript)</li>
               <li>모델이 제시한 근거 문장이 받아 적은 글에 실제로 있는지 서버 코드로 대조해 항목별 상태 표시, STT·LLM·PDF를 Port/Adapter로 분리해 API 키 없이 실행·테스트 가능</li>
-              <li>설계 문서와 ADR 12개 정리, 푸시마다 GitHub Actions로 테스트(백엔드 <code>pytest</code> 65개)·린트·타입·빌드 검사 후 통과한 커밋만 개인 서버에 자동 반영, 실패 시 이전 버전과 DB로 복구</li>
+              <li>설계 문서를 정리하고, 푸시마다 GitHub Actions로 백엔드 <code>pytest</code> 자동 테스트·린트·타입·빌드를 검사해 통과한 커밋만 개인 서버에 자동 반영하며 실패 시 이전 버전과 DB로 복구</li>
             </ul>
           </div>
         </article>
@@ -785,7 +788,7 @@ strong{color:var(--ink);font-weight:700}
           <tr>
             <th>Testing &amp; QA</th>
             <td><code>@WebMvcTest</code>, <code>pytest</code>, 예외 체인 추적, QA 테스트 케이스 설계</td>
-            <td>SSOUL 컨트롤러 테스트 4건, Threads 자동화 도구 <code>pytest</code> 262개 격리 검증, 음성 업무일지 <code>pytest</code> 65개, 리딩퍼센트 80개 화면 검수, 이마트몰 앱·웹 83개 TC 보고서</td>
+            <td>SSOUL 컨트롤러 테스트, Threads 자동화 도구 <code>pytest</code> 격리 검증, 음성 업무일지 <code>pytest</code> 자동 테스트, 리딩퍼센트 80개 화면 검수, 이마트몰 앱·웹 83개 TC 보고서</td>
           </tr>
           <tr>
             <th>AI &amp; Automation</th>
@@ -942,6 +945,11 @@ strong{color:var(--ink);font-weight:700}
         <a class="attach-row" href="./portfolio/08_Inventory/index.html">
           <span class="attach-name">08. 재고 관리 개선</span>
           <span class="attach-desc">198개 품목 전수조사 · 입출고 기록과 Google Sheets 재고 집계 자동화 (8장)</span>
+          <span class="attach-go">열기 ↗</span>
+        </a>
+        <a class="attach-row" href="./portfolio/09_voice-worklog/index.html">
+          <span class="attach-name">09. VOICE-WORKLOG (음성 업무일지)</span>
+          <span class="attach-desc">OpenAI STT·Claude 분류·전사 원문 대조·자동 이월·A4 PDF 출력·CI 자동 배포 (9장)</span>
           <span class="attach-go">열기 ↗</span>
         </a>
       </div>

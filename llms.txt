@@ -24,7 +24,7 @@
 - **Threads 게시물 자동화 도구** (2026.12 ~ 진행 중, 개인 프로젝트): 소재 수집·LLM 초안 생성·승인·예약 발행을 잇는 로컬 웹 앱. 기획·설계 기준 확정 후 Claude Code로 초안(25커밋) 구현, 9개 도메인 계층 분리(`import-linter`), 6단계 상태 전이, 연속 3건 발행 실패 시 자동 발행 중지, 500자(grapheme) 제한, 백엔드 `pytest` 262개 통과(외부 호출 3개 제외), 실사용 UX 개선 중(실제 게시 실적 미기재).
 
 ## 기타 주요 프로젝트
-- **음성 업무일지** (2026.12, 개인 프로젝트, MVP 완성): 녹음을 받아 적고(OpenAI STT) 업무일지 칸별로 분류하는(Claude API) 웹 앱. 기획·설계·검증 담당, 구현은 Claude Code 활용. 근거 문장 서버 대조, Port/Adapter 분리, ADR 12개, 백엔드 `pytest` 65개 통과, GitHub Actions 검사 후 개인 서버 자동 반영. 저장소: https://github.com/MEOHIN/voice-worklog , 데모(89초): https://youtu.be/VXAvOU0977o
+- **음성 업무일지** (2026.12, 개인 프로젝트, 1차 MVP 완료): 녹음을 받아 적고(OpenAI STT) 업무일지 칸별로 분류하는(Claude API) 웹 앱. 기획·설계·검증 담당, 구현은 Claude Code 활용. 근거 문장 서버 대조, Port/Adapter 분리, 백엔드 `pytest` 자동 테스트, GitHub Actions 검사 후 개인 서버 자동 반영·롤백. 저장소: https://github.com/MEOHIN/voice-worklog , 데모: https://youtu.be/VXAvOU0977o , 개발 기록 블로그: https://blog.naver.com/PostList.naver?blogId=meohin&categoryNo=93&from=postList
 - **SSOUL** (2025.09 ~ 2025.10, 8인 팀): MyBar 저장·해제·복원·순차 재요청 중복 방지, 알림·회원 API, `@WebMvcTest` 4건, AWS S3 기동 오류 원인 특정(리전 설정 누락) 및 GitHub Gist 공유.
 - **TimeTrainer** (2022.11 ~ 2024.02 배포, 개인 프로젝트, 649커밋): `Task` 1:N `TaskMeasures` 분리, 네이티브 SQL 최신 이력 조회, `TaskStatus` enum 상태 전환, `MySQLAuthenticationProvider` 인증, AWS Lightsail·Nginx·SSL 배포(블로그 199건).
 - **BOOKBOOK** (2025.07 ~ 2025.09, 5인 팀): 서비스 기획 주도, 반납 시 `APPROVED` 기록만 조회해 `FINISHED` 전환, AI 활용 Kotlin 전환.
@@ -42,4 +42,5 @@
 - [06 MEBOARD (6장)](https://meohin.github.io/portfolio/06_MEBOARD/): https://meohin.github.io/portfolio/06_MEBOARD/
 - [07 SBB (6장)](https://meohin.github.io/portfolio/07_SBB/): https://meohin.github.io/portfolio/07_SBB/
 - [08 재고 관리 개선 (8장)](https://meohin.github.io/portfolio/08_Inventory/): https://meohin.github.io/portfolio/08_Inventory/
-- English Portfolio Decks: `en.html` under each portfolio path (e.g. `https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/en.html` ~ `08_Inventory/en.html`)
+- [09 VOICE-WORKLOG 음성 업무일지 (9장)](https://meohin.github.io/portfolio/09_voice-worklog/): https://meohin.github.io/portfolio/09_voice-worklog/
+- English Portfolio Decks: `en.html` under each portfolio path (e.g. `https://meohin.github.io/portfolio/00_%EC%A2%85%ED%95%A9_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4/en.html` ~ `09_voice-worklog/en.html`)

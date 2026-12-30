@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="lavender-champagne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>VOICE-WORKLOG Portfolio — Speech-to-Worklog with STT, LLM & Evidence Verification | MEOHIN</title>
+<link rel="alternate" hreflang="ko" href="https://meohin.github.io/portfolio/09_voice-worklog/">
+<link rel="alternate" hreflang="en" href="https://meohin.github.io/portfolio/09_voice-worklog/en.html">
+<link rel="alternate" hreflang="x-default" href="https://meohin.github.io/portfolio/09_voice-worklog/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+:root, [data-theme="lavender-champagne"] {
+  --canvas-viewport:#0b0c10; --canvas-hero:#121318; --canvas-slide:#16181d;
+  --surface-card:#1f2229; --surface-inset:#16181d;
+  --surface-core-start:#1f1c30; --surface-core-end:#29253e;
+  --surface-tint:#251e38; --surface-badge-secondary:#2b261d; --surface-before:#2a191e;
+  --border-card:#2c2f35; --border-subtle:#303339; --border-core:#4c3a7d; --border-badge-gold:#52472d;
+  --accent-primary:#744ce6; --accent-primary-soft:#c4b5fd;
+  --accent-secondary:#f3e5ab; --accent-tertiary:#d6333f; --accent-tertiary-soft:#fca5a5;
+  --text-hero:#ffffff; --text-primary:#f5f6f8; --text-secondary:#b8c0ce; --text-muted:#949db0;
+  --text-code:#d4ccf7; --text-on-primary:#ffffff; --text-on-soft:#171226;
+  --text-on-secondary:#241e10; --text-on-tertiary:#ffffff;
+  --media-bg:#121318; --code-bg:#121318; --hl-row:rgba(196,181,253,.10); --selection:rgba(116,76,230,.35);
+  --glow-1:rgba(116,76,230,.22); --glow-2:rgba(214,51,63,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas-viewport)}
+body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:var(--text-primary);
+  display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 0;-webkit-font-smoothing:antialiased}
+::selection{background:var(--selection)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+code{font-family:"JetBrains Mono","Fira Code",D2Coding,monospace;font-size:.9em;font-weight:500;color:var(--text-code);background:none}
+strong{color:var(--text-primary);font-weight:700}
+
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--canvas-slide);
+  padding:32px 56px 28px;display:flex;flex-direction:column}
+.slide--hero{background:var(--canvas-hero);padding:44px 64px 36px}
+.slide--hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 440px at 88% 12%,var(--glow-1),transparent 65%),
+             radial-gradient(560px 400px at 12% 92%,var(--glow-2),transparent 65%)}
+.slide--hero>*{position:relative}
+
+.chrome{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--text-muted);
+  line-height:1.25;font-variant-numeric:tabular-nums}
+.chrome .brand{display:flex;align-items:center;gap:8px;color:var(--text-secondary)}
+.chrome .brand i{width:8px;height:8px;border-radius:50%;background:var(--accent-secondary);display:inline-block}
+.chrome--foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--border-card)}
+
+.head{margin-top:14px}
+.kicker{display:inline-flex;align-items:center;padding:5px 13px;border-radius:6px;
+  font-size:13px;font-weight:700;line-height:1.25;letter-spacing:.02em;
+  background:var(--surface-tint);border:1px solid var(--border-core);color:var(--accent-primary-soft)}
+.h1{margin-top:8px;font-size:30px;font-weight:800;line-height:1.24;letter-spacing:-.02em;
+  color:var(--text-primary);text-wrap:balance}
+
+.slide-body{margin-top:20px;flex:1;min-height:0;display:flex;flex-direction:column;gap:16px}
+
+.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:18px;
+  padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.card--core{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);
+  border:1px solid var(--border-core)}
+.card--gold{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);
+  border:1.5px solid var(--accent-secondary)}
+.card-title{font-size:19.5px;font-weight:800;line-height:1.3;letter-spacing:-.015em;color:var(--text-primary);text-wrap:balance}
+.card-sub{font-size:16.5px;font-weight:700;line-height:1.34;letter-spacing:-.01em;color:var(--text-primary)}
+.body{font-size:16px;font-weight:400;line-height:1.58;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
+.body-sm{font-size:14.8px;font-weight:400;line-height:1.5;letter-spacing:.005em;color:var(--text-secondary);text-wrap:pretty}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:6px;
+  font-size:12.5px;font-weight:700;line-height:1.25;white-space:nowrap}
+.badge--primary{background:var(--accent-primary);color:var(--text-on-primary)}
+.badge--tertiary{background:var(--accent-tertiary);color:var(--text-on-tertiary)}
+.badge--outline-pri{background:var(--surface-tint);border:1px solid var(--border-core);color:var(--accent-primary-soft)}
+.badge--outline-sec{background:var(--surface-badge-secondary);border:1px solid var(--border-badge-gold);color:var(--accent-secondary)}
+.badge--outline-neu{background:transparent;border:1px solid var(--border-subtle);color:var(--text-muted)}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.tech-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:9999px;
+  background:var(--surface-inset);border:1px solid var(--border-subtle);
+  font-family:"JetBrains Mono","Fira Code",D2Coding,monospace;font-size:13px;font-weight:500;
+  letter-spacing:-.01em;color:var(--text-secondary)}
+.tech-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-primary-soft);flex-shrink:0}
+.tech-pill .dot--sec{background:var(--accent-secondary)}
+
+/* Cover */
+.cover-grid{flex:1;min-height:0;display:grid;grid-template-columns:54fr 46fr;gap:36px;align-items:center;margin-top:16px}
+.cover-title{margin-top:14px;font-size:48px;font-weight:900;line-height:1.18;letter-spacing:-.03em;
+  color:var(--text-hero);text-wrap:balance}
+.cover-title span{color:var(--accent-primary-soft)}
+.cover-lead{margin-top:18px;font-size:17.5px;font-weight:400;line-height:1.62;color:var(--text-secondary);text-wrap:pretty}
+.cover-pills{margin-top:24px}
+.cover-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+
+.spec{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);
+  border:1px solid var(--border-core);border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.spec-top{display:flex;justify-content:space-between;align-items:center}
+.spec-role{font-size:13px;font-weight:700;color:var(--accent-secondary)}
+.spec-name{font-size:18px;font-weight:800;color:var(--text-hero)}
+.spec-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 0;
+  border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);
+  font-variant-numeric:tabular-nums}
+.spec-k{font-size:13px;font-weight:600;color:var(--text-muted)}
+.spec-v{margin-top:4px;font-size:16px;font-weight:700;color:var(--text-primary)}
+.spec-list{display:flex;flex-direction:column;gap:13px}
+.spec-item{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:start}
+.spec-tag{font-size:13px;font-weight:700;color:var(--accent-primary-soft);padding-top:2px;white-space:nowrap}
+.spec-desc{font-size:15px;line-height:1.48;color:var(--text-secondary)}
+
+/* Project Intro (Slide 2) */
+.intro-layout{flex:1;min-height:0;display:grid;grid-template-rows:1.12fr 1fr auto;gap:14px}
+.intro-top{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0}
+.intro-top .card{padding:20px 24px;justify-content:center;gap:8px}
+.intro-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;min-height:0}
+.intro-col{padding:16px 18px;justify-content:space-between;gap:8px}
+.intro-col .col-tag{font-size:12.5px;font-weight:700;color:var(--accent-primary-soft)}
+.intro-col .col-desc{font-size:14.8px;line-height:1.48;color:var(--text-secondary)}
+.intro-col .col-rule{font-size:12.5px;font-weight:600;color:var(--text-muted)}
+
+/* Workflow */
+.span-bar{display:flex;align-items:center;gap:12px}
+.span-line{flex:1;height:1px;background:var(--border-core)}
+.span-label{font-size:13px;font-weight:700;color:var(--accent-primary-soft);white-space:nowrap}
+.grid-4{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step-card{padding:22px 20px;justify-content:space-between}
+.step-num{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--accent-primary-soft)}
+.step-body{font-size:15.5px;line-height:1.58;color:var(--text-secondary);text-wrap:pretty}
+.inset-bar{background:var(--surface-inset);border:1px solid var(--border-card);border-radius:10px;
+  padding:10px 12px;font-size:14px;line-height:1.4;color:var(--text-secondary)}
+.summary-strip{background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;
+  padding:13px 18px;font-size:15px;line-height:1.48;color:var(--text-secondary);display:flex;align-items:center;gap:12px}
+.summary-strip strong{color:var(--accent-secondary);white-space:nowrap}
+
+/* UI Showcase (Slide 4) */
+.grid-showcase{flex:1;min-height:0;display:grid;grid-template-columns:54fr 46fr;gap:20px}
+.showcase-frame{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.showcase-img-wrap{flex:1;min-height:0;border-radius:10px;overflow:hidden;background:#f4f6f9;
+  display:flex;align-items:center;justify-content:center}
+.showcase-img-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.showcase-side{display:grid;grid-template-rows:auto 1fr;gap:14px;min-height:0}
+.video-card{background:linear-gradient(155deg,var(--surface-core-start) 0%,var(--surface-core-end) 100%);
+  border:1px solid var(--border-core);border-radius:18px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none}
+.video-card:hover{border-color:var(--accent-primary-soft)}
+.video-thumb-wrap{height:212px;width:100%;border-radius:10px;overflow:hidden;background:#f4f6f9;position:relative}
+.video-thumb-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.video-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.video-cap{font-size:15px;line-height:1.4;color:var(--text-secondary)}
+.showcase-points{padding:14px 18px;justify-content:center;gap:10px}
+.showcase-point{display:flex;flex-direction:column;gap:3px}
+.showcase-point strong{font-size:16px;color:var(--text-primary)}
+.showcase-point p{font-size:14.8px;line-height:1.42;color:var(--text-secondary)}
+
+/* Architecture Split */
+.grid-arch{flex:1;min-height:0;display:grid;grid-template-columns:59fr 41fr;gap:20px}
+.media-frame{background:var(--media-bg);border:1px solid var(--border-card);border-radius:18px;
+  padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.media-head{display:flex;justify-content:space-between;align-items:center}
+.svg-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.svg-wrap svg{width:100%;height:100%;max-height:420px}
+.stack-3{display:grid;grid-template-rows:repeat(3,1fr);gap:14px;min-height:0}
+.stack-3 .card{padding:14px 20px;justify-content:center;gap:6px}
+
+/* Feature Trio */
+.grid-3{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat-card{justify-content:space-between;padding:22px 22px}
+.feat-top{display:flex;flex-direction:column;gap:10px;flex:1}
+.feat-list{display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;flex:1}
+.feat-list p{font-size:15.2px;line-height:1.54;color:var(--text-secondary);text-wrap:pretty}
+
+/* Troubleshooting */
+.grid-2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ts-card{justify-content:space-between;padding:20px 24px}
+.ts-card .card-title{font-size:19.5px}
+.before-band{background:var(--surface-before);border-radius:10px;padding:10px 14px;
+  font-size:14.8px;line-height:1.48;color:var(--text-secondary)}
+.before-band strong{color:var(--accent-tertiary-soft)}
+.ts-steps{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;padding:4px 0}
+.ts-step{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.48;color:var(--text-secondary)}
+.ts-step .n{font-weight:800;color:var(--accent-primary-soft)}
+.result-band{padding-top:12px;border-top:1px solid var(--border-subtle);font-size:14.8px;line-height:1.46;color:var(--text-secondary)}
+.result-band strong{color:var(--accent-secondary)}
+
+/* Retrospective */
+.grid-retro{flex:1;min-height:0;display:grid;grid-template-columns:48fr 52fr;gap:20px}
+.stack-asym{display:grid;grid-template-rows:1.22fr 1fr;gap:14px;min-height:0}
+.retro-list{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-evenly}
+.retro-list p{font-size:15px;line-height:1.5;color:var(--text-secondary)}
+.roadmap{display:grid;grid-template-rows:auto repeat(3,1fr);gap:12px;min-height:0}
+.roadmap-head{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.rm-card{flex-direction:row;align-items:center;gap:14px;padding:15px 18px}
+.num-circle{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:14.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.num-circle--1{background:var(--accent-primary);color:var(--text-on-primary)}
+.num-circle--2{background:var(--accent-primary-soft);color:var(--text-on-soft)}
+.num-circle--3{background:var(--accent-secondary);color:var(--text-on-secondary)}
+.rm-text{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.rm-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* Outro (2-column style) */
+.outro{font-size:30px;font-weight:900;line-height:1.32;letter-spacing:-.02em;color:var(--text-hero);text-wrap:balance}
+.outro em{font-style:normal;color:var(--accent-primary-soft)}
+.outro-grid{margin-top:28px;display:grid;grid-template-columns:56fr 44fr;gap:36px;align-items:start}
+.outro-lead{font-size:16.8px;line-height:1.68;color:var(--text-secondary);text-wrap:pretty}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:9999px;
+  font-size:15px;font-weight:700;line-height:1.2;border:1px solid var(--border-subtle);color:var(--text-primary);
+  background:var(--surface-card)}
+.cta--primary{background:var(--accent-primary);border-color:var(--accent-primary);color:var(--text-on-primary)}
+.cta--ghost{background:transparent;border-color:var(--border-subtle);color:var(--text-secondary)}
+.outro-contact{margin-top:22px;font-size:15px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.outro-contact a{color:var(--text-secondary)}
+.outro-contact .sep{margin:0 10px;color:var(--border-subtle)}
+.outro-spec{padding:24px 26px;gap:16px}
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html,body{background:var(--canvas-slide);padding:0;gap:0;display:block}
+  .slide{page-break-after:always;break-after:page;margin:0}
+  .slide:last-of-type{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<section class="slide slide--hero">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Personal Project</span>
+    <span class="brand"><i></i>MEOHIN Portfolio</span>
+  </div>
+  <div class="cover-grid">
+    <div>
+      <span class="kicker">PERSONAL PROJECT · DEC 2026 (MVP COMPLETE)</span>
+      <h1 class="cover-title"><span>VOICE-WORKLOG</span><br>Voice-First Daily<br>Work Log Web App</h1>
+      <p class="cover-lead">A web app that turns speech into a structured 4-section daily work log via STT and LLM, with transcript evidence verification, automatic carry-over, PDF export, and automated deployment.</p>
+      <div class="pill-row cover-pills">
+        <span class="tech-pill"><i class="dot"></i>Python / FastAPI</span>
+        <span class="tech-pill"><i class="dot"></i>Next.js / TypeScript</span>
+        <span class="tech-pill"><i class="dot dot--sec"></i>OpenAI STT</span>
+        <span class="tech-pill"><i class="dot dot--sec"></i>Claude API</span>
+        <span class="tech-pill"><i class="dot"></i>Playwright / CI</span>
+      </div>
+      <div class="cover-cta">
+        <a class="cta cta--primary" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">Demo Video ↗</a>
+        <a class="cta cta--ghost" href="https://github.com/MEOHIN/voice-worklog" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="spec">
+      <div class="spec-top">
+        <span class="spec-role">Spec · Design · Verification</span>
+        <span class="spec-name">Minae Hong</span>
+      </div>
+      <div class="spec-meta">
+        <div>
+          <div class="spec-k">Timeline</div>
+          <div class="spec-v">2026.12.18 ~ 12.29</div>
+        </div>
+        <div>
+          <div class="spec-k">Status</div>
+          <div class="spec-v">MVP v1 Complete</div>
+        </div>
+      </div>
+      <div class="spec-list">
+        <div class="spec-item">
+          <span class="spec-tag">AI Pipeline</span>
+          <span class="spec-desc">Audio → <code>gpt-transcribe</code> STT → JSON schema sorting</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-tag">Reliability</span>
+          <span class="spec-desc">Transcript check, grounded carry-over merge, recovery</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-tag">CI · Deploy</span>
+          <span class="spec-desc"><code>pytest</code> CI checks · backup &amp; rollback deploy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>Minae Hong Portfolio · VOICE-WORKLOG</span>
+    <span>github.com/MEOHIN/voice-worklog</span>
+  </div>
+</section>
+
+<!-- Slide 2: Project Intro -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Project Intro</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">PROJECT INTRO</span>
+    <h2 class="h1">VOICE-WORKLOG sorts spoken work updates into a structured daily log</h2>
+  </div>
+  <div class="slide-body">
+    <div class="intro-layout">
+      <div class="intro-top">
+        <div class="card card--core">
+          <span class="badge badge--outline-pri" style="align-self:flex-start">Motivation</span>
+          <h3 class="card-title">Reducing friction in daily 4-section work logs</h3>
+          <p class="body-sm">Built to sustain a daily logging habit by recording updates aloud and iterating from real use. Future expansion targets welfare center staff and instructors with heavy reporting workloads.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge--outline-sec" style="align-self:flex-start">Core Design</span>
+          <h3 class="card-title">JSON templates and transcript-based verification</h3>
+          <p class="body-sm">Templates are added via JSON config without editing code, while STT, LLM, and PDF stay behind clean interfaces. Every extracted item is checked against the transcript.</p>
+        </div>
+      </div>
+      <div class="intro-cols">
+        <div class="card intro-col">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="col-tag">Section 1</span>
+            <h3 class="card-sub">Today's Tasks</h3>
+            <p class="col-desc">Tracks today's plan and automatically pulls in items from the previous log.</p>
+          </div>
+          <span class="col-rule">← From previous Tomorrow's Plan</span>
+        </div>
+        <div class="card intro-col">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="col-tag">Section 2</span>
+            <h3 class="card-sub">In Progress</h3>
+            <p class="col-desc">Manages multi-day work and records completion timestamps when finished.</p>
+          </div>
+          <span class="col-rule">← Incomplete items carry over</span>
+        </div>
+        <div class="card intro-col card--core">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="col-tag">Section 3</span>
+            <h3 class="card-sub">Completed Today</h3>
+            <p class="col-desc">Summarizes finished work alongside quoted evidence badges from speech.</p>
+          </div>
+          <span class="col-rule">Transcript check · Evidence badge</span>
+        </div>
+        <div class="card intro-col">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="col-tag">Section 4</span>
+            <h3 class="card-sub">Tomorrow's Plan</h3>
+            <p class="col-desc">Captures next-day plans and passes them forward with no manual close step.</p>
+          </div>
+          <span class="col-rule">→ To next day's Today's Tasks</span>
+        </div>
+      </div>
+      <div class="summary-strip">
+        <strong>Audience</strong>
+        <span>Daily work-log users (future: welfare center staff)</span>
+        <strong style="margin-left:10px">Workflow</strong>
+        <span>Spec &amp; Design → Claude Build → Demo &amp; Dev Blog</span>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>Minae Hong Portfolio · VOICE-WORKLOG</span>
+    <span>2 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 3: Workflow -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Workflow</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">WORKFLOW</span>
+    <h2 class="h1">4-step pipeline from voice recording to A4 PDF export</h2>
+  </div>
+  <div class="slide-body">
+    <div class="span-bar">
+      <span class="span-line"></span>
+      <span class="span-label">Owned spec, architecture &amp; verification (Claude assisted docs and implementation)</span>
+      <span class="span-line"></span>
+    </div>
+    <div class="grid-4">
+      <div class="card step-card">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="step-num">01</span>
+          <h3 class="card-title">Record &amp; STT</h3>
+          <p class="step-body">Uploads return HTTP 202 right away, then run Korean STT asynchronously in the background.</p>
+        </div>
+        <div class="inset-bar"><code>MediaRecorder</code> + vocab hints</div>
+      </div>
+      <div class="card step-card card--core">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="step-num">02</span>
+          <h3 class="card-title">Schema Sorting</h3>
+          <p class="step-body">Maps speech into 4 sections with JSON schema and includes carried items to cut duplicates.</p>
+        </div>
+        <div class="inset-bar">JSON schema · Carry-over merge</div>
+      </div>
+      <div class="card step-card card--gold">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="step-num">03</span>
+          <h3 class="card-title">Evidence Check</h3>
+          <p class="step-body">Normalizes each LLM quote against the transcript and marks match status and location.</p>
+        </div>
+        <div class="inset-bar" style="font-size:13.2px"><code>VERIFIED·FUZZY·NOT_FOUND</code></div>
+      </div>
+      <div class="card step-card">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="step-num">04</span>
+          <h3 class="card-title">Carry-over &amp; PDF</h3>
+          <p class="step-body">Carries unfinished work automatically without closing logs; supports search and A4 PDF.</p>
+        </div>
+        <div class="inset-bar">SQL carry-over · Playwright PDF</div>
+      </div>
+    </div>
+    <div class="summary-strip">
+      <strong>Goal</strong>
+      <span>Lower daily logging effort by connecting voice input, grounded verification, automatic carry-over, search, and printable PDF export.</span>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>Minae Hong Portfolio · VOICE-WORKLOG</span>
+    <span>3 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 4: UI Showcase & Demo Video -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · UI &amp; Demo</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">UI SHOWCASE</span>
+    <h2 class="h1">Live application screen and working demo</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-showcase">
+      <div class="showcase-frame">
+        <div class="media-head">
+          <span class="badge badge--outline-pri">Web App Screen</span>
+          <span class="body-sm" style="color:var(--text-muted)">4-Section Board · Evidence Badges</span>
+        </div>
+        <div class="showcase-img-wrap">
+          <img src="./assets/ui_today_board.png" alt="VOICE-WORKLOG 4-section daily worklog board with record button, classified items, evidence badges, and PDF export button">
+        </div>
+      </div>
+      <div class="showcase-side">
+        <a class="video-card" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener" aria-label="Watch VOICE-WORKLOG demo video on YouTube">
+          <div class="video-thumb-wrap">
+            <img src="./assets/demo_thumbnail.jpg" alt="VOICE-WORKLOG demo video thumbnail showing mobile recording screen">
+          </div>
+          <div class="video-meta">
+            <span class="badge badge--primary">Demo Video ↗</span>
+            <span class="body-sm" style="color:var(--accent-secondary);font-weight:700">YouTube (Korean)</span>
+          </div>
+          <p class="video-cap">End-to-end recording with OpenAI STT &amp; Claude API</p>
+        </a>
+        <div class="card showcase-points">
+          <div class="showcase-point">
+            <strong>Single-screen board with auto-save</strong>
+            <p>Drag items across columns and export printable A4 PDFs.</p>
+          </div>
+          <div class="showcase-point">
+            <strong>Quoted text &amp; verification badge</strong>
+            <p>Each item displays its transcript quote and check badge.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>Minae Hong Portfolio · VOICE-WORKLOG (Screenshot uses Fake adapters)</span>
+    <span>4 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 5: Architecture -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · System Architecture</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">ARCHITECTURE</span>
+    <h2 class="h1">Port/Adapter architecture for swappable AI &amp; PDF services</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-arch">
+      <div class="media-frame">
+        <div class="media-head">
+          <span class="badge badge--outline-pri">System · 5 DDD Contexts</span>
+          <span class="body-sm" style="color:var(--text-muted)">Next.js ↔ FastAPI ↔ SQLite</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 680 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VOICE-WORKLOG system architecture diagram">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c4b5fd"/>
+              </marker>
+            </defs>
+            <rect x="20" y="28" width="160" height="156" rx="14" fill="#1f2229" stroke="#4c3a7d" stroke-width="1.5"/>
+            <text x="100" y="56" text-anchor="middle" fill="#c4b5fd" font-size="12.5" font-weight="700" font-family="Pretendard, sans-serif">CLIENT (WEB / MOBILE)</text>
+            <text x="100" y="88" text-anchor="middle" fill="#f5f6f8" font-size="16" font-weight="800" font-family="Pretendard, sans-serif">Next.js</text>
+            <text x="100" y="114" text-anchor="middle" fill="#b8c0ce" font-size="12.5" font-family="Pretendard, sans-serif">MediaRecorder · Drag</text>
+            <text x="100" y="135" text-anchor="middle" fill="#b8c0ce" font-size="12.5" font-family="Pretendard, sans-serif">1s Polling · Search</text>
+            <text x="100" y="160" text-anchor="middle" fill="#949db0" font-size="11.5" font-family="JetBrains Mono, monospace">openapi-typescript</text>
+
+            <rect x="20" y="208" width="160" height="86" rx="12" fill="#16181d" stroke="#303339" stroke-dasharray="4 4"/>
+            <text x="100" y="236" text-anchor="middle" fill="#f3e5ab" font-size="12.5" font-weight="700" font-family="Pretendard, sans-serif">Tailscale · Auto Deploy</text>
+            <text x="100" y="259" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="Pretendard, sans-serif">Header 403 Check</text>
+            <text x="100" y="278" text-anchor="middle" fill="#949db0" font-size="11" font-family="JetBrains Mono, monospace">CI Pass → Auto Deploy</text>
+
+            <rect x="224" y="24" width="234" height="270" rx="16" fill="#1f1c30" stroke="#744ce6" stroke-width="1.5"/>
+            <text x="341" y="52" text-anchor="middle" fill="#c4b5fd" font-size="12.5" font-weight="700" font-family="Pretendard, sans-serif">FASTAPI BACKEND (DDD)</text>
+
+            <rect x="242" y="68" width="198" height="44" rx="9" fill="#16181d" stroke="#303339"/>
+            <text x="341" y="95" text-anchor="middle" fill="#f5f6f8" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">Presentation (202 · REST)</text>
+
+            <rect x="242" y="122" width="198" height="44" rx="9" fill="#16181d" stroke="#303339"/>
+            <text x="341" y="149" text-anchor="middle" fill="#f5f6f8" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">Application (Tasks · Recovery)</text>
+
+            <rect x="242" y="176" width="198" height="48" rx="9" fill="#29253e" stroke="#f3e5ab" stroke-width="1.2"/>
+            <text x="341" y="205" text-anchor="middle" fill="#f3e5ab" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">Domain (Verify · Merge)</text>
+
+            <rect x="242" y="234" width="198" height="44" rx="9" fill="#16181d" stroke="#303339"/>
+            <text x="341" y="261" text-anchor="middle" fill="#b8c0ce" font-size="13" font-weight="600" font-family="Pretendard, sans-serif">Infrastructure (Port / Adapter)</text>
+
+            <rect x="502" y="24" width="158" height="60" rx="12" fill="#1f2229" stroke="#303339"/>
+            <text x="581" y="49" text-anchor="middle" fill="#f3e5ab" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">STT Adapter</text>
+            <text x="581" y="71" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="JetBrains Mono, monospace">OpenAI / Fake</text>
+
+            <rect x="502" y="94" width="158" height="60" rx="12" fill="#1f2229" stroke="#303339"/>
+            <text x="581" y="119" text-anchor="middle" fill="#f3e5ab" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">Classifier Adapter</text>
+            <text x="581" y="141" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="JetBrains Mono, monospace">Claude / Fake</text>
+
+            <rect x="502" y="164" width="158" height="60" rx="12" fill="#1f2229" stroke="#303339"/>
+            <text x="581" y="189" text-anchor="middle" fill="#f3e5ab" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">PDF Adapter</text>
+            <text x="581" y="211" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="JetBrains Mono, monospace">Playwright (A4)</text>
+
+            <rect x="502" y="234" width="158" height="60" rx="12" fill="#1f2229" stroke="#4c3a7d"/>
+            <text x="581" y="259" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="700" font-family="Pretendard, sans-serif">SQLite · JSON</text>
+            <text x="581" y="281" text-anchor="middle" fill="#b8c0ce" font-size="12" font-family="Pretendard, sans-serif">Logs · Config · Calls</text>
+
+            <rect x="20" y="318" width="640" height="52" rx="10" fill="#1f2229" stroke="#2c2f35"/>
+            <text x="340" y="349" text-anchor="middle" fill="#b8c0ce" font-size="12.5" font-weight="600" font-family="Pretendard, sans-serif">5 Contexts: journal · template · transcription · export · shared  |  Tests run on Fake adapters</text>
+
+            <line x1="180" y1="96" x2="222" y2="96" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="100" y1="208" x2="100" y2="186" stroke="#949db0" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="458" y1="54" x2="500" y2="54" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="458" y1="124" x2="500" y2="124" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="458" y1="194" x2="500" y2="194" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="458" y1="264" x2="500" y2="264" stroke="#c4b5fd" stroke-width="2" marker-end="url(#arr)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="stack-3">
+        <div class="card card--core">
+          <span class="badge badge--outline-pri" style="align-self:flex-start">CORE</span>
+          <h3 class="card-sub">JSON-driven log templates</h3>
+          <p class="body-sm">Sections, hints, carry-over rules, and STT vocab live in JSON config so new templates need no code changes.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge--outline-sec" style="align-self:flex-start">PORT / ADAPTER</span>
+          <h3 class="card-sub">Swappable AI &amp; PDF adapters</h3>
+          <p class="body-sm">Toggle between <code>Fake</code>, OpenAI, and Claude via config; Playwright PDF export stays isolated in <code>export</code>.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge--outline-neu" style="align-self:flex-start">OBSERVABILITY</span>
+          <h3 class="card-sub">Tracing &amp; LLM call logs</h3>
+          <p class="body-sm"><code>llm_calls</code> records tokens and latency with <code>X-Request-ID</code> propagation while omitting raw transcripts and queries.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>Minae Hong Portfolio · VOICE-WORKLOG</span>
+    <span>5 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 6: Feature Trio -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Core Features</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">FEATURES</span>
+    <h2 class="h1">Three core mechanisms beyond prompt instructions</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-3">
+      <div class="card feat-card card--core">
+        <div class="feat-top">
+          <span class="badge badge--primary" style="align-self:flex-start">Feature 01</span>
+          <h3 class="card-title">Async STT, Schema Sorting &amp; Empty Audio UX</h3>
+          <div class="feat-list">
+            <p>Audio uploads return HTTP 202 immediately, running background processing with 1s polling so consecutive recordings stay unblocked.</p>
+            <p>JSON schema enforces structured output; sub-1s, silent, or non-work clips show clear notices and an option to add as today's task.</p>
+          </div>
+        </div>
+        <div class="inset-bar">Non-blocking AI · Clear edge-case handling</div>
+      </div>
+      <div class="card feat-card">
+        <div class="feat-top">
+          <span class="badge badge--outline-sec" style="align-self:flex-start">Feature 02</span>
+          <h3 class="card-title">Evidence Checks &amp; Carry-over Merge</h3>
+          <div class="feat-list">
+            <p>Quotes are normalized and checked against the transcript, labeled <code>VERIFIED</code>, <code>FUZZY</code> (90 threshold), or <code>NOT_FOUND</code> with highlight spans.</p>
+            <p>Carried items are passed to the classifier so repeated updates merge into existing rows, excluding unverified or completed items.</p>
+          </div>
+        </div>
+        <div class="inset-bar">Deterministic checks · Duplicate prevention</div>
+      </div>
+      <div class="card feat-card">
+        <div class="feat-top">
+          <span class="badge badge--outline-pri" style="align-self:flex-start">Feature 03</span>
+          <h3 class="card-title">Auto Carry-over, Search, PDF &amp; Deploy</h3>
+          <div class="feat-list">
+            <p>Removes manual log closing by carrying unfinished items via SQL when opening the next day; drag-and-drop moves items across columns.</p>
+            <p>Supports keyword search and Playwright A4 PDF export, with CI-gated deploy scripts that back up SQLite before swapping versions.</p>
+          </div>
+        </div>
+        <div class="inset-bar">Seamless daily flow · Safe rollback deploy</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>Minae Hong Portfolio · VOICE-WORKLOG</span>
+    <span>6 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 7: Troubleshooting -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Engineering Decisions</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">TROUBLESHOOTING</span>
+    <h2 class="h1">Solving hallucinated items, duplicate carry-overs &amp; stuck jobs</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-2">
+      <div class="card ts-card">
+        <div class="card-head">
+          <h3 class="card-title">Hallucinations, duplicates &amp; lost edits</h3>
+          <span class="badge badge--tertiary">Decision 01</span>
+        </div>
+        <div class="before-band"><strong>Before</strong> Prompts alone allowed unspoken items, created duplicate rows when repeating carried work, and overwrote manual edits on re-sorting.</div>
+        <div class="ts-steps">
+          <div class="ts-step"><span class="n">①</span><span>Required quoted text in the JSON schema and verified presence against the transcript using <code>rapidfuzz</code> (90% similarity threshold).</span></div>
+          <div class="ts-step"><span class="n">②</span><span>Passed today's carried items into classification and merged updates only when backed by verified quotes.</span></div>
+          <div class="ts-step"><span class="n">③</span><span>Preserved manually edited rows on re-classification, regenerating only untouched AI items.</span></div>
+        </div>
+        <div class="result-band"><strong>Outcome:</strong> Quote presence and merge guards run in server code; semantic matching remains a future scope item.</div>
+      </div>
+      <div class="card ts-card">
+        <div class="card-head">
+          <h3 class="card-title">Stuck recordings, API coupling &amp; deploys</h3>
+          <span class="badge badge--outline-pri">Decision 02</span>
+        </div>
+        <div class="before-band"><strong>Before</strong> Server restarts left in-flight recordings stuck; 500 errors missed CORS headers, deploys were manual, and tests risked paid API calls.</div>
+        <div class="ts-steps">
+          <div class="ts-step"><span class="n">①</span><span>On startup, marked interrupted jobs failed for safe retry and added exception middleware inside CORS.</span></div>
+          <div class="ts-step"><span class="n">②</span><span>Set up GitHub Actions CI with <code>Fake</code> adapters running <code>ruff</code>, <code>pytest</code>, OpenAPI type sync, and frontend build checks.</span></div>
+          <div class="ts-step"><span class="n">③</span><span>Built a deploy script that waits for idle jobs, backs up SQLite, swaps releases, and rolls back on health-check failure.</span></div>
+        </div>
+        <div class="result-band"><strong>Outcome:</strong> Automated CI with zero external API calls and rollback-capable deployments.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>Minae Hong Portfolio · VOICE-WORKLOG</span>
+    <span>7 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 8: Retrospective -->
+<section class="slide">
+  <div class="chrome">
+    <span>VOICE-WORKLOG · Status &amp; Roadmap</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div class="head">
+    <span class="kicker">RETROSPECTIVE</span>
+    <h2 class="h1">MVP v1 completed scope and Phase 2–3 roadmap</h2>
+  </div>
+  <div class="slide-body">
+    <div class="grid-retro">
+      <div class="stack-asym">
+        <div class="card card--core">
+          <div class="card-head">
+            <h3 class="card-title">Completed</h3>
+            <span class="badge badge--primary">MVP Complete</span>
+          </div>
+          <div class="retro-list">
+            <p>Connected recording, OpenAI STT, Claude schema sorting, evidence checks, transcript editing, auto carry-over, and item merging.</p>
+            <p>Shipped log history, keyword search, Playwright A4 PDF export, Tailscale mobile access, demo video, and dev blog posts.</p>
+            <p>Added <code>structlog</code> tracing, startup recovery, GitHub Actions CI, and backup/rollback auto-deployment.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Next Improvements</h3>
+            <span class="badge badge--outline-neu">Future Scope</span>
+          </div>
+          <div class="retro-list">
+            <p>Evidence verification currently checks quote presence only; adding semantic entailment checks can further raise accuracy.</p>
+            <p>Non-work speech is currently skipped and logs are date-grouped; separating archives and task categories will enable richer rollups.</p>
+          </div>
+        </div>
+      </div>
+      <div class="roadmap">
+        <div class="roadmap-head">
+          <span class="card-sub">Planned Extensions</span>
+          <span class="badge badge--outline-sec">Roadmap</span>
+        </div>
+        <div class="card rm-card">
+          <div class="num-circle num-circle--1">01</div>
+          <div class="rm-text">
+            <div class="rm-head">
+              <h3 class="card-sub">Category Grouping &amp; Org Templates</h3>
+              <span class="badge badge--outline-pri">Phase 2</span>
+            </div>
+            <p class="body-sm">Extend date-based views to task-category grouping, PDF form extraction, and welfare center templates.</p>
+          </div>
+        </div>
+        <div class="card rm-card">
+          <div class="num-circle num-circle--2">02</div>
+          <div class="rm-text">
+            <div class="rm-head">
+              <h3 class="card-sub">Non-work Archive &amp; Streaming STT</h3>
+              <span class="badge badge--outline-neu">Phase 2 Review</span>
+            </div>
+            <p class="body-sm">Store excluded personal speech separately and evaluate real-time streaming STT and Citations API.</p>
+          </div>
+        </div>
+        <div class="card rm-card">
+          <div class="num-circle num-circle--3">03</div>
+          <div class="rm-text">
+            <div class="rm-head">
+              <h3 class="card-sub">Voice Emotion Tagging &amp; Reports</h3>
+              <span class="badge badge--outline-neu">Phase 3 Review</span>
+            </div>
+            <p class="body-sm">Explore emotion tagging on archived audio, category-level charts, and periodic summary reports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>Minae Hong Portfolio · VOICE-WORKLOG</span>
+    <span>8 / 9</span>
+  </div>
+</section>
+
+<!-- Slide 9: Outro -->
+<section class="slide slide--hero">
+  <div class="chrome">
+    <span>Thank you · VOICE-WORKLOG</span>
+    <span class="brand"><i></i>VOICE-WORKLOG</span>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <h2 class="outro" style="margin-top:0">VOICE-WORKLOG<br><em>Built a working voice-to-PDF service<br>and addressed AI output errors with deterministic checks.</em></h2>
+    <div class="outro-grid">
+      <div>
+        <p class="outro-lead">A web service connecting STT, LLM APIs, and PDF export to reduce the friction of keeping daily work logs.<br><br>Separating templates into config files and verifying LLM quotes against the transcript alongside carry-over merge rules brought the MVP to completion.</p>
+        <div class="cta-row">
+          <a class="cta cta--primary" href="https://github.com/MEOHIN/voice-worklog" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="cta" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">Demo Video ↗</a>
+          <a class="cta" href="https://blog.naver.com/PostList.naver?blogId=meohin&categoryNo=93&from=postList" target="_blank" rel="noopener">Dev Blog ↗</a>
+          <a class="cta cta--ghost" href="../../en/index.html">Resume ↗</a>
+        </div>
+        <p class="outro-contact">Contact <a href="tel:010-2920-0115">010-2920-0115</a><span class="sep">·</span><a href="mailto:hong-minae@naver.com">hong-minae@naver.com</a></p>
+      </div>
+      <div class="spec outro-spec">
+        <div class="spec-top">
+          <span class="spec-name" style="font-size:17px">Key Takeaways</span>
+        </div>
+        <div class="spec-list" style="border-top:1px solid var(--border-subtle);padding-top:16px">
+          <div class="spec-item">
+            <span class="spec-tag">Templates</span>
+            <span class="spec-desc">4 sections, hints, and carry-over rules in JSON config</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-tag">Reliability</span>
+            <span class="spec-desc">Transcript checks, grounded merge, edit preservation</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-tag">End-to-End</span>
+            <span class="spec-desc">Auto carry-over, search, Playwright A4 PDF export</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-tag">CI · Deploy</span>
+            <span class="spec-desc"><code>pytest</code> CI pipeline · DB backup &amp; rollback deploy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome chrome--foot">
+    <span>Minae Hong Portfolio · VOICE-WORKLOG</span>
+    <span><a href="../00_종합_포트폴리오/en.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Summary Deck ↗</a> · <a href="../../en/index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">Resume ↗</a> · <a href="./index.html" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--border-subtle,#ffffff30)">한국어 ↗</a></span>
+  </div>
+</section>
+
+</body>
+</html>

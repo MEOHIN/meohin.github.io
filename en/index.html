@@ -109,7 +109,8 @@
         { "@type": "ListItem", "position": 6, "name": "Grids & Circles — Cafe Menu & Order Management", "url": "https://meohin.github.io/portfolio/05_Grids_and_Circles/en.html" },
         { "@type": "ListItem", "position": 7, "name": "MEBOARD — Personal Board Practice", "url": "https://meohin.github.io/portfolio/06_MEBOARD/en.html" },
         { "@type": "ListItem", "position": 8, "name": "SBB (SpringBootBoard) — Spring Boot Study Board", "url": "https://meohin.github.io/portfolio/07_SBB/en.html" },
-        {"@type": "ListItem", "position": 9, "name": "Inventory tracking", "url": "https://meohin.github.io/portfolio/08_Inventory/en.html"}
+        { "@type": "ListItem", "position": 9, "name": "Inventory tracking", "url": "https://meohin.github.io/portfolio/08_Inventory/en.html" },
+        { "@type": "ListItem", "position": 10, "name": "VOICE-WORKLOG — Voice-First Daily Work Log", "url": "https://meohin.github.io/portfolio/09_voice-worklog/en.html" }
       ]
     }
   ]
@@ -636,13 +637,15 @@ strong{color:var(--ink);font-weight:700}
             </div>
             <div class="entry-role">Product Spec · Design · Verification (Implementation via Claude Code)</div>
             <div class="entry-links">
+              <a class="inline-link" href="../portfolio/09_voice-worklog/en.html">Portfolio (9p) ↗</a>
               <a class="inline-link inline-link--neutral" href="https://github.com/MEOHIN/voice-worklog" target="_blank" rel="noopener">GitHub ↗</a>
-              <a class="inline-link inline-link--neutral" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">Demo (89s, Korean) ↗</a>
+              <a class="inline-link inline-link--neutral" href="https://youtu.be/VXAvOU0977o" target="_blank" rel="noopener">Demo Video ↗</a>
+              <a class="inline-link inline-link--neutral" href="https://blog.naver.com/PostList.naver?blogId=meohin&categoryNo=93&from=postList" target="_blank" rel="noopener">Dev Blog ↗</a>
             </div>
             <ul class="bullets">
-              <li>Completed an MVP that transcribes recordings (OpenAI STT), sorts them into work-log sections (Claude API), and supports editing, carry-over, search, and PDF export (Python/FastAPI, SQLite, Next.js/TypeScript)</li>
+              <li>Completed an MVP that transcribes recordings (OpenAI STT), sorts them into work-log sections (Claude API), and supports editing, auto carry-over, search, and Playwright A4 PDF export (Python/FastAPI, SQLite, Next.js/TypeScript)</li>
               <li>Added server-side checks that the evidence quoted by the model actually appears in the transcript, with a status per item; isolated STT, LLM, and PDF behind ports and adapters so the app runs and tests without API keys</li>
-              <li>Documented the design with 12 ADRs; GitHub Actions runs tests (65 backend <code>pytest</code> cases), lint, type checks, and builds on every push, and only passing commits deploy to a personal server, with rollback of version and DB on failure</li>
+              <li>Documented design decisions; GitHub Actions runs automated backend <code>pytest</code> checks, lint, type checks, and builds on every push, deploying only passing commits to a personal server with version and DB rollback on failure</li>
             </ul>
           </div>
         </article>
@@ -785,7 +788,7 @@ strong{color:var(--ink);font-weight:700}
           <tr>
             <th>Testing &amp; QA</th>
             <td><code>@WebMvcTest</code>, <code>pytest</code>, Exception-Chain Tracing, QA Test Case Design</td>
-            <td>SSOUL 4 controller tests; Threads Automation 262 isolated <code>pytest</code> cases; Voice Worklog 65 <code>pytest</code> cases; ReadingPercent 80-screen QA; Emart Mall 83-TC QA report</td>
+            <td>SSOUL controller tests; Threads Automation isolated <code>pytest</code> cases; Voice Worklog automated <code>pytest</code> checks; ReadingPercent 80-screen QA; Emart Mall 83-TC QA report</td>
           </tr>
           <tr>
             <th>AI &amp; Automation</th>
@@ -942,6 +945,11 @@ strong{color:var(--ink);font-weight:700}
         <a class="attach-row" href="../portfolio/08_Inventory/en.html">
           <span class="attach-name">08. Inventory tracking</span>
           <span class="attach-desc">198 items · Staff-entered transactions and automated totals in Google Sheets (8p)</span>
+          <span class="attach-go">Open ↗</span>
+        </a>
+        <a class="attach-row" href="../portfolio/09_voice-worklog/en.html">
+          <span class="attach-name">09. VOICE-WORKLOG</span>
+          <span class="attach-desc">OpenAI STT · Claude sorting · Transcript verification · Auto carry-over · A4 PDF · CI deploy (9p)</span>
           <span class="attach-go">Open ↗</span>
         </a>
       </div>
